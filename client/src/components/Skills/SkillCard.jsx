@@ -9,160 +9,137 @@ import {
   FaJava,
   FaGitAlt,
   FaGithub,
-  FaDocker,
   FaFigma,
-  FaDatabase,
+  FaBootstrap,
   FaCode,
-  FaTerminal,
-  FaStar,
-  FaStarHalfAlt
+  FaSearch,
+  FaPencilRuler
 } from 'react-icons/fa';
 import {
   SiJavascript,
   SiExpress,
   SiMongodb,
   SiFirebase,
-  SiMysql,
   SiTailwindcss,
-  SiCplusplus,
   SiPostman,
-  SiVercel
+  SiCplusplus,
+  SiNextdotjs,
+  SiTypescript
 } from 'react-icons/si';
+import { VscCode } from 'react-icons/vsc';
 
-// Helper to resolve icon component by string key
 const resolveIcon = (iconName) => {
-  if (!iconName) return <FaCode />;
+  if (!iconName) return <FaCode className="skill-row-svg" />;
   const normalized = iconName.toLowerCase().replace(/[^a-z0-9]/g, '');
 
   switch (normalized) {
     case 'html':
     case 'html5':
-      return <FaHtml5 />;
+      return <FaHtml5 className="skill-row-svg" />;
     case 'css':
     case 'css3':
-      return <FaCss3Alt />;
+      return <FaCss3Alt className="skill-row-svg" />;
     case 'javascript':
     case 'js':
-      return <SiJavascript />;
+      return <SiJavascript className="skill-row-svg" />;
+    case 'typescript':
+    case 'ts':
+      return <SiTypescript className="skill-row-svg" />;
     case 'react':
     case 'reactjs':
-      return <FaReact />;
+      return <FaReact className="skill-row-svg" />;
+    case 'next':
+    case 'nextjs':
+      return <SiNextdotjs className="skill-row-svg" />;
     case 'tailwind':
     case 'tailwindcss':
-      return <SiTailwindcss />;
+      return <SiTailwindcss className="skill-row-svg" />;
+    case 'bootstrap':
+      return <FaBootstrap className="skill-row-svg" />;
     case 'node':
     case 'nodejs':
-      return <FaNodeJs />;
+      return <FaNodeJs className="skill-row-svg" />;
     case 'express':
-    case 'expressjs':
-      return <SiExpress />;
+      return <SiExpress className="skill-row-svg" />;
     case 'python':
-      return <FaPython />;
+      return <FaPython className="skill-row-svg" />;
     case 'java':
-      return <FaJava />;
+      return <FaJava className="skill-row-svg" />;
     case 'cplusplus':
     case 'cpp':
-      return <SiCplusplus />;
+      return <SiCplusplus className="skill-row-svg" />;
     case 'mongodb':
     case 'mongo':
-      return <SiMongodb />;
+      return <SiMongodb className="skill-row-svg" />;
     case 'firebase':
-      return <SiFirebase />;
-    case 'mysql':
-    case 'sql':
-      return <SiMysql />;
+    case 'firestore':
+      return <SiFirebase className="skill-row-svg" />;
     case 'git':
-      return <FaGitAlt />;
+      return <FaGitAlt className="skill-row-svg" />;
     case 'github':
-      return <FaGithub />;
-    case 'docker':
-      return <FaDocker />;
+      return <FaGithub className="skill-row-svg" />;
     case 'figma':
-      return <FaFigma />;
+      return <FaFigma className="skill-row-svg" />;
+    case 'adobexd':
+    case 'xd':
+      return <FaPencilRuler className="skill-row-svg" />;
+    case 'research':
+    case 'userresearch':
+      return <FaSearch className="skill-row-svg" />;
+    case 'wireframing':
+      return <FaPencilRuler className="skill-row-svg" />;
     case 'postman':
-      return <SiPostman />;
-    case 'vercel':
+      return <SiPostman className="skill-row-svg" />;
     case 'vscode':
-      return <SiVercel />;
-    case 'database':
-      return <FaDatabase />;
-    case 'tools':
-      return <FaTerminal />;
+    case 'vs':
+      return <VscCode className="skill-row-svg" />;
     default:
-      return <FaCode />;
+      return <FaCode className="skill-row-svg" />;
   }
 };
 
-const RenderStars = ({ rating = 4 }) => {
-  const stars = [];
-  const fullStars = Math.floor(rating);
-  const hasHalf = rating % 1 !== 0;
-
-  for (let i = 0; i < fullStars; i++) {
-    stars.push(<FaStar key={`full-${i}`} className="skill-star-icon" />);
-  }
-  if (hasHalf) {
-    stars.push(<FaStarHalfAlt key="half" className="skill-star-icon" />);
-  }
-  return <div className="skill-stars">{stars}</div>;
-};
-
-const SkillCard = ({ name, icon, level = 0, experience, status, rating = 4, color }) => {
-  const IconComponent = useMemo(() => resolveIcon(icon), [icon]);
+const SkillCard = ({ name, icon, level = 75, color = '#38bdf8' }) => {
+  const IconComponent = useMemo(() => resolveIcon(icon || name), [icon, name]);
 
   return (
     <motion.div
-      className="skill-card"
-      whileHover={{ scale: 1.03, translateY: -4 }}
-      transition={{ duration: 0.2 }}
-      tabIndex={0}
-      role="article"
-      aria-label={`${name} skill level ${level}%`}
+      className="ref2-skill-row"
+      initial={{ opacity: 0, y: 10 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true }}
+      whileHover={{ scale: 1.02, x: 4 }}
+      transition={{ duration: 0.3 }}
+      aria-label={`${name} ${level}%`}
     >
-      <div className="skill-card-top">
-        <div className="skill-header">
-          <span className="skill-icon" style={{ color: color || 'var(--accent)' }}>
-            {IconComponent}
-          </span>
-          <div className="skill-title-block">
-            <span className="skill-name">{name}</span>
-            <RenderStars rating={rating} />
+      {/* Top Header Line: Icon + Name on left, Percent on right (Matching Reference Image 2) */}
+      <div className="ref2-skill-row-top">
+        <div className="ref2-skill-left">
+          {/* Blue Glowing Icon Badge */}
+          <div className="ref2-skill-badge" style={{ borderColor: `${color}66` }}>
+            <span className="ref2-skill-icon" style={{ color: color }}>
+              {IconComponent}
+            </span>
           </div>
+          <span className="ref2-skill-name">{name}</span>
         </div>
-
-        {(experience || status) && (
-          <div className="skill-badges">
-            {experience && <span className="skill-badge skill-exp-badge">{experience}</span>}
-            {status && <span className="skill-badge skill-status-badge">{status}</span>}
-          </div>
-        )}
+        <span className="ref2-skill-percent" style={{ color: color }}>
+          {level}%
+        </span>
       </div>
 
-      <div
-        className="skill-level-bar"
-        role="progressbar"
-        aria-valuenow={level}
-        aria-valuemin={0}
-        aria-valuemax={100}
-        aria-label={`${name} proficiency`}
-      >
+      {/* Bottom Progress Bar: Glowing Blue Fill (Matching Reference Image 2) */}
+      <div className="ref2-skill-progress-track">
         <motion.div
-          className="skill-fill"
+          className="ref2-skill-progress-fill"
+          style={{
+            background: `linear-gradient(90deg, #1d4ed8 0%, ${color} 100%)`,
+            boxShadow: `0 0 10px ${color}aa`,
+          }}
           initial={{ width: 0 }}
           whileInView={{ width: `${level}%` }}
           viewport={{ once: true }}
-          transition={{ duration: 1.2, ease: 'easeOut' }}
-          style={{
-            background: color
-              ? `linear-gradient(90deg, ${color}, var(--accent))`
-              : 'var(--gradient-progress)'
-          }}
+          transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
         />
-      </div>
-
-      <div className="skill-card-bottom" aria-hidden="true">
-        <span className="skill-level-tag">{status || 'Proficient'}</span>
-        <span className="percentage-text">{level}% Mastery</span>
       </div>
     </motion.div>
   );

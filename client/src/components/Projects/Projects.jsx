@@ -1,92 +1,84 @@
-import React, { useState, useMemo } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import React, { useState, useEffect, useRef, useMemo } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { useProjects } from '../../hooks/useProjects';
 import ProjectCard from './ProjectCard';
 import ProjectModal from './ProjectModal';
-import ProjectFilter from './ProjectFilter';
-import ProjectStats from './ProjectStats';
 import Loader from '../common/Loader';
 import SectionTitle from '../common/SectionTitle';
-import { FaFolderOpen } from 'react-icons/fa';
 import './Projects.css';
 
 const Projects = () => {
-  const { projects, loading } = useProjects();
-  const [activeCategory, setActiveCategory] = useState('All');
-  const [searchQuery, setSearchQuery] = useState('');
-  const [selectedTech, setSelectedTech] = useState('');
+  const navigate = useNavigate();
+  const { projects: fetchedProjects, loading } = useProjects();
   const [selectedProject, setSelectedProject] = useState(null);
+  const containerRef = useRef(null);
 
-  // Extract unique technology list for dropdown
-  const techList = useMemo(() => {
-    const set = new Set();
-    projects.forEach((p) => {
-      const list = p.technologies || (p.languages ? p.languages.split(',').map((s) => s.trim()) : []);
-      list.forEach((t) => set.add(t));
-    });
-    return Array.from(set).sort();
-  }, [projects]);
+  // Guarantee that the displayed deck has the 5 featured projects + the 6th card as SHOW ALL COLLECTION (Picture 1)
+  const displayProjects = useMemo(() => {
+    const list = (fetchedProjects && fetchedProjects.length > 0) ? [...fetchedProjects] : [];
+    const nonShowAll = list.filter(p => !p.isShowAllCard && (p.title || p.name || '').toUpperCase() !== 'SHOW ALL COLLECTION');
+    const first5 = nonShowAll.slice(0, 5);
 
-  // Filter projects dynamically
-  const filteredProjects = useMemo(() => {
-    const query = searchQuery.trim().toLowerCase();
+    const showAllCard = {
+      id: 'show-all-collection',
+      title: 'SHOW ALL COLLECTION',
+      name: 'SHOW ALL COLLECTION',
+      category: 'Showcase',
+      description: 'Browse the complete catalogue of projects with numbered index.',
+      details: 'Browse the complete catalogue of projects with numbered index.',
+      image: '/image/show-all-card-bg.png',
+      img: '/image/show-all-card-bg.png',
+      technologies: ['React', 'Node.js', 'Python', 'Three.js'],
+      languages: 'Full Stack, AI, 3D Web',
+      featured: true,
+      isShowAllCard: true
+    };
 
-    return projects.filter((p) => {
-      // Category check
-      if (activeCategory === 'Featured' && !p.featured) return false;
-      if (
-        activeCategory !== 'All' &&
-        activeCategory !== 'Featured' &&
-        (p.category || '').toLowerCase() !== activeCategory.toLowerCase()
-      ) {
-        return false;
-      }
+    return [...first5, showAllCard];
+  }, [fetchedProjects]);
 
-      // Tech filter check
-      if (selectedTech) {
-        const pTechs = p.technologies || (p.languages ? p.languages.split(',').map((s) => s.trim()) : []);
-        if (!pTechs.includes(selectedTech)) return false;
-      }
+  // Mobile 3D coverflow: mark the centred card as .mobile-active
+  useEffect(() => {
+    const isMobile = () => window.innerWidth <= 640;
+    if (!isMobile()) return;
 
-      // Search query check
-      if (query) {
-        const titleMatch = (p.title || p.name || '').toLowerCase().includes(query);
-        const descMatch = (p.description || p.details || '').toLowerCase().includes(query);
-        const pTechs = p.technologies || (p.languages ? p.languages.split(',').map((s) => s.trim()) : []);
-        const techMatch = pTechs.some((t) => t.toLowerCase().includes(query));
-        return titleMatch || descMatch || techMatch;
-      }
+    const container = containerRef.current;
+    if (!container) return;
 
-      return true;
-    });
-  }, [projects, activeCategory, searchQuery, selectedTech]);
+    const updateActive = () => {
+      if (!isMobile()) return;
+      const containerRect = container.getBoundingClientRect();
+      const centerX = containerRect.left + containerRect.width / 2;
 
-  const handleResetFilters = () => {
-    setActiveCategory('All');
-    setSearchQuery('');
-    setSelectedTech('');
+      const wrappers = container.querySelectorAll('.ref1-sticky-card-wrapper');
+      wrappers.forEach((el) => {
+        const rect = el.getBoundingClientRect();
+        const elCenterX = rect.left + rect.width / 2;
+        const dist = Math.abs(elCenterX - centerX);
+        if (dist < rect.width / 2) {
+          el.classList.add('mobile-active');
+        } else {
+          el.classList.remove('mobile-active');
+        }
+      });
+    };
+
+    container.addEventListener('scroll', updateActive, { passive: true });
+    setTimeout(updateActive, 100);
+
+    return () => container.removeEventListener('scroll', updateActive);
+  }, [displayProjects]);
+
+  const handleOpenAllCollection = () => {
+    navigate('/projects');
   };
 
   return (
-    <section id="projects" aria-labelledby="projects-heading">
+    <section id="projects" className="folio-projects-section" aria-labelledby="projects-heading">
       <SectionTitle
         id="projects-heading"
-        title="My Projects"
-        subtitle="A collection of projects showcasing my skills in full-stack development, AI, and modern web technologies."
-      />
-
-      {/* Project Statistics Banner */}
-      <ProjectStats projects={projects} />
-
-      {/* Project Filters & Search Bar */}
-      <ProjectFilter
-        activeCategory={activeCategory}
-        onCategoryChange={setActiveCategory}
-        searchQuery={searchQuery}
-        onSearchChange={setSearchQuery}
-        selectedTech={selectedTech}
-        onTechChange={setSelectedTech}
-        techList={techList}
+        title="Featured Projects"
+        subtitle="Explore interactive full-stack web applications, 3D graphics scenes, and AI software. Click any card to view architecture & live demos."
       />
 
       {loading && (
@@ -96,34 +88,23 @@ const Projects = () => {
       )}
 
       {!loading && (
-        <AnimatePresence mode="wait">
-          <motion.div
-            key={`${activeCategory}-${searchQuery}-${selectedTech}`}
-            className="projects-grid"
-            initial={{ opacity: 0, y: 15 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -15 }}
-            transition={{ duration: 0.3 }}
-          >
-            {filteredProjects.length > 0 ? (
-              filteredProjects.map((project) => (
-                <ProjectCard
-                  key={project.id || project.title}
-                  project={project}
-                  onOpenModal={setSelectedProject}
-                />
-              ))
-            ) : (
-              <div className="projects-empty-state">
-                <FaFolderOpen className="empty-icon" />
-                <p>No projects match your selected filters or search query.</p>
-                <button className="projects-reset-btn" onClick={handleResetFilters}>
-                  Reset All Filters
-                </button>
-              </div>
-            )}
-          </motion.div>
-        </AnimatePresence>
+        <div className="projects-stacked-container" ref={containerRef}>
+          {displayProjects.length > 0 ? (
+            displayProjects.map((project, index) => (
+              <ProjectCard
+                key={project.id || project.title || index}
+                project={project}
+                index={index}
+                onOpenModal={setSelectedProject}
+                onOpenAllCollection={handleOpenAllCollection}
+              />
+            ))
+          ) : (
+            <div className="projects-empty-state">
+              <p>No projects available yet.</p>
+            </div>
+          )}
+        </div>
       )}
 
       {/* Detail Modal */}

@@ -1,180 +1,134 @@
 import './Hero.css';
-import React, { useEffect, useState, useRef } from 'react';
+import React from 'react';
 import { motion } from 'framer-motion';
-import { heroData } from './HeroData';
-import SplineScene from '../ui/spline-scene';
-import Spotlight from '../ui/spotlight';
-import { FaRocket, FaFileDownload, FaGithub, FaLinkedin, FaEnvelope, FaInstagram, FaChevronDown } from 'react-icons/fa';
+import { FaArrowRight, FaFileDownload, FaGithub, FaLinkedin, FaEnvelope, FaInstagram } from 'react-icons/fa';
 
-const SPLINE_SCENE_URL = 'https://prod.spline.design/kZDDjO5HuC9GJUM2/scene.splinecode';
-
-const containerVariants = {
-  hidden: { opacity: 0 },
-  visible: {
-    opacity: 1,
-    transition: {
-      staggerChildren: 0.15,
-      delayChildren: 0.1,
-    },
+const heroFeatures = [
+  {
+    number: '#01',
+    title: 'Full Stack Development',
+    subtitle: 'MERN Stack, React.js, Node.js & Express',
   },
-};
-
-const itemVariants = {
-  hidden: { opacity: 0, y: 25 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: 'easeOut' } },
-};
-
-const robotVariants = {
-  hidden: { opacity: 0, scale: 0.95 },
-  visible: { opacity: 1, scale: 1, transition: { duration: 0.8, ease: 'easeOut', delay: 0.3 } },
-};
+  {
+    number: '#02',
+    title: 'Modern UI/UX Design',
+    subtitle: 'Tailwind CSS, Framer Motion & Responsive Layouts',
+  },
+  {
+    number: '#03',
+    title: 'Cloud & Databases',
+    subtitle: 'MongoDB Atlas, Firebase & RESTful APIs',
+  },
+  {
+    number: '#04',
+    title: 'AI & Problem Solving',
+    subtitle: 'Python, Generative AI & Intelligent Web Features',
+  },
+];
 
 const Hero = () => {
-  const [typingText, setTypingText] = useState('');
-  const sectionRef = useRef(null);
-
-  // Typing animation
-  useEffect(() => {
-    const { roles } = heroData;
-    let roleIdx = 0, charIdx = 0, deleting = false;
-    let timer;
-
-    const type = () => {
-      const current = roles[roleIdx];
-      if (!deleting && charIdx <= current.length) {
-        setTypingText(current.substring(0, charIdx));
-        charIdx++;
-        if (charIdx > current.length) {
-          deleting = true;
-          timer = setTimeout(type, 2000);
-          return;
-        }
-      } else if (deleting && charIdx >= 0) {
-        setTypingText(current.substring(0, charIdx));
-        charIdx--;
-        if (charIdx < 0) {
-          deleting = false;
-          roleIdx = (roleIdx + 1) % roles.length;
-          charIdx = 0;
-          timer = setTimeout(type, 300);
-          return;
-        }
-      }
-      timer = setTimeout(type, deleting ? 40 : 80);
-    };
-
-    timer = setTimeout(type, 500);
-    return () => clearTimeout(timer);
-  }, []);
-
   const scrollToProjects = () => {
     document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' });
   };
 
-  const scrollToAbout = () => {
-    document.getElementById('about')?.scrollIntoView({ behavior: 'smooth' });
+  const scrollToContact = () => {
+    document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
   };
 
   const downloadResume = () => {
     const link = document.createElement('a');
-    link.href = heroData.resumePath;
+    link.href = '/resume.pdf';
     link.download = 'R_Sundarasamy_Resume.pdf';
     link.click();
   };
 
   return (
-    <section id="home" className="hero-section" ref={sectionRef}>
-      {/* Background Particles & Orbs */}
-      <div className="hero-bg">
-        <div className="hero-particle hero-particle-1"></div>
-        <div className="hero-particle hero-particle-2"></div>
-        <div className="hero-particle hero-particle-3"></div>
-        <div className="hero-particle hero-particle-4"></div>
-        <div className="hero-particle hero-particle-5"></div>
-      </div>
-
-      {/* Text Gradient Overlay for High Contrast Reading */}
-      <div className="hero-gradient-overlay" />
-
-      {/* Spotlight Effect */}
-      <Spotlight className="-top-20 left-0 md:left-60" size={340} />
-
-      <motion.div
-        className="hero-container"
-        variants={containerVariants}
-        initial="hidden"
-        animate="visible"
-      >
-        {/* Left Side: Hero Text & Actions */}
-        <div className="hero-text">
-          <motion.span className="hero-greeting" variants={itemVariants}>
-            👋 Hello, I'm
-          </motion.span>
-
-          <motion.h1 className="hero-name" variants={itemVariants}>
-            R. Sundarasamy
-          </motion.h1>
-
-          <motion.div className="hero-role-wrapper" variants={itemVariants}>
-            <span className="hero-role">{typingText}</span>
-            <span className="hero-cursor">|</span>
+    <section id="home" className="folio-hero-section">
+      <div className="folio-hero-wrapper">
+        {/* Top Content Split (Left & Right) */}
+        <div className="folio-hero-top">
+          {/* Left Column: Big Headline with Your Real Name and Title */}
+          <motion.div
+            className="folio-hero-left"
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+          >
+            <span className="folio-hero-subtag">Hello, I'm</span>
+            <h1 className="folio-hero-title">
+              R.Sundarasamy
+              <br />
+              <span className="folio-hero-title-highlight">Full Stack Developer</span>
+            </h1>
+            <div className="folio-hero-pills">
+              <span className="folio-badge">MERN Stack</span>
+              <span className="folio-badge">React & Node.js</span>
+              <span className="folio-badge">AI Enthusiast</span>
+            </div>
           </motion.div>
 
-          <motion.p className="hero-bio" variants={itemVariants}>
-            I build responsive, scalable, and user-focused web applications using React, Node.js, Firebase, MongoDB, and modern AI technologies.
-          </motion.p>
+          {/* Right Column: Statement & Bio Text */}
+          <motion.div
+            className="folio-hero-right"
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
+          >
+            <h2 className="folio-hero-quote">
+              Great engineering should feel effortless.
+            </h2>
+            <p className="folio-hero-desc">
+              I build responsive, scalable, and user-focused web applications using React, Node.js, Firebase, MongoDB, and modern AI technologies.
+            </p>
 
-          {/* Action Buttons */}
-          <motion.div className="hero-buttons" variants={itemVariants}>
-            <button className="hero-btn hero-btn-primary" onClick={scrollToProjects}>
-              <FaRocket /> View Projects
-            </button>
-            <button className="hero-btn hero-btn-secondary" onClick={downloadResume}>
-              <FaFileDownload /> Download Resume
-            </button>
-          </motion.div>
+            {/* Action Buttons */}
+            <div className="folio-hero-actions">
+              <button className="folio-btn-cta" onClick={scrollToProjects}>
+                View Projects <FaArrowRight className="folio-btn-icon" />
+              </button>
+              <button className="folio-btn-ghost" onClick={downloadResume}>
+                <FaFileDownload style={{ marginRight: '6px' }} /> Download Resume
+              </button>
+            </div>
 
-          {/* Social Icons */}
-          <motion.div className="hero-socials" variants={itemVariants}>
-            <a href={heroData.socialLinks.github} target="_blank" rel="noreferrer" className="hero-social-icon" aria-label="GitHub">
-              <FaGithub />
-            </a>
-            <a href={heroData.socialLinks.linkedin} target="_blank" rel="noreferrer" className="hero-social-icon" aria-label="LinkedIn">
-              <FaLinkedin />
-            </a>
-            <a href={heroData.socialLinks.email} className="hero-social-icon" aria-label="Email">
-              <FaEnvelope />
-            </a>
-            <a href={heroData.socialLinks.instagram} target="_blank" rel="noreferrer" className="hero-social-icon" aria-label="Instagram">
-              <FaInstagram />
-            </a>
+            {/* Social Links */}
+            <div className="folio-hero-socials">
+              <a href="https://github.com" target="_blank" rel="noreferrer" className="folio-social-link" aria-label="GitHub">
+                <FaGithub />
+              </a>
+              <a href="https://linkedin.com" target="_blank" rel="noreferrer" className="folio-social-link" aria-label="LinkedIn">
+                <FaLinkedin />
+              </a>
+              <a href="mailto:your@email.com" className="folio-social-link" aria-label="Email">
+                <FaEnvelope />
+              </a>
+              <a href="https://instagram.com" target="_blank" rel="noreferrer" className="folio-social-link" aria-label="Instagram">
+                <FaInstagram />
+              </a>
+            </div>
           </motion.div>
         </div>
 
-        {/* Right Side: Full Height Interactive 3D Robot (Spline) */}
-        <motion.div className="hero-robot-wrapper" variants={robotVariants}>
-          <div className="hero-robot-container">
-            <SplineScene scene={SPLINE_SCENE_URL} className="w-full h-full" />
+        {/* Bottom Bar: Numbered Pillar Columns (#01 - #04) */}
+        <motion.div
+          className="folio-hero-bottom"
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, delay: 0.3, ease: [0.16, 1, 0.3, 1] }}
+        >
+          <div className="folio-features-grid">
+            {heroFeatures.map((item, index) => (
+              <div key={index} className="folio-feature-item">
+                <span className="folio-feature-num">{item.number}</span>
+                <h3 className="folio-feature-title">{item.title}</h3>
+                <p className="folio-feature-sub">{item.subtitle}</p>
+              </div>
+            ))}
           </div>
         </motion.div>
-      </motion.div>
-
-      {/* Animated Scroll Down Indicator */}
-      <motion.div
-        className="hero-scroll-down"
-        onClick={scrollToAbout}
-        initial={{ opacity: 0, y: -10 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 1.4, duration: 0.6 }}
-        role="button"
-        tabIndex={0}
-        aria-label="Scroll down to About section"
-      >
-        <span className="scroll-text">Scroll Down</span>
-        <FaChevronDown className="scroll-arrow" />
-      </motion.div>
+      </div>
     </section>
   );
 };
 
-export default Hero;
+export default React.memo(Hero);

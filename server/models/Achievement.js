@@ -1,30 +1,14 @@
 const mongoose = require('mongoose');
 
 const achievementSchema = new mongoose.Schema({
-  name: {
-    type: String,
-    required: true,
-  },
-  desc: {
-    type: String,
-    required: true,
-  },
-  certImg: {
-    type: String, // URL of certificate image
-    required: true,
-  },
-  certName: {
-    type: String,
-  },
-  workingDetails: {
-    type: String,
-  },
-  linkedinPost: {
-    type: String,
-  },
-  driveLink: {
-    type: String,
-  }
+  name: { type: String, required: true },
+  title: { type: String },
+  category: { type: String },
+  desc: { type: String, required: true },
+  certImg: { type: String },
+  certName: { type: String },
+  workingDetails: { type: String },
+  badge: { type: String }
 }, { timestamps: true });
 
 module.exports = mongoose.model('Achievement', achievementSchema);

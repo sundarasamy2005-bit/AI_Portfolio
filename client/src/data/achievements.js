@@ -1,4 +1,93 @@
 export const achievements = [
-  { name: "🏆 Hackathon Winner", desc: "Smart India Hackathon 2024 – 1st place", certImg: "https://picsum.photos/id/103/300/200", certName: "Hackathon Certificate", workingDetails: "Developed AI education platform, won ₹1,00,000.", linkedinPost: "https://linkedin.com", driveLink: "https://drive.google.com" },
-  { name: "🌟 Meta Full Stack Certified", desc: "Advanced MERN Specialization", certImg: "https://picsum.photos/id/104/300/200", certName: "Meta Certificate", workingDetails: "Completed 10+ projects, scored 95%.", linkedinPost: "https://linkedin.com", driveLink: "https://drive.google.com" }
+  {
+    id: 'cert-mern',
+    name: 'MERN Stack Web Development',
+    title: 'MERN Stack Specialization',
+    category: 'Full Stack',
+    issuer: 'Certified Developer Program',
+    desc: 'Certified in modern full-stack development covering React.js, Node.js, Express RESTful APIs, and MongoDB database architecture.',
+    certImg: 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=600&q=80',
+    certName: 'MERN Stack Specialization',
+    skills: ['React', 'Node.js', 'Express', 'MongoDB'],
+    year: '2026',
+    badge: 'Full Stack'
+  },
+  {
+    id: 'cert-python-js',
+    name: 'JavaScript (ES6+) & Python Mastery',
+    title: 'JavaScript & Python Certifications',
+    category: 'Programming',
+    issuer: 'Advanced Engineering Institute',
+    desc: 'Certified in advanced asynchronous JavaScript, ESNext architecture, functional programming, and Python backend algorithms.',
+    certImg: 'https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=600&q=80',
+    certName: 'JS & Python Certification',
+    skills: ['JavaScript ES6+', 'Python 3', 'Async/Await', 'OOP'],
+    year: '2026',
+    badge: 'Programming'
+  },
+  {
+    id: 'coding-problem-solving',
+    name: 'Data Structures & Algorithms',
+    title: 'Algorithmic Problem Solving',
+    category: 'Algorithms',
+    issuer: 'LeetCode & HackerRank',
+    desc: 'Mastery of core data structures, graph theory, dynamic programming, sorting/searching algorithms, and computational complexity.',
+    certImg: 'https://images.unsplash.com/photo-1516116211227-bbc141e97587?auto=format&fit=crop&w=600&q=80',
+    certName: 'DSA Problem Solving Badge',
+    skills: ['Data Structures', 'Algorithms', 'Dynamic Programming', 'Trees & Graphs'],
+    year: '2025',
+    badge: 'Algorithms'
+  },
+  {
+    id: 'tech-portfolio-ai',
+    name: 'AI Engineering & Generative Tech',
+    title: 'AI & Machine Learning Foundations',
+    category: 'Artificial Intelligence',
+    issuer: 'AI Developer Academy',
+    desc: 'Certified in prompt engineering, LLM integrations, OpenAI APIs, PyTorch fundamentals, and neural network foundations.',
+    certImg: 'https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=600&q=80',
+    certName: 'AI & Generative Tech Milestone',
+    skills: ['OpenAI APIs', 'Prompt Engineering', 'PyTorch', 'Vector Search'],
+    year: '2026',
+    badge: 'AI Systems'
+  },
+  {
+    id: 'cert-react-threejs',
+    name: '3D WebGL & Interactive Graphics',
+    title: 'Three.js & 3D Interactive Web',
+    category: 'Creative Tech',
+    issuer: 'Creative WebGL Guild',
+    desc: 'Specialized in Three.js, WebGL shader programming, GSAP 3D motion design, and high-performance interactive interfaces.',
+    certImg: 'https://images.unsplash.com/photo-1634017839464-5c339ebe3cb4?auto=format&fit=crop&w=600&q=80',
+    certName: '3D Web Graphics Specialist',
+    skills: ['Three.js', 'WebGL', 'Shaders', 'GSAP Animation'],
+    year: '2026',
+    badge: '3D Web'
+  },
+  {
+    id: 'workshops-bootcamps',
+    name: 'Cloud & DevOps Architecture',
+    title: 'Cloud Infrastructure & CI/CD',
+    category: 'Cloud Engineering',
+    issuer: 'Cloud Developer Summit',
+    desc: 'Hands-on credential in cloud deployment pipelines, containerization with Docker, serverless functions, and Firebase architecture.',
+    certImg: 'https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=600&q=80',
+    certName: 'Cloud & CI/CD Deployment',
+    skills: ['Firebase', 'Docker', 'CI/CD Pipelines', 'Serverless'],
+    year: '2025',
+    badge: 'Cloud Tech'
+  },
+  {
+    id: 'cert-uiux-system',
+    name: 'UI/UX Design Systems & Figma',
+    title: 'Design Systems & Component Architecture',
+    category: 'UI/UX Design',
+    issuer: 'Interaction Design Foundation',
+    desc: 'Certified in scalable design token systems, micro-interactions, responsive typography, and accessibility best practices.',
+    certImg: 'https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?auto=format&fit=crop&w=600&q=80',
+    certName: 'UI/UX Design Systems',
+    skills: ['Figma', 'Design Tokens', 'Accessibility', 'Micro-Interactions'],
+    year: '2026',
+    badge: 'Design System'
+  }
 ];

@@ -1,74 +1,107 @@
-/* Navigation — Dark Blue Theme */
-nav {
+/* ============================================
+   FOLIOBLOX NAVBAR STYLES
+   ============================================ */
+
+.folio-navbar {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  flex-wrap: wrap;
-  background: var(--nav-bg);
-  backdrop-filter: blur(12px);
-  padding: 0.8rem 5%;
-  position: sticky;
+  padding: 1.1rem 5%;
+  position: fixed;
   top: 0;
-  z-index: 200;
-  border-bottom: 1px solid var(--border);
-  transition: transform 0.3s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+  left: 0;
+  right: 0;
+  z-index: 100;
+  background: rgba(10, 15, 30, 0.4);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  transition: all 0.3s ease;
 }
-nav.nav-hidden {
-  transform: translateY(-100%);
-}
-.logo {
-  font-size: clamp(1.2rem, 5vw, 1.8rem);
+
+/* Logo */
+.folio-nav-logo {
+  font-size: 1.35rem;
   font-weight: 800;
-  background: var(--gradient-text);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  white-space: nowrap;
-}
-.nav-links {
-  display: flex;
-  flex-wrap: nowrap;
-  overflow-x: auto;
-  gap: 0.5rem;
-  -webkit-overflow-scrolling: touch;
-  scrollbar-width: thin;
-  padding-bottom: 0.2rem;
-  max-width: 100%;
-}
-.nav-links::-webkit-scrollbar { height: 3px; }
-.nav-links::-webkit-scrollbar-track { background: rgba(255,255,255,0.05); border-radius: 10px; }
-.nav-links::-webkit-scrollbar-thumb { background: var(--primary); border-radius: 10px; }
-.nav-btn {
-  background: transparent;
-  border: none;
-  font-weight: 600;
-  padding: 0.6rem 1.2rem;
+  color: #ffffff;
+  letter-spacing: -0.5px;
   cursor: pointer;
-  border-radius: var(--radius-pill);
-  color: var(--text-secondary);
-  transition: 0.2s;
-  white-space: nowrap;
-  font-size: 0.9rem;
+  transition: opacity 0.2s ease;
+  user-select: none;
 }
-.nav-btn:hover {
-  background: var(--primary);
-  color: #fff;
-  transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(59,130,246,0.4);
+
+.folio-nav-logo:hover {
+  opacity: 0.85;
 }
-.nav-btn.active {
-  color: var(--accent);
+
+/* Right Nav Controls */
+.folio-nav-right {
+  display: flex;
+  align-items: center;
+  gap: 1.8rem;
 }
-.theme-toggle {
+
+.folio-nav-links {
+  display: flex;
+  align-items: center;
+  gap: 1.6rem;
+}
+
+.folio-nav-item {
   background: none;
   border: none;
-  font-size: 1.4rem;
+  color: #cbd5e1;
+  font-size: 0.95rem;
+  font-weight: 500;
   cursor: pointer;
-  color: var(--accent);
-  margin-left: 0.8rem;
-  padding: 0.5rem;
-  border-radius: 50%;
-  transition: 0.2s;
-  flex-shrink: 0;
+  transition: color 0.2s ease;
+  padding: 0.3rem 0;
+  position: relative;
 }
-.theme-toggle:hover { background: var(--bg-secondary); transform: rotate(15deg); }
+
+.folio-nav-item:hover {
+  color: #ffffff;
+}
+
+/* CTA Button matching Reference Image */
+.folio-nav-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: #ff5722;
+  background: linear-gradient(135deg, #ff5722 0%, #f4511e 100%);
+  color: #ffffff;
+  font-size: 0.9rem;
+  font-weight: 700;
+  padding: 0.6rem 1.35rem;
+  border-radius: 9999px;
+  border: none;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+  box-shadow: 0 4px 16px rgba(255, 87, 34, 0.35);
+  white-space: nowrap;
+}
+
+.folio-nav-cta:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 22px rgba(255, 87, 34, 0.55);
+  filter: brightness(1.08);
+}
+
+.folio-nav-cta-icon {
+  font-size: 0.8rem;
+  transition: transform 0.2s ease;
+}
+
+.folio-nav-cta:hover .folio-nav-cta-icon {
+  transform: translateX(3px);
+}
+
+
+
+/* Responsive */
+@media (max-width: 868px) {
+  .folio-nav-links {
+    display: none;
+  }
+}

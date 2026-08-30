@@ -1,64 +1,56 @@
 import { useState, useEffect, useMemo } from 'react';
 import { getSkills } from '../services/skillService';
 
-export const DEFAULT_SKILL_CATEGORIES = [
+export const ORDERED_SKILL_CATEGORIES = [
   {
     id: 'frontend',
     title: 'Frontend',
+    iconKey: 'code',
     skills: [
-      { name: 'React.js', icon: 'react', level: 88, experience: '2+ Yrs', status: 'Advanced', rating: 5, color: '#61DAFB' },
-      { name: 'JavaScript (ES6+)', icon: 'javascript', level: 90, experience: '3+ Yrs', status: 'Advanced', rating: 5, color: '#F7DF1E' },
-      { name: 'HTML5', icon: 'html5', level: 95, experience: '3+ Yrs', status: 'Expert', rating: 5, color: '#E34F26' },
-      { name: 'CSS3', icon: 'css3', level: 90, experience: '3+ Yrs', status: 'Advanced', rating: 5, color: '#1572B6' },
-      { name: 'Tailwind CSS', icon: 'tailwind', level: 85, experience: '2+ Yrs', status: 'Intermediate', rating: 4, color: '#06B6D4' }
+      { name: 'HTML5', icon: 'html5', level: 95, color: '#E34F26' },
+      { name: 'CSS3', icon: 'css3', level: 90, color: '#1572B6' },
+      { name: 'JavaScript', icon: 'javascript', level: 85, color: '#F7DF1E' },
+      { name: 'Bootstrap', icon: 'bootstrap', level: 80, color: '#7952B3' },
+      { name: 'React', icon: 'react', level: 75, color: '#61DAFB' },
+      { name: 'Tailwind CSS', icon: 'tailwind', level: 75, color: '#06B6D4' }
     ]
   },
   {
-    id: 'backend',
-    title: 'Backend',
+    id: 'ui-ux-tools',
+    title: 'UI/UX & Tools',
+    iconKey: 'design',
     skills: [
-      { name: 'Node.js', icon: 'nodejs', level: 85, experience: '2+ Yrs', status: 'Advanced', rating: 4, color: '#339933' },
-      { name: 'Express.js', icon: 'express', level: 82, experience: '2+ Yrs', status: 'Intermediate', rating: 4, color: '#38BDF8' },
-      { name: 'Python', icon: 'python', level: 80, experience: '2+ Yrs', status: 'Intermediate', rating: 4, color: '#3776AB' },
-      { name: 'Java', icon: 'java', level: 78, experience: '2+ Yrs', status: 'Intermediate', rating: 4, color: '#5382A1' }
+      { name: 'Figma', icon: 'figma', level: 85, color: '#F24E1E' },
+      { name: 'Git & GitHub', icon: 'git', level: 80, color: '#F05032' },
+      { name: 'VS Code', icon: 'vscode', level: 90, color: '#007ACC' },
+      { name: 'Postman', icon: 'postman', level: 75, color: '#FF6C37' }
     ]
   },
   {
-    id: 'database',
-    title: 'Database',
+    id: 'backend-db',
+    title: 'Backend & Database',
+    iconKey: 'backend',
     skills: [
-      { name: 'MongoDB', icon: 'mongodb', level: 82, experience: '2+ Yrs', status: 'Intermediate', rating: 4, color: '#47A248' },
-      { name: 'Firebase Firestore', icon: 'firebase', level: 85, experience: '2+ Yrs', status: 'Advanced', rating: 4, color: '#FFCA28' },
-      { name: 'MySQL', icon: 'mysql', level: 78, experience: '2+ Yrs', status: 'Intermediate', rating: 4, color: '#4479A1' }
+      { name: 'Node.js', icon: 'nodejs', level: 75, color: '#339933' },
+      { name: 'Express.js', icon: 'express', level: 70, color: '#38BDF8' },
+      { name: 'MongoDB', icon: 'mongodb', level: 70, color: '#47A248' },
+      { name: 'Firebase', icon: 'firebase', level: 75, color: '#FFCA28' }
     ]
   },
   {
-    id: 'languages',
-    title: 'Languages',
+    id: 'programming',
+    title: 'Programming Languages',
+    iconKey: 'terminal',
     skills: [
-      { name: 'JavaScript', icon: 'javascript', level: 90, experience: '3+ Yrs', status: 'Advanced', rating: 5, color: '#F7DF1E' },
-      { name: 'Python', icon: 'python', level: 82, experience: '2+ Yrs', status: 'Intermediate', rating: 4, color: '#3776AB' },
-      { name: 'Java', icon: 'java', level: 78, experience: '2+ Yrs', status: 'Intermediate', rating: 4, color: '#5382A1' },
-      { name: 'C++', icon: 'cplusplus', level: 75, experience: '1+ Yr', status: 'Intermediate', rating: 3, color: '#00599C' }
-    ]
-  },
-  {
-    id: 'tools',
-    title: 'Tools & DevOps',
-    skills: [
-      { name: 'Git', icon: 'git', level: 88, experience: '3+ Yrs', status: 'Advanced', rating: 5, color: '#F05032' },
-      { name: 'GitHub', icon: 'github', level: 90, experience: '3+ Yrs', status: 'Advanced', rating: 5, color: '#F8FAFC' },
-      { name: 'VS Code', icon: 'vscode', level: 95, experience: '3+ Yrs', status: 'Expert', rating: 5, color: '#007ACC' },
-      { name: 'Postman', icon: 'postman', level: 85, experience: '2+ Yrs', status: 'Advanced', rating: 4, color: '#FF6C37' },
-      { name: 'Docker', icon: 'docker', level: 75, experience: '1+ Yr', status: 'Intermediate', rating: 3, color: '#2496ED' },
-      { name: 'Figma', icon: 'figma', level: 85, experience: '2+ Yrs', status: 'Advanced', rating: 4, color: '#F24E1E' },
-      { name: 'Vercel / Netlify', icon: 'vercel', level: 88, experience: '2+ Yrs', status: 'Advanced', rating: 4, color: '#38BDF8' }
+      { name: 'Python', icon: 'python', level: 80, color: '#3776AB' },
+      { name: 'Java', icon: 'java', level: 75, color: '#5382A1' },
+      { name: 'C++', icon: 'cplusplus', level: 70, color: '#00599C' }
     ]
   }
 ];
 
 export const useSkills = () => {
-  const [skills, setSkills] = useState(DEFAULT_SKILL_CATEGORIES);
+  const [skills, setSkills] = useState(ORDERED_SKILL_CATEGORIES);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
@@ -73,14 +65,13 @@ export const useSkills = () => {
           if (data && data.length > 0) {
             setSkills(data);
           } else {
-            setSkills(DEFAULT_SKILL_CATEGORIES);
+            setSkills(ORDERED_SKILL_CATEGORIES);
           }
         }
       } catch (err) {
         if (isMounted) {
-          // Log warning for debug, but serve default categories smoothly
-          console.info('Notice: Using default skills data until Firestore collection is populated.');
-          setSkills(DEFAULT_SKILL_CATEGORIES);
+          console.info('Notice: Using ordered skills layout until Firestore collection is populated.');
+          setSkills(ORDERED_SKILL_CATEGORIES);
           setError(err);
         }
       } finally {

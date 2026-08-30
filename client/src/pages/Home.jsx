@@ -1,41 +1,39 @@
-import React from 'react';
+import React, { useRef } from 'react';
 import Navbar from '../components/layout/Navbar';
 import Hero from '../components/Hero/Hero';
 import About from '../components/About/About';
 import Skills from '../components/Skills/Skills';
 import Projects from '../components/Projects/Projects';
-import Achievements from '../components/Achievements/Achievements';
 import Internships from '../components/Internships/Internships';
-import Education from '../components/Education/Education';
-import Resume from '../components/Resume/Resume';
+import Achievements from '../components/Achievements/Achievements';
 import Contact from '../components/Contact/Contact';
 import Footer from '../components/layout/Footer';
 import ScrollToTop from '../components/common/ScrollToTop';
+import useScrollAnimation from '../hooks/useScrollAnimation';
 
 const Home = () => {
+  const canvasRef = useRef(null);
+  useScrollAnimation(canvasRef);
+
   return (
-    <>
-      <div className="bg-3d">
-        <div className="orb orb1"></div>
-        <div className="orb orb2"></div>
-        <div className="orb orb3"></div>
-        <div className="orb orb4"></div>
-      </div>
+    <div className="portfolio-app-root">
+      {/* Scroll-driven frame animation as the primary website background */}
+      <canvas ref={canvasRef} className="bg-scroll-canvas" />
+      <div className="bg-scroll-vignette" />
+
       <Navbar />
       <main>
         <Hero />
         <About />
         <Skills />
         <Projects />
-        <Achievements />
         <Internships />
-        <Education />
-        <Resume />
+        <Achievements />
         <Contact />
       </main>
       <Footer />
       <ScrollToTop />
-    </>
+    </div>
   );
 };
 

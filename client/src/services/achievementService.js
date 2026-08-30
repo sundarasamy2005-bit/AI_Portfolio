@@ -1,8 +1,7 @@
-import { db } from '../firebase/firebase';
-import { collection, getDocs } from 'firebase/firestore';
+import api from './api';
 
-// Fetch all achievement documents from the "achievements" collection
+// Fetch all achievements from Express API
 export const getAchievements = async () => {
-  const querySnapshot = await getDocs(collection(db, 'achievements'));
-  return querySnapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+  const response = await api.get('/achievements');
+  return response.data;
 };

@@ -1,0 +1,746 @@
+/* ============================================
+   ALL PROJECTS COLLECTION PAGE
+   Elite Design, Shimmer Effects, Floating Animations & Modern UI
+   ============================================ */
+
+.all-projects-page {
+  min-height: 100vh;
+  background: #040814;
+  color: #f8fafc;
+  position: relative;
+  overflow-x: hidden;
+  padding: 2.5rem 5% 7rem;
+  font-family: inherit;
+}
+
+/* Ambient Radial Glows */
+.all-projects-glow-top {
+  position: absolute;
+  top: -180px;
+  left: 20%;
+  width: 750px;
+  height: 750px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(56, 189, 248, 0.18) 0%, rgba(37, 99, 235, 0.08) 50%, transparent 70%);
+  pointer-events: none;
+  z-index: 0;
+  filter: blur(40px);
+}
+
+.all-projects-glow-bottom {
+  position: absolute;
+  bottom: 5%;
+  right: 5%;
+  width: 650px;
+  height: 650px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(168, 85, 247, 0.15) 0%, rgba(139, 92, 246, 0.06) 50%, transparent 70%);
+  pointer-events: none;
+  z-index: 0;
+  filter: blur(40px);
+}
+
+.all-projects-glow-center {
+  position: absolute;
+  top: 45%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 800px;
+  height: 800px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(59, 130, 246, 0.07) 0%, transparent 70%);
+  pointer-events: none;
+  z-index: 0;
+  filter: blur(60px);
+}
+
+.all-projects-container {
+  max-width: 1350px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 1;
+}
+
+/* Header & Back Button */
+.all-projects-header {
+  display: flex;
+  align-items: center;
+  margin-bottom: 2rem;
+}
+
+.all-projects-back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(15, 23, 42, 0.85);
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  color: #38bdf8;
+  padding: 0.7rem 1.4rem;
+  border-radius: 30px;
+  font-size: 0.92rem;
+  font-weight: 700;
+  cursor: pointer;
+  width: max-content;
+  transition: all 0.25s ease;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.5), 0 0 15px rgba(56, 189, 248, 0.15);
+}
+
+.all-projects-back-btn:hover {
+  background: #38bdf8;
+  color: #040814;
+  border-color: #38bdf8;
+  box-shadow: 0 8px 25px rgba(56, 189, 248, 0.45);
+}
+
+/* ============================================
+   HERO SHOWCASE BANNER with Picture 2 & Robot
+   ============================================ */
+
+.all-projects-hero-banner {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1.25fr 0.75fr;
+  align-items: center;
+  gap: 3rem;
+  background: linear-gradient(135deg, rgba(15, 23, 42, 0.85) 0%, rgba(8, 14, 28, 0.95) 100%);
+  border: 1.5px solid rgba(56, 189, 248, 0.28);
+  border-radius: 36px;
+  padding: 3.2rem 3.5rem;
+  margin-bottom: 3.5rem;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.75), inset 0 1px 0 rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  overflow: hidden;
+}
+
+.hero-banner-mesh-glow {
+  position: absolute;
+  top: -50%;
+  right: -20%;
+  width: 600px;
+  height: 600px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(56, 189, 248, 0.18) 0%, rgba(168, 85, 247, 0.12) 50%, transparent 70%);
+  pointer-events: none;
+  filter: blur(50px);
+}
+
+.all-projects-hero-left {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+  position: relative;
+  z-index: 2;
+}
+
+.all-projects-hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(56, 189, 248, 0.12);
+  color: #38bdf8;
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  padding: 6px 18px;
+  border-radius: 30px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  width: max-content;
+  box-shadow: 0 4px 15px rgba(56, 189, 248, 0.15);
+}
+
+.live-pulse-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #22c55e;
+  box-shadow: 0 0 10px #22c55e;
+  animation: pulse-live 2s infinite ease-in-out;
+}
+
+@keyframes pulse-live {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.4; transform: scale(1.3); }
+}
+
+.all-projects-main-title {
+  font-size: 3.2rem;
+  font-weight: 900;
+  letter-spacing: -1.2px;
+  line-height: 1.12;
+  margin: 0;
+  color: #ffffff;
+}
+
+.all-projects-main-title .highlight-text {
+  background: linear-gradient(135deg, #38bdf8 0%, #a855f7 60%, #ec4899 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.all-projects-main-subtitle {
+  color: #94a3b8;
+  font-size: 1.1rem;
+  line-height: 1.65;
+  margin: 0;
+  max-width: 620px;
+}
+
+/* Robot Stage & Floating Tech Chips */
+.all-projects-hero-right {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.all-projects-robot-stage {
+  position: relative;
+  width: 100%;
+  max-width: 380px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.all-projects-robot-wrapper {
+  position: relative;
+  width: 100%;
+  height: 330px;
+  border-radius: 28px;
+  overflow: hidden;
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.8), 0 0 40px rgba(56, 189, 248, 0.3);
+  border: 1.5px solid rgba(56, 189, 248, 0.35);
+  background: #080e1e;
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.all-projects-robot-wrapper:hover {
+  transform: translateY(-8px) scale(1.02);
+  border-color: rgba(56, 189, 248, 0.7);
+  box-shadow: 0 30px 75px rgba(0, 0, 0, 0.9), 0 0 50px rgba(56, 189, 248, 0.45);
+}
+
+.all-projects-robot-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Floating Tech Chips */
+.floating-chip {
+  position: absolute;
+  z-index: 10;
+  padding: 8px 16px;
+  border-radius: 20px;
+  font-size: 0.82rem;
+  font-weight: 800;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+.chip-react {
+  top: -15px;
+  left: -20px;
+  background: rgba(14, 26, 52, 0.92);
+  border: 1px solid rgba(56, 189, 248, 0.5);
+  color: #38bdf8;
+}
+
+.chip-ai {
+  top: 40px;
+  right: -25px;
+  background: rgba(36, 18, 56, 0.92);
+  border: 1px solid rgba(168, 85, 247, 0.5);
+  color: #c084fc;
+}
+
+.chip-design {
+  bottom: -15px;
+  left: 20px;
+  background: rgba(45, 20, 30, 0.92);
+  border: 1px solid rgba(244, 63, 94, 0.5);
+  color: #fb7185;
+}
+
+/* ============================================
+   HORIZONTAL BANNER CARDS LIST (Matching Reference Image 2)
+   ============================================ */
+
+.all-projects-horizontal-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2.2rem;
+  width: 100%;
+}
+
+/* Base Banner Card */
+.all-projects-banner-card {
+  position: relative;
+  display: grid;
+  grid-template-columns: 130px 220px 1fr;
+  align-items: center;
+  gap: 2.5rem;
+  background: linear-gradient(135deg, rgba(16, 24, 45, 0.85) 0%, rgba(8, 14, 28, 0.95) 100%);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-radius: 32px;
+  padding: 2rem 2.8rem;
+  cursor: pointer;
+  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  overflow: hidden;
+}
+
+/* ============================================
+   DYNAMIC THEME STYLES (GOLD, CYAN, PURPLE, EMERALD, ROSE, ETC.)
+   ============================================ */
+
+/* Theme Gold (Card 01 / Featured) */
+.all-projects-banner-card.theme-gold {
+  border: 1.5px solid rgba(234, 179, 8, 0.45);
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.75), 0 0 35px rgba(234, 179, 8, 0.15), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+.all-projects-banner-card.theme-gold:hover {
+  border-color: #facc15;
+  box-shadow: 0 30px 75px rgba(0, 0, 0, 0.85), 0 0 50px rgba(234, 179, 8, 0.35), inset 0 1px 1px rgba(255, 255, 255, 0.25);
+}
+.all-projects-banner-card.theme-gold .banner-outlined-number {
+  -webkit-text-stroke: 2.2px #eab308;
+  color: transparent;
+  filter: drop-shadow(0 0 16px rgba(234, 179, 8, 0.6));
+}
+.all-projects-banner-card.theme-gold .banner-project-title {
+  color: #facc15;
+}
+.all-projects-banner-card.theme-gold .banner-category-pill {
+  background: rgba(234, 179, 8, 0.15);
+  color: #facc15;
+  border: 1px solid rgba(234, 179, 8, 0.4);
+}
+
+/* Theme Cyan (Card 02 / 3D WebGL) */
+.all-projects-banner-card.theme-cyan {
+  border: 1.5px solid rgba(56, 189, 248, 0.35);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7), 0 0 25px rgba(56, 189, 248, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+.all-projects-banner-card.theme-cyan:hover {
+  border-color: #38bdf8;
+  box-shadow: 0 30px 70px rgba(37, 99, 235, 0.4), 0 0 35px rgba(56, 189, 248, 0.35);
+}
+.all-projects-banner-card.theme-cyan .banner-outlined-number {
+  -webkit-text-stroke: 2.2px #38bdf8;
+  color: transparent;
+  filter: drop-shadow(0 0 14px rgba(56, 189, 248, 0.5));
+}
+.all-projects-banner-card.theme-cyan .banner-project-title {
+  color: #ffffff;
+}
+.all-projects-banner-card.theme-cyan:hover .banner-project-title {
+  color: #38bdf8;
+}
+.all-projects-banner-card.theme-cyan .banner-category-pill {
+  background: rgba(56, 189, 248, 0.15);
+  color: #38bdf8;
+  border: 1px solid rgba(56, 189, 248, 0.4);
+}
+
+/* Theme Purple (Card 03 / AI System) */
+.all-projects-banner-card.theme-purple {
+  border: 1.5px solid rgba(168, 85, 247, 0.35);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7), 0 0 25px rgba(168, 85, 247, 0.12);
+}
+.all-projects-banner-card.theme-purple:hover {
+  border-color: #c084fc;
+  box-shadow: 0 30px 70px rgba(168, 85, 247, 0.4), 0 0 35px rgba(168, 85, 247, 0.35);
+}
+.all-projects-banner-card.theme-purple .banner-outlined-number {
+  -webkit-text-stroke: 2.2px #c084fc;
+  color: transparent;
+  filter: drop-shadow(0 0 14px rgba(168, 85, 247, 0.5));
+}
+.all-projects-banner-card.theme-purple .banner-project-title {
+  color: #ffffff;
+}
+.all-projects-banner-card.theme-purple:hover .banner-project-title {
+  color: #c084fc;
+}
+.all-projects-banner-card.theme-purple .banner-category-pill {
+  background: rgba(168, 85, 247, 0.15);
+  color: #c084fc;
+  border: 1px solid rgba(168, 85, 247, 0.4);
+}
+
+/* Theme Emerald (Card 04 / Real-Time Data) */
+.all-projects-banner-card.theme-emerald {
+  border: 1.5px solid rgba(52, 211, 153, 0.35);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7), 0 0 25px rgba(52, 211, 153, 0.12);
+}
+.all-projects-banner-card.theme-emerald:hover {
+  border-color: #34d399;
+  box-shadow: 0 30px 70px rgba(16, 185, 129, 0.4), 0 0 35px rgba(52, 211, 153, 0.35);
+}
+.all-projects-banner-card.theme-emerald .banner-outlined-number {
+  -webkit-text-stroke: 2.2px #34d399;
+  color: transparent;
+  filter: drop-shadow(0 0 14px rgba(52, 211, 153, 0.5));
+}
+.all-projects-banner-card.theme-emerald .banner-project-title {
+  color: #ffffff;
+}
+.all-projects-banner-card.theme-emerald:hover .banner-project-title {
+  color: #34d399;
+}
+.all-projects-banner-card.theme-emerald .banner-category-pill {
+  background: rgba(52, 211, 153, 0.15);
+  color: #34d399;
+  border: 1px solid rgba(52, 211, 153, 0.4);
+}
+
+/* Theme Rose (Card 05 / Exam Pro) */
+.all-projects-banner-card.theme-rose {
+  border: 1.5px solid rgba(251, 113, 133, 0.35);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7), 0 0 25px rgba(251, 113, 133, 0.12);
+}
+.all-projects-banner-card.theme-rose:hover {
+  border-color: #fb7185;
+  box-shadow: 0 30px 70px rgba(244, 63, 94, 0.4), 0 0 35px rgba(251, 113, 133, 0.35);
+}
+.all-projects-banner-card.theme-rose .banner-outlined-number {
+  -webkit-text-stroke: 2.2px #fb7185;
+  color: transparent;
+  filter: drop-shadow(0 0 14px rgba(251, 113, 133, 0.5));
+}
+.all-projects-banner-card.theme-rose .banner-project-title {
+  color: #ffffff;
+}
+.all-projects-banner-card.theme-rose:hover .banner-project-title {
+  color: #fb7185;
+}
+.all-projects-banner-card.theme-rose .banner-category-pill {
+  background: rgba(251, 113, 133, 0.15);
+  color: #fb7185;
+  border: 1px solid rgba(251, 113, 133, 0.4);
+}
+
+/* Theme Indigo, Amber, Magenta, Teal Fallbacks */
+.all-projects-banner-card.theme-indigo,
+.all-projects-banner-card.theme-amber,
+.all-projects-banner-card.theme-magenta,
+.all-projects-banner-card.theme-teal {
+  border: 1.5px solid rgba(59, 130, 246, 0.25);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7);
+}
+.all-projects-banner-card.theme-indigo:hover,
+.all-projects-banner-card.theme-amber:hover,
+.all-projects-banner-card.theme-magenta:hover,
+.all-projects-banner-card.theme-teal:hover {
+  border-color: #38bdf8;
+  box-shadow: 0 30px 70px rgba(37, 99, 235, 0.35), 0 0 30px rgba(56, 189, 248, 0.25);
+}
+.all-projects-banner-card.theme-indigo .banner-outlined-number,
+.all-projects-banner-card.theme-amber .banner-outlined-number,
+.all-projects-banner-card.theme-magenta .banner-outlined-number,
+.all-projects-banner-card.theme-teal .banner-outlined-number {
+  -webkit-text-stroke: 2px rgba(255, 255, 255, 0.22);
+  color: transparent;
+  transition: all 0.3s ease;
+}
+.all-projects-banner-card.theme-indigo:hover .banner-outlined-number,
+.all-projects-banner-card.theme-amber:hover .banner-outlined-number,
+.all-projects-banner-card.theme-magenta:hover .banner-outlined-number,
+.all-projects-banner-card.theme-teal:hover .banner-outlined-number {
+  -webkit-text-stroke-color: #38bdf8;
+  filter: drop-shadow(0 0 14px rgba(56, 189, 248, 0.5));
+}
+.all-projects-banner-card.theme-indigo .banner-project-title,
+.all-projects-banner-card.theme-amber .banner-project-title,
+.all-projects-banner-card.theme-magenta .banner-project-title,
+.all-projects-banner-card.theme-teal .banner-project-title {
+  color: #ffffff;
+}
+.all-projects-banner-card.theme-indigo .banner-category-pill,
+.all-projects-banner-card.theme-amber .banner-category-pill,
+.all-projects-banner-card.theme-magenta .banner-category-pill,
+.all-projects-banner-card.theme-teal .banner-category-pill {
+  background: rgba(56, 189, 248, 0.15);
+  color: #38bdf8;
+  border: 1px solid rgba(56, 189, 248, 0.35);
+}
+
+/* ============================================
+   CARD COLUMNS LAYOUT
+   ============================================ */
+
+/* Left Column: Huge Number (01, 02...) */
+.banner-card-number-col {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  user-select: none;
+}
+
+.banner-outlined-number {
+  font-size: 5rem;
+  font-weight: 900;
+  font-family: inherit;
+  line-height: 1;
+  letter-spacing: -2px;
+}
+
+/* Middle Column: Thumbnail Picture Preview with Vignette Frame */
+.banner-card-img-col {
+  position: relative;
+  width: 210px;
+  height: 145px;
+  border-radius: 22px;
+  overflow: hidden;
+  background: #080e1e;
+  border: 1.5px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.6);
+  flex-shrink: 0;
+}
+
+.banner-card-img-col img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.all-projects-banner-card:hover .banner-card-img-col img {
+  transform: scale(1.08);
+}
+
+/* Right Column: Title, Subtitle, Tech Pills & Actions */
+.banner-card-info-col {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  position: relative;
+  z-index: 2;
+}
+
+.banner-card-text-block {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.banner-project-header-row {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.banner-project-title {
+  font-size: 2.2rem;
+  font-weight: 900;
+  letter-spacing: -0.6px;
+  margin: 0;
+  line-height: 1.2;
+  transition: color 0.25s ease;
+}
+
+.banner-category-pill {
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  padding: 3px 10px;
+  border-radius: 12px;
+}
+
+.banner-project-tagline {
+  font-size: 1.02rem;
+  color: #94a3b8;
+  margin: 0;
+  line-height: 1.5;
+  font-weight: 500;
+  max-width: 680px;
+}
+
+/* Tech Pills Row */
+.banner-tech-pills-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.banner-tech-tag {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #cbd5e1;
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: 12px;
+  transition: all 0.2s ease;
+}
+
+.all-projects-banner-card:hover .banner-tech-tag {
+  background: rgba(56, 189, 248, 0.12);
+  border-color: rgba(56, 189, 248, 0.35);
+  color: #38bdf8;
+}
+
+/* Action Buttons Row */
+.banner-card-actions-row {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  flex-wrap: wrap;
+  margin-top: 0.2rem;
+}
+
+/* Square rounded icon buttons (GitHub & Live Link) */
+.banner-icon-action-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #cbd5e1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.15rem;
+  text-decoration: none;
+  transition: all 0.25s ease;
+  backdrop-filter: blur(8px);
+}
+
+.banner-icon-action-btn:hover {
+  background: rgba(56, 189, 248, 0.2);
+  border-color: #38bdf8;
+  color: #38bdf8;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 15px rgba(56, 189, 248, 0.35);
+}
+
+/* MORE DETAILS Button */
+.banner-more-details-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(15, 23, 42, 0.95);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #ffffff;
+  font-size: 0.88rem;
+  font-weight: 800;
+  letter-spacing: 1.2px;
+  padding: 0.72rem 1.8rem;
+  border-radius: 14px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  font-family: inherit;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+}
+
+.more-details-arrow {
+  font-size: 0.85rem;
+  transition: transform 0.25s ease;
+}
+
+.banner-more-details-btn:hover {
+  background: #ffffff;
+  color: #040814;
+  border-color: #ffffff;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 22px rgba(255, 255, 255, 0.3);
+}
+
+.banner-more-details-btn:hover .more-details-arrow {
+  transform: translateX(4px);
+}
+
+/* ============================================
+   RESPONSIVE BREAKPOINTS (Tablet & Mobile)
+   ============================================ */
+
+@media (max-width: 1024px) {
+  .all-projects-hero-banner {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+    padding: 2.4rem;
+  }
+
+  .all-projects-robot-stage {
+    max-width: 320px;
+    margin: 0 auto;
+  }
+
+  .all-projects-robot-wrapper {
+    height: 270px;
+  }
+
+  .all-projects-banner-card {
+    grid-template-columns: 100px 180px 1fr;
+    gap: 1.8rem;
+    padding: 1.6rem 2rem;
+  }
+
+  .banner-outlined-number {
+    font-size: 4rem;
+  }
+
+  .banner-card-img-col {
+    width: 180px;
+    height: 125px;
+  }
+
+  .banner-project-title {
+    font-size: 1.8rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .all-projects-page {
+    padding: 2rem 4% 5rem;
+  }
+
+  .all-projects-banner-card {
+    grid-template-columns: 1fr;
+    gap: 1.4rem;
+    padding: 1.6rem;
+    border-radius: 26px;
+  }
+
+  .banner-card-number-col {
+    justify-content: flex-start;
+  }
+
+  .banner-outlined-number {
+    font-size: 3.2rem;
+  }
+
+  .banner-card-img-col {
+    width: 100%;
+    height: 190px;
+    border-radius: 18px;
+  }
+
+  .banner-project-title {
+    font-size: 1.6rem;
+  }
+
+  .banner-project-tagline {
+    font-size: 0.95rem;
+  }
+
+  .all-projects-main-title {
+    font-size: 2.3rem;
+  }
+
+  .chip-react,
+  .chip-ai,
+  .chip-design {
+    display: none;
+  }
+}

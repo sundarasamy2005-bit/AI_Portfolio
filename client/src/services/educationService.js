@@ -1,8 +1,7 @@
-import { db } from '../firebase/firebase';
-import { collection, getDocs } from 'firebase/firestore';
+import api from './api';
 
-// Fetch all education documents from the "education" collection
+// Fetch all education entries from Express API
 export const getEducation = async () => {
-  const querySnapshot = await getDocs(collection(db, 'education'));
-  return querySnapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+  const response = await api.get('/education');
+  return response.data;
 };

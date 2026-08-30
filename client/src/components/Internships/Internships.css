@@ -1,0 +1,409 @@
+/* ============================================
+   INTERNSHIPS MODULE — Horizontal Scroll & Track
+   Matching Reference Images 1, 2 & 3
+   ============================================ */
+
+.internships-section {
+  position: relative;
+  padding: 5.5rem 5%;
+  max-width: 1350px;
+  margin: 0 auto;
+  z-index: 2;
+}
+
+/* ============================================
+   USER HORIZONTAL SCROLL CONTAINER & TRACKER
+   ============================================ */
+
+.internships-scroll-container {
+  width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 1.2rem 0 2rem 0;
+  margin-top: 2rem;
+  position: relative;
+  -webkit-overflow-scrolling: touch;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: thin;
+  scrollbar-color: #38bdf8 rgba(255, 255, 255, 0.05);
+  mask-image: linear-gradient(to right, transparent, black 2%, black 98%, transparent);
+  -webkit-mask-image: linear-gradient(to right, transparent, black 2%, black 98%, transparent);
+}
+
+/* Custom sleek scrollbar for moving points tracker */
+.internships-scroll-container::-webkit-scrollbar {
+  height: 6px;
+}
+
+.internships-scroll-container::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 10px;
+  margin: 0 2rem;
+}
+
+.internships-scroll-container::-webkit-scrollbar-thumb {
+  background: #38bdf8;
+  border-radius: 10px;
+  box-shadow: inset 0 0 4px rgba(0, 0, 0, 0.3);
+  cursor: grab;
+}
+
+.internships-scroll-container::-webkit-scrollbar-thumb:hover {
+  background: #0ea5e9;
+}
+
+.internships-cards-track {
+  display: flex;
+  width: max-content;
+  gap: 1.8rem;
+  padding: 0.5rem 1.2rem;
+}
+
+/* ============================================
+   CARD SHELL — Reference Image 1
+   ============================================ */
+
+.intern-flip-card {
+  position: relative;
+  width: 300px;
+  min-width: 300px;
+  max-width: 300px;
+  height: 420px;
+  flex-shrink: 0;
+  scroll-snap-align: center;
+  border-radius: 24px;
+  overflow: hidden;
+  cursor: pointer;
+  background: #0f172a;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(59, 130, 246, 0.22);
+  transition: box-shadow 0.35s ease, border-color 0.35s ease, transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  display: flex;
+  flex-direction: column;
+}
+
+.intern-flip-card:hover {
+  box-shadow: 0 28px 70px rgba(37, 99, 235, 0.35), inset 0 1px 1px rgba(255, 255, 255, 0.2);
+  border-color: rgba(56, 189, 248, 0.55);
+}
+
+/* Arrow Link Icon — Top Right Corner (Reference Image 1) */
+.intern-card-arrow-btn {
+  position: absolute;
+  top: 1.1rem;
+  right: 1.1rem;
+  z-index: 10;
+  width: 36px;
+  height: 36px;
+  border-radius: 12px;
+  background: rgba(15, 23, 42, 0.75);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #f8fafc;
+  font-size: 0.82rem;
+  transition: all 0.25s ease;
+}
+
+.intern-flip-card:hover .intern-card-arrow-btn {
+  background: rgba(37, 99, 235, 0.9);
+  border-color: rgba(56, 189, 248, 0.6);
+  transform: scale(1.1) rotate(5deg);
+}
+
+/* Background Image Layer */
+.intern-card-bg-image {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: #090d16;
+}
+
+.intern-card-bg-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.intern-flip-card:hover .intern-card-bg-image img {
+  transform: scale(1.08);
+}
+
+/* Bottom-Left Briefcase Badge (Reference Image 1) */
+.intern-card-bottom-badge {
+  position: absolute;
+  bottom: 1.1rem;
+  left: 1.1rem;
+  z-index: 10;
+}
+
+.intern-overlay-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  background: rgba(168, 85, 247, 0.35);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: #e9d5ff;
+  border: 1px solid rgba(168, 85, 247, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.15rem;
+  flex-shrink: 0;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.4), 0 0 14px rgba(168, 85, 247, 0.3);
+  transition: transform 0.25s ease, background 0.25s ease;
+}
+
+.intern-flip-card:hover .intern-overlay-icon {
+  transform: scale(1.08);
+  background: rgba(168, 85, 247, 0.55);
+}
+
+/* ============================================
+   INTERNSHIP CERTIFICATE MODAL (Reference Image 2 & 3)
+   ============================================ */
+
+.intern-modal-backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 999999;
+  background: rgba(3, 7, 18, 0.92);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  overflow-y: auto;
+}
+
+.intern-modal-container {
+  position: relative;
+  max-width: 860px;
+  width: 100%;
+  max-height: 90vh;
+  background: #0b1120;
+  border: 1px solid rgba(59, 130, 246, 0.35);
+  border-radius: 26px;
+  overflow-y: auto;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.95), 0 0 40px rgba(37, 99, 235, 0.3);
+  display: flex;
+  flex-direction: column;
+}
+
+/* Modal Close Button (Reference Image 2) */
+.intern-modal-close-btn {
+  position: absolute;
+  top: 1.1rem;
+  right: 1.1rem;
+  z-index: 20;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: rgba(15, 23, 42, 0.85);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.intern-modal-close-btn:hover {
+  background: #ef4444;
+  border-color: #ef4444;
+  transform: scale(1.1) rotate(90deg);
+  box-shadow: 0 0 15px rgba(239, 68, 68, 0.6);
+}
+
+/* Modal Image Display (Reference Image 2) */
+.intern-modal-image-wrapper {
+  position: relative;
+  width: 100%;
+  max-height: 480px;
+  min-height: 280px;
+  background: #070b14;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.intern-modal-img {
+  width: 100%;
+  height: 100%;
+  max-height: 480px;
+  object-fit: cover;
+  display: block;
+}
+
+/* Modal Body / Details (Reference Image 3) */
+.intern-modal-body {
+  padding: 1.8rem 2rem 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+  background: linear-gradient(180deg, #0b1120 0%, #070b14 100%);
+}
+
+.intern-modal-header-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.intern-modal-title-group {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.intern-modal-role-row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.intern-modal-briefcase-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: rgba(168, 85, 247, 0.25);
+  color: #c084fc;
+  border: 1px solid rgba(168, 85, 247, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+}
+
+.intern-modal-role {
+  font-size: 1.45rem;
+  font-weight: 800;
+  color: #f8fafc;
+  margin: 0;
+}
+
+.intern-modal-company {
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: #38bdf8;
+}
+
+.intern-modal-external-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0.65rem 1.3rem;
+  border-radius: 40px;
+  background: rgba(56, 189, 248, 0.15);
+  color: #38bdf8;
+  border: 1px solid rgba(56, 189, 248, 0.4);
+  font-size: 0.88rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: all 0.25s ease;
+  white-space: nowrap;
+}
+
+.intern-modal-external-btn:hover {
+  background: #38bdf8;
+  color: #0b1120;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 16px rgba(56, 189, 248, 0.4);
+}
+
+.intern-modal-ext-icon {
+  font-size: 0.8rem;
+}
+
+.intern-modal-meta-row {
+  display: flex;
+  align-items: center;
+  gap: 1.8rem;
+  flex-wrap: wrap;
+}
+
+.intern-modal-meta-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.9rem;
+  color: #94a3b8;
+  font-weight: 500;
+}
+
+.intern-modal-meta-icon {
+  color: #38bdf8;
+  font-size: 0.95rem;
+}
+
+.intern-modal-tech-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+
+.intern-modal-tech-pill {
+  background: rgba(59, 130, 246, 0.15);
+  color: #f1f5f9;
+  font-size: 0.82rem;
+  font-weight: 600;
+  padding: 5px 14px;
+  border-radius: 20px;
+  border: 1px solid rgba(59, 130, 246, 0.3);
+}
+
+/* ============================================
+   RESPONSIVE BREAKPOINTS
+   ============================================ */
+
+@media (max-width: 768px) {
+  .intern-flip-card {
+    width: 270px;
+    min-width: 270px;
+    max-width: 270px;
+    height: 390px;
+  }
+
+  .intern-modal-body {
+    padding: 1.4rem;
+  }
+
+  .intern-modal-role {
+    font-size: 1.25rem;
+  }
+}
+
+@media (max-width: 580px) {
+  .intern-flip-card {
+    width: 250px;
+    min-width: 250px;
+    max-width: 250px;
+    height: 370px;
+  }
+
+  .intern-modal-header-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .intern-modal-external-btn {
+    justify-content: center;
+  }
+}

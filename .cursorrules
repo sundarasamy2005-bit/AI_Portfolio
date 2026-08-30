@@ -22,3 +22,8 @@ Never lump logic into single files. You must use strict MVC separation immediate
 ### 3. Frontend Modularity (`client/`)
 - **CSS**: Never rely on a single monolithic `index.css`. Extract styling into modular, component-specific files (e.g., `components/Navbar/Navbar.css`) and import them directly into their `.jsx` files to preserve the exact original styling.
 - **State & Utils**: Utilize `context/` for global state (like Auth) and `utils/` for helper functions.
+
+### 4. MongoDB Atlas Connection & Environment Variable Guardrails
+- **Strict Environment Variable Alignment**: Always verify the exact key name in `.env` (`MONGODB_URI` vs `MONGO_URI`). `mongoose.connect()` must reference `process.env.MONGODB_URI || process.env.MONGO_URI` explicitly to prevent unintentional fallback to localhost `mongodb://127.0.0.1:27017`.
+- **Host & Database Connection Verification**: Always log `mongoose.connection.host` and `mongoose.connection.name` upon successful connection so Atlas cluster connection is empirically verified.
+- **MongooseServerSelectionError Diagnosis**: If `MongooseServerSelectionError` occurs with `ReplicaSetNoPrimary`, do NOT alter code logic or remove connection strings. Instruct the user to add their current IP address or `0.0.0.0/0` (Allow Access From Anywhere) in **MongoDB Atlas → Security → Network Access**.

@@ -1,8 +1,7 @@
-import { db } from '../firebase/firebase';
-import { collection, getDocs } from 'firebase/firestore';
+import api from './api';
 
-// Fetch all internship documents from the "internships" collection
+// Fetch all internships from Express API
 export const getInternships = async () => {
-  const querySnapshot = await getDocs(collection(db, 'internships'));
-  return querySnapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+  const response = await api.get('/internships');
+  return response.data;
 };

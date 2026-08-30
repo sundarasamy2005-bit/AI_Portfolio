@@ -1,34 +1,14 @@
 const mongoose = require('mongoose');
 
 const internshipSchema = new mongoose.Schema({
-  title: {
-    type: String,
-    required: true,
-  },
-  tech: {
-    type: String,
-    required: true,
-  },
-  desc: {
-    type: String,
-    required: true,
-  },
-  certImg: {
-    type: String, // URL of certificate image
-    required: true,
-  },
-  certName: {
-    type: String,
-  },
-  linkedinLink: {
-    type: String,
-  },
-  implantBadge: {
-    type: String,
-  },
-  driveLink: {
-    type: String,
-  }
+  role: { type: String, required: true },
+  title: { type: String },
+  company: { type: String, required: true },
+  duration: { type: String },
+  location: { type: String },
+  technologies: [{ type: String }],
+  certificateUrl: { type: String },
+  certImg: { type: String }
 }, { timestamps: true });
 
 module.exports = mongoose.model('Internship', internshipSchema);

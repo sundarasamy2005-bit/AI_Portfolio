@@ -67,7 +67,7 @@ const About = () => {
       <div className={`about-header ${isVisible ? 'about-animate' : ''}`}>
         <h2 className="section-title">About Me</h2>
         <p className="about-subtitle">
-          Get to know more about me, my journey, and my passion for technology.
+          
         </p>
       </div>
 
@@ -86,15 +86,6 @@ const About = () => {
 
         {/* Right: Content */}
         <div className="about-content-col">
-          {/* Name & Title */}
-          <div className="about-intro">
-            <span className="about-hello">Hello! I'm</span>
-            <h3 className="about-name">{aboutData.name}</h3>
-            <span className="about-title">{aboutData.title}</span>
-          </div>
-
-          <div className="about-divider"></div>
-
           {/* Biography */}
           <div className="about-block">
             <h4 className="about-block-heading">
@@ -113,45 +104,6 @@ const About = () => {
             <p className="about-text">{aboutData.careerObjective}</p>
           </div>
 
-          <div className="about-divider"></div>
-
-          {/* Personal Info */}
-          <div className="about-block">
-            <h4 className="about-block-heading">
-              <i className="fas fa-id-card"></i> Personal Details
-            </h4>
-            <div className="about-info-grid">
-              {aboutData.personalInfo.map((item, i) => (
-                <div className="about-info-row" key={i}>
-                  <span className="about-info-icon"><i className={item.icon}></i></span>
-                  <span className="about-info-label">{item.label}</span>
-                  {item.link ? (
-                    <a href={item.link} className="about-info-value about-info-link">{item.value}</a>
-                  ) : (
-                    <span className="about-info-value">{item.value}</span>
-                  )}
-                </div>
-              ))}
-            </div>
-          </div>
-
-          <div className="about-divider"></div>
-
-          {/* Quick Facts */}
-          <div className="about-block">
-            <h4 className="about-block-heading">
-              <i className="fas fa-bolt"></i> Quick Facts
-            </h4>
-            <div className="about-facts-grid">
-              {aboutData.quickFacts.map((fact, i) => (
-                <div className="about-fact-item" key={i}>
-                  <i className="fas fa-check-circle"></i>
-                  <span>{fact}</span>
-                </div>
-              ))}
-            </div>
-          </div>
-
           {/* Resume Button */}
           <button className="about-resume-btn" onClick={downloadResume}>
             <i className="fas fa-file-download"></i> Download Resume
@@ -159,12 +111,6 @@ const About = () => {
         </div>
       </div>
 
-      {/* Statistics */}
-      <div className={`about-stats-row ${isVisible ? 'about-animate' : ''}`}>
-        {aboutData.stats.map((stat, i) => (
-          <StatCard key={i} label={stat.label} value={stat.value} suffix={stat.suffix} />
-        ))}
-      </div>
     </section>
   );
 };

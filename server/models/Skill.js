@@ -1,22 +1,17 @@
 const mongoose = require('mongoose');
 
-const skillSchema = new mongoose.Schema({
-  name: {
-    type: String,
-    required: true,
-  },
-  icon: {
-    type: String, // e.g., "fab fa-html5"
-    required: true,
-  },
-  percent: {
-    type: Number,
-    required: true,
-  },
-  color: {
-    type: String, // e.g., "#e34c26"
-    required: true,
-  }
+const skillItemSchema = new mongoose.Schema({
+  name: { type: String, required: true },
+  icon: { type: String, required: true },
+  level: { type: Number, required: true },
+  color: { type: String, required: true }
+}, { _id: false });
+
+const skillCategorySchema = new mongoose.Schema({
+  categoryId: { type: String, required: true },
+  title: { type: String, required: true },
+  iconKey: { type: String, required: true },
+  skills: [skillItemSchema]
 }, { timestamps: true });
 
-module.exports = mongoose.model('Skill', skillSchema);
+module.exports = mongoose.model('Skill', skillCategorySchema);
