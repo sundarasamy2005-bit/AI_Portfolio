@@ -1,6 +1,27 @@
-/* ============================================
-   FOLIOBLOX NAVBAR STYLES
-   ============================================ */
+/* ============================================================
+   FOLIOBLOX NAVBAR — Premium Navigation System
+   Features: glassmorphism, scroll-spy, scroll-progress, mobile menu
+   ============================================================ */
+
+/* ---- Scroll Progress Bar ---- */
+.scroll-progress-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 2px;
+  background: linear-gradient(90deg, #ff5722, #f97316, #ff5722);
+  background-size: 200% 100%;
+  animation: progress-shimmer 2s linear infinite;
+  z-index: 200;
+  transition: width 0.1s linear;
+  pointer-events: none;
+  box-shadow: 0 0 8px rgba(255, 87, 34, 0.6);
+}
+
+@keyframes progress-shimmer {
+  0%   { background-position: 200% center; }
+  100% { background-position: -200% center; }
+}
 
 .folio-navbar {
   display: flex;
@@ -12,11 +33,20 @@
   left: 0;
   right: 0;
   z-index: 100;
-  background: rgba(10, 15, 30, 0.4);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+  background: rgba(10, 15, 30, 0.55);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-  transition: all 0.3s ease;
+  transition: background 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Stronger glass when user has scrolled */
+.folio-navbar--scrolled {
+  background: rgba(5, 7, 14, 0.82);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border-bottom-color: rgba(255, 87, 34, 0.15);
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.4);
 }
 
 /* Logo */
@@ -38,37 +68,109 @@
 .folio-nav-right {
   display: flex;
   align-items: center;
-  gap: 1.8rem;
+  gap: 2.2rem;
 }
 
 .folio-nav-links {
   display: flex;
   align-items: center;
-  gap: 1.6rem;
+  gap: 2rem;
 }
 
+/* ============================================================
+   KINETIC ROLLING TEXT HOVER ANIMATION (Matching Video)
+   Container clips overflow; on hover, top text rolls up out of view
+   and bottom clone rolls in from below with pixel perfection.
+   ============================================================ */
+
 .folio-nav-item {
-  background: none;
+  background: transparent;
   border: none;
-  color: #cbd5e1;
-  font-size: 0.95rem;
-  font-weight: 500;
   cursor: pointer;
-  transition: color 0.2s ease;
-  padding: 0.3rem 0;
+  padding: 0.35rem 0.5rem;
+  display: inline-flex;
+  align-items: center;
+  flex-direction: column;
+  justify-content: center;
+  gap: 3px;
+  font-family: inherit;
+  user-select: none;
+  outline: none;
   position: relative;
 }
 
-.folio-nav-item:hover {
-  color: #ffffff;
+/* Active section indicator dot */
+.nav-active-dot {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #ff5722;
+  box-shadow: 0 0 6px rgba(255, 87, 34, 0.7);
+  animation: dot-appear 0.25s ease forwards;
 }
 
-/* CTA Button matching Reference Image */
+@keyframes dot-appear {
+  from { opacity: 0; transform: scale(0); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+/* Active nav text uses coral color */
+.folio-nav-item--active .nav-roll-top {
+  color: #ff5722;
+}
+
+.nav-roll-box {
+  position: relative;
+  display: inline-block;
+  overflow: hidden;
+  line-height: 1.25;
+}
+
+.nav-roll-top {
+  display: block;
+  font-size: 0.92rem;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  color: #f1f5f9;
+  white-space: nowrap;
+  transition: transform 0.38s cubic-bezier(0.76, 0, 0.24, 1);
+  will-change: transform;
+  transform: translateY(0%);
+}
+
+.nav-roll-bottom {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 100%;
+  display: block;
+  font-size: 0.92rem;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  color: #ffffff;
+  white-space: nowrap;
+  transition: transform 0.38s cubic-bezier(0.76, 0, 0.24, 1);
+  will-change: transform;
+  transform: translateY(0%);
+  text-shadow: 0 0 12px rgba(255, 255, 255, 0.75);
+}
+
+/* Kinetic Vertical Roll Upward on Hover */
+.folio-nav-item:hover .nav-roll-top {
+  transform: translateY(-100%);
+}
+
+.folio-nav-item:hover .nav-roll-bottom {
+  transform: translateY(-100%);
+}
+
+/* CTA Button */
 .folio-nav-cta {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  background: #ff5722;
   background: linear-gradient(135deg, #ff5722 0%, #f4511e 100%);
   color: #ffffff;
   font-size: 0.9rem;
@@ -97,11 +199,225 @@
   transform: translateX(3px);
 }
 
+/* ============================================================
+   MOBILE NAVIGATION (<= 868px)
+   ============================================================ */
 
+/* Hamburger Toggle Button */
+.folio-hamburger {
+  display: none;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 28px;
+  height: 20px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  position: relative;
+  z-index: 120;
+  outline: none;
+}
 
-/* Responsive */
+.hamburger-line {
+  width: 100%;
+  height: 2.5px;
+  background: #ff5722;
+  border-radius: 4px;
+  transition: transform 0.35s cubic-bezier(0.76, 0, 0.24, 1), opacity 0.25s ease;
+  transform-origin: center;
+}
+
+.folio-hamburger.open .hamburger-line:nth-child(1) {
+  transform: translateY(8.75px) rotate(45deg);
+}
+
+.folio-hamburger.open .hamburger-line:nth-child(2) {
+  opacity: 0;
+  transform: scaleX(0);
+}
+
+.folio-hamburger.open .hamburger-line:nth-child(3) {
+  transform: translateY(-8.75px) rotate(-45deg);
+}
+
+/* Mobile Glassmorphic Overlay */
+.folio-mobile-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.65);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  z-index: 95;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.35s cubic-bezier(0.76, 0, 0.24, 1), visibility 0.35s ease;
+}
+
+.folio-mobile-overlay.open {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* Mobile Slide-Down Menu */
+.folio-mobile-menu {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  min-height: 100vh;
+  max-height: 100vh;
+  overflow-y: auto;
+  background: rgba(5, 7, 14, 0.92);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  z-index: 105;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 2rem;
+  padding: 5rem 2rem 3rem;
+  transform: translateY(-100%);
+  transition: transform 0.35s cubic-bezier(0.76, 0, 0.24, 1);
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.6);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.folio-mobile-menu.open {
+  transform: translateY(0);
+}
+
+.folio-mobile-links {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.folio-mobile-nav-item {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 0.5rem 1rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: inherit;
+  user-select: none;
+  outline: none;
+  font-size: 1.6rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: rgba(241, 245, 249, 0.75);
+  transition: color 0.25s ease;
+}
+
+.folio-mobile-nav-item.active {
+  color: #ff5722;
+  text-shadow: 0 0 20px rgba(255, 87, 34, 0.4);
+}
+
+.folio-mobile-nav-item:hover,
+.folio-mobile-nav-item:active {
+  color: #ff5722;
+}
+
+.mobile-nav-roll-box {
+  position: relative;
+  display: inline-block;
+  overflow: hidden;
+  line-height: 1.25;
+}
+
+.mobile-nav-roll-top {
+  display: block;
+  font-size: 1.6rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #f1f5f9;
+  white-space: nowrap;
+  transition: transform 0.35s cubic-bezier(0.76, 0, 0.24, 1);
+  will-change: transform;
+  transform: translateY(0%);
+}
+
+.mobile-nav-roll-bottom {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 100%;
+  display: block;
+  font-size: 1.6rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #ff5722;
+  white-space: nowrap;
+  transition: transform 0.35s cubic-bezier(0.76, 0, 0.24, 1);
+  will-change: transform;
+  transform: translateY(0%);
+  text-shadow: 0 0 12px rgba(255, 87, 34, 0.5);
+}
+
+.folio-mobile-nav-item:hover .mobile-nav-roll-top,
+.folio-mobile-nav-item:active .mobile-nav-roll-top {
+  transform: translateY(-100%);
+}
+
+.folio-mobile-nav-item:hover .mobile-nav-roll-bottom,
+.folio-mobile-nav-item:active .mobile-nav-roll-bottom {
+  transform: translateY(-100%);
+}
+
+.folio-mobile-cta {
+  font-size: 1.05rem;
+  padding: 0.8rem 1.8rem;
+  margin-top: 0.5rem;
+}
+
+/* Responsive Breakpoints */
 @media (max-width: 868px) {
   .folio-nav-links {
     display: none;
+  }
+
+  .folio-desktop-cta {
+    display: none;
+  }
+
+  .folio-hamburger {
+    display: flex;
+  }
+
+  .folio-mobile-overlay {
+    display: block;
+  }
+
+  .folio-mobile-menu {
+    display: flex;
+  }
+}
+
+/* ---- Reduced motion ---- */
+@media (prefers-reduced-motion: reduce) {
+  .scroll-progress-bar {
+    animation: none;
+  }
+  .nav-roll-top,
+  .nav-roll-bottom,
+  .mobile-nav-roll-top,
+  .mobile-nav-roll-bottom {
+    transition: none;
+  }
+  .folio-mobile-menu {
+    transition: opacity 0.2s ease;
+    transform: none;
+  }
+  .folio-mobile-menu.open {
+    transform: none;
   }
 }

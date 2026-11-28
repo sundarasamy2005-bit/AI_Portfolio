@@ -1,0 +1,34 @@
+/* ============================================================
+   SECTION TITLE — Premium animated section headers
+   Principles: intentional hierarchy, clear visual rhythm
+   ============================================================ */
+
+.section-header {
+  margin-bottom: 2.8rem;
+}
+
+.section-header--left {
+  text-align: left;
+}
+
+.section-header--center {
+  text-align: center;
+}
+
+/* Override the global .section-title if needed for subtitle spacing */
+.section-header .section-subtitle {
+  font-size: clamp(0.9rem, 1.4vw, 1.05rem);
+  color: var(--text-secondary);
+  line-height: 1.65;
+  margin-top: 0.75rem;
+  max-width: 600px;
+  font-weight: 400;
+}
+
+.section-header--left .section-subtitle {
+  margin-left: 0;
+}
+
+.section-header--center .section-subtitle {
+  margin: 0.75rem auto 0;
+}

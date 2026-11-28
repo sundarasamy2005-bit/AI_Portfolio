@@ -2,6 +2,7 @@ import './About.css';
 import React, { useEffect, useState, useRef } from 'react';
 import { aboutData } from './AboutData';
 
+/* Animated counter stat card */
 const StatCard = ({ label, value, suffix }) => {
   const [count, setCount] = useState(0);
   const cardRef = useRef(null);
@@ -48,7 +49,7 @@ const About = () => {
       ([entry]) => {
         if (entry.isIntersecting) setIsVisible(true);
       },
-      { threshold: 0.15 }
+      { threshold: 0.1 }
     );
     if (sectionRef.current) observer.observe(sectionRef.current);
     return () => observer.disconnect();
@@ -66,9 +67,6 @@ const About = () => {
       {/* Section Header */}
       <div className={`about-header ${isVisible ? 'about-animate' : ''}`}>
         <h2 className="section-title">About Me</h2>
-        <p className="about-subtitle">
-          
-        </p>
       </div>
 
       <div className={`about-container ${isVisible ? 'about-animate' : ''}`}>
@@ -80,6 +78,7 @@ const About = () => {
               className="about-profile-img"
               src={aboutData.profileImage}
               alt={aboutData.name}
+              loading="lazy"
             />
           </div>
         </div>
@@ -105,12 +104,27 @@ const About = () => {
           </div>
 
           {/* Resume Button */}
-          <button className="about-resume-btn" onClick={downloadResume}>
+          <button className="about-resume-btn" onClick={downloadResume} aria-label="Download Resume PDF">
             <i className="fas fa-file-download"></i> Download Resume
           </button>
         </div>
       </div>
 
+      {/* Stats Row — animated counters */}
+      <div
+        className={`about-stats-row ${isVisible ? 'about-animate' : ''}`}
+        role="list"
+        aria-label="Key statistics"
+      >
+        {aboutData.stats.map((stat) => (
+          <StatCard
+            key={stat.label}
+            label={stat.label}
+            value={stat.value}
+            suffix={stat.suffix}
+          />
+        ))}
+      </div>
     </section>
   );
 };

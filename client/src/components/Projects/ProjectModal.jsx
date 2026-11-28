@@ -1,159 +1,269 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useState, useCallback, useRef } from 'react';
 import { createPortal } from 'react-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import { FaTimes, FaGithub, FaExternalLinkAlt, FaRocket, FaCode } from 'react-icons/fa';
+import {
+  FaTimes, FaExternalLinkAlt, FaCode,
+  FaCalendarAlt, FaLayerGroup, FaCheckCircle,
+} from 'react-icons/fa';
+import './ProjectModal.css';
 
-const modalVariants = {
-  hidden: { opacity: 0, scale: 0.92, y: 35 },
-  visible: {
-    opacity: 1,
-    scale: 1,
-    y: 0,
-    transition: { type: 'spring', damping: 26, stiffness: 320 }
-  },
-  exit: {
-    opacity: 0,
-    scale: 0.92,
-    y: 25,
-    transition: { duration: 0.2 }
-  }
-};
-
+/* ─────────────────────────── Animation Variants ─────────────────────────── */
 const backdropVariants = {
-  hidden: { opacity: 0 },
-  visible: { opacity: 1, transition: { duration: 0.25 } },
-  exit: { opacity: 0, transition: { duration: 0.2 } }
+  hidden:  { opacity: 0 },
+  visible: { opacity: 1, transition: { duration: 0.28 } },
+  exit:    { opacity: 0, transition: { duration: 0.22 } },
 };
 
+const panelVariants = {
+  hidden:  { opacity: 0, y: 55, scale: 0.95 },
+  visible: {
+    opacity: 1, y: 0, scale: 1,
+    transition: { type: 'spring', damping: 26, stiffness: 320, delay: 0.04 },
+  },
+  exit: { opacity: 0, y: 30, scale: 0.95, transition: { duration: 0.22 } },
+};
+
+/* ─────────────────────────── Skeleton Image ─────────────────────────── */
+const SkeletonImage = ({ src, alt }) => {
+  const [loaded,  setLoaded]  = useState(false);
+  const [errored, setErrored] = useState(false);
+
+  const onLoad  = useCallback(() => setLoaded(true), []);
+  const onError = useCallback(() => { setLoaded(true); setErrored(true); }, []);
+
+  return (
+    <div className="pm-img-wrapper">
+      {!loaded && <div className="pm-img-skeleton" aria-hidden="true" />}
+      {!errored ? (
+        <img
+          src={src} alt={alt}
+          className={`pm-hero-img${loaded ? ' pm-hero-img--loaded' : ''}`}
+          onLoad={onLoad} onError={onError} loading="lazy"
+        />
+      ) : (
+        <div className="pm-img-fallback" aria-label="Image unavailable">
+          <FaLayerGroup />
+        </div>
+      )}
+      <div className="pm-hero-gradient" aria-hidden="true" />
+    </div>
+  );
+};
+
+/* ─────────────────────────── Lerp helper ─────────────────────────── */
+const lerp = (a, b, t) => a + (b - a) * t;
+
+/* ─────────────────────────── Main Modal ─────────────────────────── */
 const ProjectModal = ({ project, onClose }) => {
+  /* ── 3-D cursor-tilt state ── */
+  const panelRef  = useRef(null);
+  const animRef   = useRef(null);
+  const targetRef = useRef({ x: 0, y: 0 });
+  const [tilt,  setTilt]  = useState({ x: 0, y: 0 });
+  const [glare, setGlare] = useState({ x: 50, y: 50 });
+
+  /* Smooth rAF lerp loop */
+  const tick = useCallback(() => {
+    setTilt(prev => {
+      const nx = lerp(prev.x, targetRef.current.x, 0.09);
+      const ny = lerp(prev.y, targetRef.current.y, 0.09);
+      if (Math.abs(nx - prev.x) < 0.01 && Math.abs(ny - prev.y) < 0.01) return prev;
+      return { x: nx, y: ny };
+    });
+    animRef.current = requestAnimationFrame(tick);
+  }, []);
+
   useEffect(() => {
-    const handleKeyDown = (e) => {
-      if (e.key === 'Escape') onClose();
+    animRef.current = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(animRef.current);
+  }, [tick]);
+
+  const handleMouseMove = useCallback((e) => {
+    const el = panelRef.current;
+    if (!el) return;
+    const r = el.getBoundingClientRect();
+    const dx = e.clientX - (r.left + r.width / 2);
+    const dy = e.clientY - (r.top  + r.height / 2);
+    const max = 8;
+    targetRef.current = {
+      x: (dy / (r.height / 2)) * -max,
+      y: (dx / (r.width  / 2)) *  max,
     };
+    setGlare({
+      x: ((e.clientX - r.left) / r.width)  * 100,
+      y: ((e.clientY - r.top)  / r.height) * 100,
+    });
+  }, []);
 
-    if (project) {
-      document.body.style.overflow = 'hidden';
-      window.addEventListener('keydown', handleKeyDown);
-    }
+  const handleMouseLeave = useCallback(() => {
+    targetRef.current = { x: 0, y: 0 };
+    setGlare({ x: 50, y: 50 });
+  }, []);
 
+  /* ── Keyboard / scroll lock ── */
+  useEffect(() => {
+    if (!project) return;
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    const onKey = (e) => { if (e.key === 'Escape') onClose(); };
+    window.addEventListener('keydown', onKey);
     return () => {
-      document.body.style.overflow = 'unset';
-      window.removeEventListener('keydown', handleKeyDown);
+      document.body.style.overflow = prev;
+      window.removeEventListener('keydown', onKey);
     };
   }, [project, onClose]);
 
   if (!project) return null;
 
   const {
-    title,
-    name,
-    category = 'Web Application',
-    description,
-    details,
-    image,
-    img,
-    github,
-    liveDemo,
-    live,
-    technologies = [],
-    languages
+    title, name, category = 'Web Application',
+    description, details, image, img,
+    github, liveDemo, live,
+    technologies = [], languages,
+    year, status = 'Completed',
   } = project;
 
-  const projectTitle = name || title || 'Project';
-  const projectImg = img || image || 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=1200&q=80';
-  const projectDesc = details || description;
+  const projectTitle = name  || title  || 'Project';
+  const projectImg   = img   || image  ||
+    'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=1200&q=80';
+  const projectDesc  = details || description;
+  const liveUrl      = liveDemo || live;
+
   const projectTechs = technologies.length > 0
     ? technologies
-    : (languages ? languages.split(',').map((s) => s.trim()) : ['React', 'JavaScript', 'Tailwind', 'Node.js']);
-  const liveUrl = liveDemo || live;
+    : (languages ? languages.split(',').map(s => s.trim()) : ['React', 'Node.js']);
 
-  const modalContent = (
+  /* Feature highlights — first 3 comma-delimited phrases */
+  const highlights = projectDesc
+    ? projectDesc.split(',').slice(0, 3).map(s => s.trim()).filter(Boolean)
+    : [];
+
+  /* ── Portal content ── */
+  const content = (
     <AnimatePresence>
       {project && (
         <motion.div
-          className="modal-overlay active ref3-portal-backdrop"
-          onClick={onClose}
+          className="pm-backdrop"
           variants={backdropVariants}
-          initial="hidden"
-          animate="visible"
-          exit="exit"
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby="modal-project-title"
+          initial="hidden" animate="visible" exit="exit"
+          onClick={onClose}
+          role="dialog" aria-modal="true" aria-labelledby="pm-title"
         >
+          {/* 3-D Tilt Panel */}
           <motion.div
-            className="ref3-modal-container"
-            onClick={(e) => e.stopPropagation()}
-            variants={modalVariants}
-            initial="hidden"
-            animate="visible"
-            exit="exit"
+            ref={panelRef}
+            className="pm-panel"
+            variants={panelVariants}
+            initial="hidden" animate="visible" exit="exit"
+            onClick={e => e.stopPropagation()}
+            onMouseMove={handleMouseMove}
+            onMouseLeave={handleMouseLeave}
             tabIndex={-1}
+            style={{
+              transform: `perspective(900px) rotateX(${tilt.x}deg) rotateY(${tilt.y}deg)`,
+              willChange: 'transform',
+            }}
           >
-            {/* Top Close Button */}
-            <button
-              className="ref3-modal-close-btn"
-              onClick={onClose}
-              aria-label="Close project details"
-            >
+            {/* Cursor-following glare overlay */}
+            <div
+              className="pm-glare"
+              aria-hidden="true"
+              style={{
+                background: `radial-gradient(circle at ${glare.x}% ${glare.y}%,
+                  rgba(56,189,248,0.13) 0%, rgba(255,87,34,0.06) 40%, transparent 65%)`,
+              }}
+            />
+
+            {/* Close button */}
+            <button className="pm-close" onClick={onClose} aria-label="Close project details">
               <FaTimes />
             </button>
 
-            {/* Main Picture Banner with Gradient Frame */}
-            <div className="ref3-modal-hero-media">
-              <img src={projectImg} alt={projectTitle} className="ref3-modal-main-img" />
-              <div className="ref3-hero-gradient-overlay" />
-            </div>
+            {/* Hero image with skeleton loader */}
+            <SkeletonImage src={projectImg} alt={projectTitle} />
 
-            {/* Modal Body Content */}
-            <div className="ref3-modal-body">
-              {/* Category & Status Bar */}
-              <div className="ref3-modal-header-meta">
-                <div className="ref3-category-badge">
-                  <span className="ref3-live-dot" />
-                  <span>{category.toUpperCase()}</span>
+            {/* Body */}
+            <div className="pm-body">
+
+              {/* Meta: category + year + status */}
+              <div className="pm-meta-row">
+                <span className="pm-category-badge">
+                  <span className="pm-live-dot" aria-hidden="true" />
+                  {category.toUpperCase()}
+                </span>
+                {year && (
+                  <span className="pm-meta-chip">
+                    <FaCalendarAlt aria-hidden="true" /> {year}
+                  </span>
+                )}
+                <span className="pm-meta-chip pm-status-chip">
+                  <FaCheckCircle aria-hidden="true" /> {status}
+                </span>
+              </div>
+
+              {/* Title */}
+              <h2 id="pm-title" className="pm-title">{projectTitle}</h2>
+
+              {/* ── Skills / Tech Stack — auto-rotating pills ── */}
+              <div className="pm-skills-section">
+                <span className="pm-skills-label">Tech Stack</span>
+                <div className="pm-tech-row" aria-label="Technologies used">
+                  {projectTechs.map((tech, i) => (
+                    <span key={i} className="pm-tech-pill">
+                      {tech.toUpperCase()}
+                    </span>
+                  ))}
                 </div>
               </div>
 
-              {/* Project Title */}
-              <h2 id="modal-project-title" className="ref3-modal-title">
-                {projectTitle}
-              </h2>
+              {/* Description */}
+              <p className="pm-desc">{projectDesc}</p>
 
-              {/* Technologies Pills */}
-              <div className="ref3-tech-pills-row" aria-label="Technologies used">
-                {projectTechs.map((tech, idx) => (
-                  <span key={idx} className="ref3-tech-pill">
-                    {tech.toUpperCase()}
-                  </span>
-                ))}
-              </div>
+              {/* Feature highlights */}
+              {highlights.length > 0 && (
+                <ul className="pm-highlights" aria-label="Key features">
+                  {highlights.map((h, i) => (
+                    <motion.li
+                      key={i}
+                      className="pm-highlight-item"
+                      initial={{ opacity: 0, x: -14 }}
+                      animate={{ opacity: 1, x: 0 }}
+                      transition={{ delay: 0.45 + i * 0.1 }}
+                    >
+                      <span className="pm-highlight-dot" aria-hidden="true" />
+                      {h}
+                    </motion.li>
+                  ))}
+                </ul>
+              )}
 
-              {/* Detailed Description */}
-              <p className="ref3-modal-desc">{projectDesc}</p>
-
-              {/* Action Buttons */}
-              <div className="ref3-modal-actions-row">
+              {/* ── Action Buttons ── */}
+              <div className="pm-actions">
                 {liveUrl && liveUrl !== '#' && (
-                  <a
+                  <motion.a
                     href={liveUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="ref3-btn-visit-live"
+                    className="pm-btn-live"
+                    whileHover={{ scale: 1.05, y: -3 }}
+                    whileTap={{ scale: 0.97 }}
                   >
-                    <FaRocket className="ref3-btn-icon" /> Visit Live
-                  </a>
+                    <FaExternalLinkAlt className="pm-btn-icon" aria-hidden="true" />
+                    <span>Open Live Demo</span>
+                  </motion.a>
                 )}
-
                 {github && github !== '#' && (
-                  <a
+                  <motion.a
                     href={github}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="ref3-btn-view-source"
+                    className="pm-btn-source"
+                    whileHover={{ scale: 1.05, y: -3 }}
+                    whileTap={{ scale: 0.97 }}
                   >
-                    <FaCode className="ref3-btn-icon" /> View Source
-                  </a>
+                    <FaCode className="pm-btn-icon" aria-hidden="true" />
+                    <span>View Source</span>
+                  </motion.a>
                 )}
               </div>
             </div>
@@ -163,7 +273,7 @@ const ProjectModal = ({ project, onClose }) => {
     </AnimatePresence>
   );
 
-  return createPortal(modalContent, document.body);
+  return createPortal(content, document.body);
 };
 
 export default React.memo(ProjectModal);

@@ -79,15 +79,18 @@ const ContactForm = () => {
         className="contact-submit-btn"
         disabled={loading}
       >
-        {loading ? (
-          <>
-            <FaSpinner className="animate-spin text-lg" /> Sending...
-          </>
-        ) : (
-          <>
-            <FaPaperPlane /> Send Message
-          </>
-        )}
+        <span className="liquid-btn-wave" aria-hidden="true" />
+        <span className="liquid-btn-content">
+          {loading ? (
+            <>
+              <FaSpinner className="animate-spin text-lg" /> Sending...
+            </>
+          ) : (
+            <>
+              <FaPaperPlane /> Send Message
+            </>
+          )}
+        </span>
       </button>
 
       {status && (

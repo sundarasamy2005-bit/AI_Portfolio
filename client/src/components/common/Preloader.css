@@ -1,0 +1,152 @@
+/* ============================================================
+   CINEMATIC PRELOADER — CHASING SQUARES LOADING ANIMATION
+   ============================================================ */
+
+.folio-preloader {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.8rem;
+  background: radial-gradient(circle at 50% 45%, #1c0c05 0%, #090504 55%, #030203 100%);
+  overflow: hidden;
+  user-select: none;
+}
+
+.preloader-ambient-glow {
+  position: absolute;
+  width: 440px;
+  height: 440px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(249, 115, 22, 0.28) 0%, rgba(56, 189, 248, 0.12) 50%, transparent 72%);
+  filter: blur(60px);
+  animation: preloader-pulse 2.4s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+
+@keyframes preloader-pulse {
+  0%   { transform: scale(0.9); opacity: 0.7; }
+  100% { transform: scale(1.15); opacity: 1; }
+}
+
+/* Chasing Squares Stage */
+.preloader-chase-stage {
+  position: relative;
+  width: 78px;
+  height: 78px;
+  z-index: 2;
+}
+
+.chase-square {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 26px;
+  height: 26px;
+  border-radius: 6px;
+  animation: chasing-squares 1.8s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+
+.chase-square--1 {
+  background: linear-gradient(135deg, #fb923c, #ea580c);
+  box-shadow: 0 0 20px rgba(249, 115, 22, 0.75);
+  animation-delay: 0s;
+}
+
+.chase-square--2 {
+  background: linear-gradient(135deg, #38bdf8, #2563eb);
+  box-shadow: 0 0 20px rgba(56, 189, 248, 0.75);
+  animation-delay: -0.6s;
+}
+
+.chase-square--3 {
+  background: linear-gradient(135deg, #fbbf24, #f97316);
+  box-shadow: 0 0 20px rgba(251, 191, 36, 0.7);
+  animation-delay: -1.2s;
+}
+
+@keyframes chasing-squares {
+  0% {
+    transform: translate(0, 0) scale(1);
+  }
+  12.5% {
+    transform: translate(52px, 0) scale(0.92);
+  }
+  25% {
+    transform: translate(52px, 0) scale(1);
+  }
+  37.5% {
+    transform: translate(52px, 52px) scale(0.92);
+  }
+  50% {
+    transform: translate(52px, 52px) scale(1);
+  }
+  62.5% {
+    transform: translate(0, 52px) scale(0.92);
+  }
+  75% {
+    transform: translate(0, 52px) scale(1);
+  }
+  87.5% {
+    transform: translate(0, 0) scale(0.92);
+  }
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+}
+
+.preloader-monogram {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1.75rem;
+  font-weight: 800;
+  color: #ffffff;
+  letter-spacing: 3px;
+  text-shadow: 0 0 22px rgba(249, 115, 22, 0.55);
+  z-index: 2;
+}
+
+.preloader-dot {
+  color: #f97316;
+}
+
+.preloader-progress-wrap {
+  width: min(280px, 75vw);
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  z-index: 2;
+}
+
+.preloader-bar-track {
+  width: 100%;
+  height: 3px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.1);
+  overflow: hidden;
+}
+
+.preloader-bar-fill {
+  height: 100%;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, #f97316 0%, #fb923c 55%, #38bdf8 100%);
+  box-shadow: 0 0 14px rgba(249, 115, 22, 0.75);
+  transition: width 0.08s linear;
+}
+
+.preloader-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
+  color: #a8a29e;
+}
+
+.preloader-pct {
+  color: #fdba74;
+  font-weight: 700;
+}

@@ -1,0 +1,96 @@
+/* ============================================================
+   LIQUID LOGO — Animated metallic/shimmer brand mark
+   Pure CSS — no WebGL required
+   Principles: intentional, distinctive, premium
+   ============================================================ */
+
+.liquid-logo {
+  display: inline-flex;
+  align-items: center;
+  cursor: pointer;
+  user-select: none;
+  outline: none;
+  gap: 0;
+}
+
+.liquid-logo-text {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+/* ---- Initials (animated gradient shimmer) ---- */
+.liquid-logo-initials {
+  font-size: 1.45rem;
+  font-weight: 900;
+  letter-spacing: -0.5px;
+  line-height: 1;
+  /* Gradient text */
+  background: linear-gradient(
+    120deg,
+    #ffffff 0%,
+    #f1f5f9 30%,
+    #ff5722 50%,
+    #f1f5f9 70%,
+    #ffffff 100%
+  );
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: logo-shimmer 4s linear infinite;
+  filter: drop-shadow(0 0 8px rgba(255, 87, 34, 0.3));
+  transition: filter 0.3s ease;
+}
+
+.liquid-logo:hover .liquid-logo-initials {
+  filter: drop-shadow(0 0 14px rgba(255, 87, 34, 0.6));
+  animation-duration: 1.8s;
+}
+
+@keyframes logo-shimmer {
+  0%   { background-position: 200% center; }
+  100% { background-position: -200% center; }
+}
+
+/* ---- Separator dot ---- */
+.liquid-logo-separator {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #ff5722;
+  display: inline-block;
+  flex-shrink: 0;
+  box-shadow: 0 0 6px rgba(255, 87, 34, 0.5);
+  animation: logo-pulse 2s ease-in-out infinite;
+}
+
+@keyframes logo-pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%       { opacity: 0.6; transform: scale(0.7); }
+}
+
+/* ---- Full word ---- */
+.liquid-logo-full {
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  color: rgba(255, 255, 255, 0.85);
+  transition: color 0.25s ease;
+}
+
+.liquid-logo:hover .liquid-logo-full {
+  color: #ffffff;
+}
+
+/* ---- Reduced motion ---- */
+@media (prefers-reduced-motion: reduce) {
+  .liquid-logo-initials {
+    animation: none;
+    background: linear-gradient(120deg, #ffffff 0%, #ff5722 100%);
+    background-size: 100% 100%;
+  }
+  .liquid-logo-separator {
+    animation: none;
+  }
+}

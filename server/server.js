@@ -6,11 +6,24 @@ const path = require('path');
 
 dotenv.config();
 
+const rateLimit = require('express-rate-limit');
+
+// Contact form rate limiter — 5 submissions per 15 minutes per IP
+const contactLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  max: 5,
+  message: { message: 'Too many contact requests. Please try again later.' },
+  standardHeaders: true,
+  legacyHeaders: false
+});
+
 const app = express();
 
 // Middleware
 app.use(cors({
-  origin: ['http://localhost:5173', 'http://localhost:3000'],
+  origin: process.env.CLIENT_URLS 
+    ? process.env.CLIENT_URLS.split(',').map(s => s.trim())
+    : ['http://localhost:5173', 'http://localhost:3000'],
   credentials: true
 }));
 app.use(express.json());
@@ -49,7 +62,7 @@ app.use('/api/skills', require('./routes/skillRoutes'));
 app.use('/api/internships', require('./routes/internshipRoutes'));
 app.use('/api/achievements', require('./routes/achievementRoutes'));
 app.use('/api/education', require('./routes/educationRoutes'));
-app.use('/api/messages', require('./routes/messageRoutes'));
+app.use('/api/messages', contactLimiter, require('./routes/messageRoutes'));
 
 const { errorHandler } = require('./middleware/errorMiddleware');
 app.use(errorHandler);

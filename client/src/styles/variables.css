@@ -1,46 +1,62 @@
-/* ============================================
-   DESIGN SYSTEM — Dark Blue Portfolio Theme
-   ============================================ */
+/* ============================================================
+   DESIGN SYSTEM — Cinematic Dark + Coral Portfolio
+   Single source of truth for all design tokens
+   ============================================================ */
 :root {
-  /* Backgrounds */
-  --bg-primary: #0F172A;
-  --bg-secondary: #1E293B;
-  --bg-tertiary: #334155;
-  --bg-footer: #020617;
+  /* Core backgrounds */
+  --bg-primary:    #05070e;
+  --bg-secondary:  rgba(13, 18, 36, 0.5);
+  --bg-card:       rgba(15, 23, 42, 0.45);
+  --bg-tertiary:   rgba(30, 41, 59, 0.5);
+  --bg-footer:     rgba(5, 7, 14, 0.95);
 
-  /* Brand Colors */
-  --primary: #3B82F6;
-  --primary-hover: #2563EB;
-  --accent: #38BDF8;
+  /* Brand */
+  --primary:       #ff5722;
+  --primary-hover: #f4511e;
+  --accent:        #ff5722;
+  --accent-muted:  rgba(255, 87, 34, 0.15);
 
   /* Text */
-  --text-primary: #F8FAFC;
-  --text-secondary: #94A3B8;
+  --text-primary:   #ffffff;
+  --text-secondary: #94a3b8;
+  --text-muted:     #64748b;
 
-  /* Status */
-  --success: #22C55E;
-  --warning: #F59E0B;
-  --danger: #EF4444;
+  /* Borders */
+  --border:        rgba(255, 255, 255, 0.10);
+  --border-hover:  rgba(255, 87, 34, 0.6);
+  --border-subtle: rgba(255, 255, 255, 0.06);
 
-  /* Borders & Effects */
-  --border: rgba(59,130,246,0.2);
-  --border-hover: #38BDF8;
-  --radius: 16px;
-  --radius-lg: 24px;
-  --radius-pill: 40px;
-  --transition: all 0.3s ease;
+  /* Radius */
+  --radius:    12px;
+  --radius-lg: 20px;
+  --radius-xl: 28px;
+  --radius-pill: 9999px;
 
   /* Shadows */
-  --shadow-card: 0 8px 24px rgba(0,0,0,0.25);
-  --shadow-card-hover: 0 12px 30px rgba(56,189,248,0.25);
-  --shadow-btn: 0 0 8px rgba(59,130,246,0.4);
-  --shadow-btn-hover: 0 0 25px rgba(59,130,246,0.6);
+  --shadow-card:       0 10px 30px rgba(0, 0, 0, 0.4);
+  --shadow-card-hover: 0 16px 40px rgba(255, 87, 34, 0.2);
+  --shadow-btn:        0 4px 16px rgba(255, 87, 34, 0.35);
+  --shadow-btn-hover:  0 8px 24px rgba(255, 87, 34, 0.55);
 
   /* Gradients */
-  --gradient-hero: linear-gradient(135deg, #0F172A 0%, #1E3A8A 50%, #3B82F6 100%);
-  --gradient-text: linear-gradient(120deg, #3B82F6, #38BDF8);
-  --gradient-progress: linear-gradient(90deg, #3B82F6, #38BDF8);
+  --gradient-brand: linear-gradient(135deg, #ff5722 0%, #f4511e 100%);
+  --gradient-text:  linear-gradient(135deg, #ffffff 0%, #f1f5f9 60%, #ff5722 100%);
+  --gradient-glass: linear-gradient(135deg, rgba(255,255,255,0.08) 0%, rgba(255,255,255,0.03) 100%);
 
   /* Navbar */
-  --nav-bg: rgba(15,23,42,0.9);
+  --nav-bg: rgba(5, 7, 14, 0.5);
+
+  /* Transitions */
+  --transition:    all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  --transition-fast: all 0.18s ease;
+
+  /* Typography scale */
+  --font-display: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+  --font-body:    'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono:    'JetBrains Mono', 'Fira Code', monospace;
+
+  /* Status */
+  --success: #22c55e;
+  --warning: #f59e0b;
+  --danger:  #ef4444;
 }

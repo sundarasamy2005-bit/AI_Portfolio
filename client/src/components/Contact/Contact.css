@@ -37,129 +37,431 @@
   line-height: 1.75;
 }
 
-.contact-cards-stack {
+/* ============================================
+   DUAL-ORBIT ROTATING CONTACT HUB
+   ============================================ */
+
+.contact-orbit-wrapper {
   display: flex;
   flex-direction: column;
-  gap: 1.2rem;
-}
-
-/* Quick Card Layout */
-.contact-quick-card {
-  display: flex;
   align-items: center;
-  gap: 1.2rem;
-  padding: 1.2rem 1.4rem;
+  gap: 1.4rem;
+  width: 100%;
 }
 
-.contact-icon-box {
-  width: 50px;
-  height: 50px;
-  border-radius: 14px;
+.contact-orbit-stage {
+  --inner-r: 92px;
+  --outer-r: 158px;
+  position: relative;
+  width: 380px;
+  height: 380px;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 1.3rem;
+  margin: 0.4rem auto;
+  user-select: none;
+}
+
+/* Central Hub Circle */
+.orbit-center-hub {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 66px;
+  height: 66px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, rgba(56, 189, 248, 0.28), rgba(15, 23, 42, 0.96));
+  border: 1.5px solid rgba(56, 189, 248, 0.55);
+  box-shadow: 0 0 28px rgba(56, 189, 248, 0.35), inset 0 0 14px rgba(56, 189, 248, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 6;
+}
+
+.orbit-center-pulse {
+  position: absolute;
+  inset: -8px;
+  border-radius: 50%;
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  animation: orbit-hub-pulse 2.6s ease-out infinite;
+  pointer-events: none;
+}
+
+@keyframes orbit-hub-pulse {
+  0%   { transform: scale(0.92); opacity: 0.85; }
+  100% { transform: scale(1.45); opacity: 0; }
+}
+
+.orbit-center-icon {
+  font-size: 1.35rem;
+  color: #38BDF8;
+  filter: drop-shadow(0 0 8px rgba(56, 189, 248, 0.65));
+}
+
+/* Orbit Rings */
+.orbit-ring {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+/* First Round: Inner Orbit — Clockwise */
+.orbit-ring--inner {
+  width: calc(var(--inner-r) * 2);
+  height: calc(var(--inner-r) * 2);
+  border: 1px dashed rgba(56, 189, 248, 0.32);
+  box-shadow: 0 0 24px rgba(56, 189, 248, 0.08);
+  z-index: 4;
+  animation: orbit-spin-cw 18s linear infinite;
+}
+
+/* Second Round: Outer Orbit — Counter-Clockwise */
+.orbit-ring--outer {
+  width: calc(var(--outer-r) * 2);
+  height: calc(var(--outer-r) * 2);
+  border: 1px solid rgba(59, 130, 246, 0.25);
+  box-shadow: 0 0 32px rgba(37, 99, 235, 0.1);
+  z-index: 3;
+  animation: orbit-spin-ccw 24s linear infinite;
+}
+
+.orbit-ring.is-paused,
+.orbit-ring.is-paused .orbit-node {
+  animation-play-state: paused;
+}
+
+@keyframes orbit-spin-cw {
+  from { transform: translate(-50%, -50%) rotate(0deg); }
+  to   { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+@keyframes orbit-spin-ccw {
+  from { transform: translate(-50%, -50%) rotate(0deg); }
+  to   { transform: translate(-50%, -50%) rotate(-360deg); }
+}
+
+@keyframes orbit-node-upright-ccw {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(-360deg); }
+}
+
+@keyframes orbit-node-upright-cw {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+/* Arm & Spoke Positioning */
+.orbit-arm {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+
+/* Connecting line from center hub to each inner square node */
+.orbit-spoke {
+  position: absolute;
+  bottom: 0;
+  left: -1px;
+  width: 2px;
+  height: var(--inner-r);
+  background: linear-gradient(
+    to top,
+    rgba(56, 189, 248, 0.15) 20%,
+    rgba(56, 189, 248, 0.65) 100%
+  );
+  transform-origin: bottom center;
+  transform: rotate(var(--angle));
+  pointer-events: none;
+}
+
+.orbit-node-anchor {
+  position: absolute;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+}
+
+.orbit-node-anchor--inner {
+  transform: rotate(var(--angle)) translateY(calc(-1 * var(--inner-r))) rotate(calc(-1 * var(--angle)));
+}
+
+.orbit-node-anchor--outer {
+  transform: rotate(var(--angle)) translateY(calc(-1 * var(--outer-r))) rotate(calc(-1 * var(--angle)));
+}
+
+/* Orbit Node Base */
+.orbit-node {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: auto;
+  text-decoration: none;
+  cursor: pointer;
+  backdrop-filter: blur(12px);
+  transition: box-shadow 0.28s ease, border-color 0.28s ease, background 0.28s ease, color 0.28s ease;
+}
+
+/* Inner Nodes: Rounded Squares (Email, Contact, Location) */
+.orbit-node--square {
+  width: 50px;
+  height: 50px;
+  margin: -25px 0 0 -25px;
+  border-radius: 14px;
+  font-size: 1.25rem;
+  animation: orbit-node-upright-ccw 18s linear infinite;
+}
+
+/* Outer Nodes: Circles (GitHub, Instagram, LinkedIn, HackerRank) */
+.orbit-node--circle {
+  width: 48px;
+  height: 48px;
+  margin: -24px 0 0 -24px;
+  border-radius: 50%;
+  font-size: 1.25rem;
+  animation: orbit-node-upright-cw 24s linear infinite;
+}
+
+/* Accent Themes */
+.orbit-accent--cyan {
+  background: rgba(15, 23, 42, 0.92);
+  color: #38BDF8;
+  border: 1.5px solid rgba(56, 189, 248, 0.45);
+  box-shadow: 0 0 16px rgba(56, 189, 248, 0.22);
+}
+
+.orbit-accent--blue {
+  background: rgba(15, 23, 42, 0.92);
+  color: #60A5FA;
+  border: 1.5px solid rgba(59, 130, 246, 0.45);
+  box-shadow: 0 0 16px rgba(59, 130, 246, 0.22);
+}
+
+.orbit-accent--purple {
+  background: rgba(15, 23, 42, 0.92);
+  color: #C084FC;
+  border: 1.5px solid rgba(168, 85, 247, 0.45);
+  box-shadow: 0 0 16px rgba(168, 85, 247, 0.22);
+}
+
+.orbit-accent--pink {
+  background: rgba(15, 23, 42, 0.92);
+  color: #F472B6;
+  border: 1.5px solid rgba(244, 114, 182, 0.45);
+  box-shadow: 0 0 16px rgba(244, 114, 182, 0.22);
+}
+
+.orbit-accent--emerald {
+  background: rgba(15, 23, 42, 0.92);
+  color: #34D399;
+  border: 1.5px solid rgba(52, 211, 153, 0.45);
+  box-shadow: 0 0 16px rgba(52, 211, 153, 0.22);
+}
+
+.orbit-node:hover,
+.orbit-node.is-active {
+  color: #FFFFFF;
+  transform: scale(1.14);
+}
+
+.orbit-accent--cyan:hover,
+.orbit-accent--cyan.is-active {
+  background: rgba(56, 189, 248, 0.28);
+  border-color: #38BDF8;
+  box-shadow: 0 0 24px rgba(56, 189, 248, 0.55);
+}
+
+.orbit-accent--blue:hover,
+.orbit-accent--blue.is-active {
+  background: rgba(59, 130, 246, 0.28);
+  border-color: #60A5FA;
+  box-shadow: 0 0 24px rgba(59, 130, 246, 0.55);
+}
+
+.orbit-accent--purple:hover,
+.orbit-accent--purple.is-active {
+  background: rgba(168, 85, 247, 0.28);
+  border-color: #C084FC;
+  box-shadow: 0 0 24px rgba(168, 85, 247, 0.55);
+}
+
+.orbit-accent--pink:hover,
+.orbit-accent--pink.is-active {
+  background: rgba(244, 114, 182, 0.28);
+  border-color: #F472B6;
+  box-shadow: 0 0 24px rgba(244, 114, 182, 0.55);
+}
+
+.orbit-accent--emerald:hover,
+.orbit-accent--emerald.is-active {
+  background: rgba(52, 211, 153, 0.28);
+  border-color: #34D399;
+  box-shadow: 0 0 24px rgba(52, 211, 153, 0.55);
+}
+
+/* Active Contact Readout Bar */
+.orbit-readout-card {
+  width: 100%;
+  max-width: 420px;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.9rem 1.2rem;
+  border-radius: 16px;
+  background: rgba(15, 23, 42, 0.72);
+  border: 1px solid rgba(56, 189, 248, 0.28);
+  backdrop-filter: blur(12px);
+  text-decoration: none;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+}
+
+.orbit-readout-card:hover {
+  border-color: rgba(56, 189, 248, 0.65);
+  box-shadow: 0 0 22px rgba(56, 189, 248, 0.22);
+  transform: translateY(-2px);
+}
+
+.orbit-readout-badge {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.15rem;
   flex-shrink: 0;
 }
 
-.cyan-box {
-  background: rgba(56, 189, 248, 0.15);
-  color: #38BDF8;
-  border: 1px solid rgba(56, 189, 248, 0.3);
-}
-
-.blue-box {
-  background: rgba(37, 99, 235, 0.15);
-  color: #3B82F6;
-  border: 1px solid rgba(37, 99, 235, 0.3);
-}
-
-.purple-box {
-  background: rgba(168, 85, 247, 0.15);
-  color: #C084FC;
-  border: 1px solid rgba(168, 85, 247, 0.3);
-}
-
-.contact-card-text {
+.orbit-readout-text {
   display: flex;
   flex-direction: column;
-  gap: 3px;
+  gap: 2px;
+  min-width: 0;
 }
 
-.contact-card-label {
-  font-size: 0.78rem;
-  font-weight: 600;
+.orbit-readout-label {
+  font-size: 0.75rem;
+  font-weight: 700;
   color: #38BDF8;
   text-transform: uppercase;
-  letter-spacing: 0.5px;
+  letter-spacing: 0.8px;
 }
 
-.contact-card-val {
-  font-size: 0.98rem;
+.orbit-readout-val {
+  font-size: 0.95rem;
   font-weight: 600;
   color: #FFFFFF;
-  text-decoration: none;
-  transition: color 0.2s ease;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
-a.contact-card-val:hover {
-  color: #38BDF8;
-}
-
-/* Social Profiles Bar */
-.contact-socials-wrapper {
-  display: flex;
-  flex-direction: column;
-  gap: 0.8rem;
-  margin-top: 0.5rem;
-}
-
-.socials-label {
-  font-size: 0.9rem;
-  font-weight: 600;
-  color: #CBD5E1;
-}
-
-.contact-social-icons {
-  display: flex;
-  gap: 1rem;
-}
-
-.contact-social-btn {
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(59, 130, 246, 0.3);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: #CBD5E1;
-  font-size: 1.2rem;
-  transition: all 0.3s ease;
-  text-decoration: none;
-}
-
-.contact-social-btn:hover {
-  border-color: #38BDF8;
-  color: #38BDF8;
-  transform: translateY(-4px) scale(1.1);
-  box-shadow: 0 0 20px rgba(56, 189, 248, 0.4);
-  background: rgba(56, 189, 248, 0.12);
-}
-
-/* --- Right Column: Form Container --- */
+/* --- Right Column: Liquid Glass Form Container --- */
 .contact-form-column {
-  background: #142B5C;
-  background: rgba(20, 43, 92, 0.88);
-  border: 1px solid rgba(59, 130, 246, 0.35);
-  box-shadow: 0 20px 60px rgba(37, 99, 235, 0.2);
-  backdrop-filter: blur(16px);
-  border-radius: var(--radius, 20px);
+  position: relative;
+  overflow: hidden;
+  background: rgba(15, 32, 74, 0.72);
+  border: 1px solid rgba(56, 189, 248, 0.32);
+  box-shadow:
+    0 20px 60px rgba(37, 99, 235, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(22px) saturate(140%);
+  -webkit-backdrop-filter: blur(22px) saturate(140%);
+  border-radius: var(--radius, 22px);
   padding: 2.2rem;
 }
 
+/* Morphing Liquid Blobs behind the frosted glass */
+.liquid-blob {
+  position: absolute;
+  pointer-events: none;
+  filter: blur(36px);
+  opacity: 0.55;
+  z-index: 0;
+  will-change: transform, border-radius;
+}
+
+.liquid-blob--one {
+  width: 240px;
+  height: 240px;
+  top: -60px;
+  right: -50px;
+  background: radial-gradient(circle at 30% 30%, rgba(56, 189, 248, 0.75), rgba(37, 99, 235, 0.35));
+  animation: liquid-morph-a 10s ease-in-out infinite alternate;
+}
+
+.liquid-blob--two {
+  width: 260px;
+  height: 260px;
+  bottom: -70px;
+  left: -60px;
+  background: radial-gradient(circle at 70% 70%, rgba(59, 130, 246, 0.75), rgba(139, 92, 246, 0.4));
+  animation: liquid-morph-b 12s ease-in-out infinite alternate;
+}
+
+@keyframes liquid-morph-a {
+  0% {
+    transform: translate(0, 0) scale(1) rotate(0deg);
+    border-radius: 42% 58% 65% 35% / 45% 35% 65% 55%;
+  }
+  50% {
+    transform: translate(-38px, 42px) scale(1.14) rotate(70deg);
+    border-radius: 62% 38% 42% 58% / 38% 62% 48% 52%;
+  }
+  100% {
+    transform: translate(-18px, 85px) scale(0.96) rotate(140deg);
+    border-radius: 38% 62% 55% 45% / 58% 42% 55% 45%;
+  }
+}
+
+@keyframes liquid-morph-b {
+  0% {
+    transform: translate(0, 0) scale(1) rotate(0deg);
+    border-radius: 58% 42% 38% 62% / 52% 62% 38% 48%;
+  }
+  50% {
+    transform: translate(48px, -36px) scale(1.16) rotate(-65deg);
+    border-radius: 36% 64% 58% 42% / 64% 36% 52% 48%;
+  }
+  100% {
+    transform: translate(24px, -78px) scale(0.95) rotate(-130deg);
+    border-radius: 60% 40% 45% 55% / 42% 58% 62% 38%;
+  }
+}
+
+/* Flowing Liquid Specular Sheen across the glass */
+.liquid-sheen {
+  position: absolute;
+  inset: -40%;
+  background: linear-gradient(
+    115deg,
+    transparent 36%,
+    rgba(255, 255, 255, 0.06) 46%,
+    rgba(56, 189, 248, 0.1) 50%,
+    rgba(255, 255, 255, 0.05) 54%,
+    transparent 64%
+  );
+  pointer-events: none;
+  z-index: 1;
+  animation: liquid-sheen-flow 7s ease-in-out infinite;
+}
+
+@keyframes liquid-sheen-flow {
+  0%   { transform: translateX(-45%) translateY(-10%) rotate(8deg); }
+  50%  { transform: translateX(45%) translateY(10%) rotate(8deg); }
+  100% { transform: translateX(-45%) translateY(-10%) rotate(8deg); }
+}
+
 .contact-form-container {
+  position: relative;
+  z-index: 2;
   display: flex;
   flex-direction: column;
   gap: 1.3rem;
@@ -181,14 +483,15 @@ a.contact-card-val:hover {
 .form-textarea {
   width: 100%;
   background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(59, 130, 246, 0.3);
-  border-radius: 12px;
+  border: 1px solid rgba(59, 130, 246, 0.32);
+  border-radius: 14px;
   color: #FFFFFF;
-  padding: 0.8rem 1.1rem;
+  padding: 0.82rem 1.1rem;
   font-size: 0.95rem;
   font-family: inherit;
   outline: none;
-  transition: all 0.3s ease;
+  backdrop-filter: blur(8px);
+  transition: border-color 0.35s ease, box-shadow 0.35s ease, background 0.35s ease, transform 0.25s ease;
 }
 
 .form-input::placeholder,
@@ -199,34 +502,74 @@ a.contact-card-val:hover {
 .form-input:focus,
 .form-textarea:focus {
   border-color: #38BDF8;
-  box-shadow: 0 0 15px rgba(56, 189, 248, 0.4);
-  background: rgba(255, 255, 255, 0.08);
+  box-shadow:
+    0 0 20px rgba(56, 189, 248, 0.4),
+    inset 0 0 12px rgba(56, 189, 248, 0.14);
+  background: rgba(255, 255, 255, 0.09);
+  transform: translateY(-1px);
 }
 
 .contact-submit-btn {
+  position: relative;
+  overflow: hidden;
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 10px;
   width: 100%;
-  padding: 0.9rem 1.8rem;
+  padding: 0.95rem 1.8rem;
   border-radius: var(--radius-pill, 40px);
-  background: linear-gradient(135deg, #2563EB 0%, #1D4ED8 100%);
+  background: linear-gradient(135deg, #2563EB 0%, #0EA5E9 100%);
   color: #FFFFFF;
   font-weight: 700;
   font-size: 1rem;
-  border: none;
+  border: 1px solid rgba(255, 255, 255, 0.2);
   cursor: pointer;
-  transition: all 0.3s ease;
-  box-shadow: 0 4px 20px rgba(37, 99, 235, 0.4);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  box-shadow:
+    0 6px 24px rgba(37, 99, 235, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.3);
   font-family: inherit;
   margin-top: 0.5rem;
 }
 
+.liquid-btn-content {
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+/* Rising / swirling liquid wave inside the button */
+.liquid-btn-wave {
+  position: absolute;
+  left: -25%;
+  top: 72%;
+  width: 150%;
+  aspect-ratio: 1 / 1;
+  border-radius: 42%;
+  background: linear-gradient(180deg, rgba(56, 189, 248, 0.55), rgba(37, 99, 235, 0.85));
+  z-index: 1;
+  pointer-events: none;
+  animation: liquid-btn-swirl 5.5s linear infinite;
+  transition: top 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.contact-submit-btn:hover:not(:disabled) .liquid-btn-wave {
+  top: -35%;
+}
+
+@keyframes liquid-btn-swirl {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
 .contact-submit-btn:hover:not(:disabled) {
-  background: linear-gradient(135deg, #1D4ED8 0%, #1E40AF 100%);
   transform: translateY(-3px);
-  box-shadow: 0 8px 30px rgba(37, 99, 235, 0.6);
+  box-shadow:
+    0 10px 32px rgba(56, 189, 248, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.4);
 }
 
 .contact-submit-btn:disabled {
@@ -278,19 +621,33 @@ a.contact-card-val:hover {
   .contact-form-column {
     padding: 1.4rem 1.1rem;
   }
-  .contact-quick-card {
-    padding: 1rem;
-    gap: 0.8rem;
+  .contact-orbit-stage {
+    --inner-r: 72px;
+    --outer-r: 126px;
+    width: 300px;
+    height: 300px;
   }
-  .contact-icon-box {
-    width: 42px;
-    height: 42px;
+  .orbit-center-hub {
+    width: 54px;
+    height: 54px;
+  }
+  .orbit-center-icon {
     font-size: 1.1rem;
   }
-  .contact-card-val {
-    font-size: 0.88rem;
+  .orbit-node--square {
+    width: 42px;
+    height: 42px;
+    margin: -21px 0 0 -21px;
+    border-radius: 12px;
+    font-size: 1.05rem;
   }
-  .contact-social-icons {
-    flex-wrap: wrap;
+  .orbit-node--circle {
+    width: 40px;
+    height: 40px;
+    margin: -20px 0 0 -20px;
+    font-size: 1.05rem;
+  }
+  .orbit-readout-val {
+    font-size: 0.86rem;
   }
 }

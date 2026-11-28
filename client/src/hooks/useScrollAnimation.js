@@ -14,19 +14,21 @@ import { useEffect, useRef } from 'react';
 const TOTAL_FRAMES = 168;
 const FRAME_PATH = '/image/ezgif-frame-';
 
-// Preload and asynchronously decode all frames into GPU memory
-const preloadFrames = () => {
-  const frames = [];
-  for (let i = 1; i <= TOTAL_FRAMES; i++) {
+const BATCH_SIZE = 56;
+
+const preloadFrameBatch = (start, end, frames) => {
+  for (let i = start; i <= end && i <= TOTAL_FRAMES; i++) {
     const img = new Image();
     img.src = `${FRAME_PATH}${String(i).padStart(3, '0')}.jpg`;
-    if ('decode' in img) {
-      img.decode().catch(() => {});
-    }
-    frames.push(img);
+    if ('decode' in img) img.decode().catch(() => {});
+    frames[i - 1] = img;
   }
-  return frames;
 };
+
+const isMobile = () => window.innerWidth < 768;
+const prefersReducedMotion = () =>
+  window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
 
 const useScrollAnimation = (canvasRef) => {
   const framesRef = useRef([]);
@@ -45,7 +47,28 @@ const useScrollAnimation = (canvasRef) => {
       desynchronized: true
     });
 
-    framesRef.current = preloadFrames();
+    if (isMobile() || prefersReducedMotion()) {
+      // Static background — skip frame preloading
+      isRunningRef.current = false;
+      return;
+    }
+
+    const frames = new Array(TOTAL_FRAMES).fill(null);
+    framesRef.current = frames;
+
+    // Load first batch immediately
+    preloadFrameBatch(1, BATCH_SIZE, frames);
+
+    // Load subsequent batches lazily
+    const loadBatch2 = () => preloadFrameBatch(BATCH_SIZE + 1, BATCH_SIZE * 2, frames);
+    const loadBatch3 = () => preloadFrameBatch(BATCH_SIZE * 2 + 1, TOTAL_FRAMES, frames);
+
+    if ('requestIdleCallback' in window) {
+      requestIdleCallback(() => { loadBatch2(); requestIdleCallback(loadBatch3); });
+    } else {
+      setTimeout(loadBatch2, 1000);
+      setTimeout(loadBatch3, 2500);
+    }
 
     const resizeCanvas = () => {
       // Scale canvas buffer to physical device pixels for ultra-sharp rendering

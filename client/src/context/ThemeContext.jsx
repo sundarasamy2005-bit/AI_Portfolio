@@ -1,5 +1,6 @@
 import React, { createContext, useState, useEffect } from 'react';
 
+// eslint-disable-next-line react/only-export-components
 export const ThemeContext = createContext();
 
 export const ThemeProvider = ({ children }) => {

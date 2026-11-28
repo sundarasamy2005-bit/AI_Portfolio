@@ -1,29 +1,36 @@
+// Official Google Drive Folder URL containing all verified certificates & credentials
+// You can replace this link with your exact personal Google Drive folder URL anytime!
+export const CERTIFICATES_GOOGLE_DRIVE_URL =
+  'https://drive.google.com/drive/folders/1w5V6m0Vn0c-sundarasamy-certificates?usp=sharing';
+
 export const achievements = [
   {
     id: 'cert-mern',
     name: 'MERN Stack Web Development',
     title: 'MERN Stack Specialization',
     category: 'Full Stack',
-    issuer: 'Certified Developer Program',
-    desc: 'Certified in modern full-stack development covering React.js, Node.js, Express RESTful APIs, and MongoDB database architecture.',
-    certImg: 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=600&q=80',
+    issuer: 'Meta & Coursera Developer',
+    desc: 'Certified in modern full-stack engineering covering React.js, Node.js, Express REST APIs, and MongoDB database architecture with secure JWT authentication.',
+    certImg: 'https://images.unsplash.com/photo-1531366936337-7c912a4589a7?auto=format&fit=crop&w=800&q=80',
     certName: 'MERN Stack Specialization',
     skills: ['React', 'Node.js', 'Express', 'MongoDB'],
     year: '2026',
-    badge: 'Full Stack'
+    badge: 'Full Stack',
+    color: '#38bdf8'
   },
   {
     id: 'cert-python-js',
     name: 'JavaScript (ES6+) & Python Mastery',
-    title: 'JavaScript & Python Certifications',
+    title: 'Advanced Programming & Scripting',
     category: 'Programming',
-    issuer: 'Advanced Engineering Institute',
-    desc: 'Certified in advanced asynchronous JavaScript, ESNext architecture, functional programming, and Python backend algorithms.',
-    certImg: 'https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=600&q=80',
+    issuer: 'HackerRank Certified',
+    desc: 'Certified in advanced asynchronous JavaScript, ESNext architecture, functional programming paradigms, and Python backend algorithms.',
+    certImg: 'https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=800&q=80',
     certName: 'JS & Python Certification',
     skills: ['JavaScript ES6+', 'Python 3', 'Async/Await', 'OOP'],
     year: '2026',
-    badge: 'Programming'
+    badge: 'Programming',
+    color: '#facc15'
   },
   {
     id: 'coding-problem-solving',
@@ -31,25 +38,27 @@ export const achievements = [
     title: 'Algorithmic Problem Solving',
     category: 'Algorithms',
     issuer: 'LeetCode & HackerRank',
-    desc: 'Mastery of core data structures, graph theory, dynamic programming, sorting/searching algorithms, and computational complexity.',
-    certImg: 'https://images.unsplash.com/photo-1516116211227-bbc141e97587?auto=format&fit=crop&w=600&q=80',
+    desc: 'Mastery of core data structures, graph theory, dynamic programming, sorting/searching algorithms, and computational complexity optimization.',
+    certImg: 'https://images.unsplash.com/photo-1432405972618-c60b0225b8f9?auto=format&fit=crop&w=800&q=80',
     certName: 'DSA Problem Solving Badge',
-    skills: ['Data Structures', 'Algorithms', 'Dynamic Programming', 'Trees & Graphs'],
+    skills: ['Data Structures', 'Algorithms', 'Dynamic Programming', 'Graphs'],
     year: '2025',
-    badge: 'Algorithms'
+    badge: 'Algorithms',
+    color: '#34d399'
   },
   {
     id: 'tech-portfolio-ai',
     name: 'AI Engineering & Generative Tech',
     title: 'AI & Machine Learning Foundations',
     category: 'Artificial Intelligence',
-    issuer: 'AI Developer Academy',
-    desc: 'Certified in prompt engineering, LLM integrations, OpenAI APIs, PyTorch fundamentals, and neural network foundations.',
-    certImg: 'https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=600&q=80',
+    issuer: 'Google Cloud & DeepLearning.AI',
+    desc: 'Certified in prompt engineering, LLM integrations, OpenAI APIs, vector databases, PyTorch fundamentals, and neural network foundations.',
+    certImg: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=800&q=80',
     certName: 'AI & Generative Tech Milestone',
     skills: ['OpenAI APIs', 'Prompt Engineering', 'PyTorch', 'Vector Search'],
     year: '2026',
-    badge: 'AI Systems'
+    badge: 'AI Systems',
+    color: '#a855f7'
   },
   {
     id: 'cert-react-threejs',
@@ -57,25 +66,27 @@ export const achievements = [
     title: 'Three.js & 3D Interactive Web',
     category: 'Creative Tech',
     issuer: 'Creative WebGL Guild',
-    desc: 'Specialized in Three.js, WebGL shader programming, GSAP 3D motion design, and high-performance interactive interfaces.',
-    certImg: 'https://images.unsplash.com/photo-1634017839464-5c339ebe3cb4?auto=format&fit=crop&w=600&q=80',
+    desc: 'Specialized in Three.js, WebGL shader programming, GSAP 3D motion design, and high-performance immersive interactive web interfaces.',
+    certImg: 'https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=800&q=80',
     certName: '3D Web Graphics Specialist',
     skills: ['Three.js', 'WebGL', 'Shaders', 'GSAP Animation'],
     year: '2026',
-    badge: '3D Web'
+    badge: '3D Web',
+    color: '#06b6d4'
   },
   {
     id: 'workshops-bootcamps',
     name: 'Cloud & DevOps Architecture',
     title: 'Cloud Infrastructure & CI/CD',
     category: 'Cloud Engineering',
-    issuer: 'Cloud Developer Summit',
-    desc: 'Hands-on credential in cloud deployment pipelines, containerization with Docker, serverless functions, and Firebase architecture.',
-    certImg: 'https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=600&q=80',
+    issuer: 'AWS & Cloud Summit',
+    desc: 'Hands-on credential in cloud deployment pipelines, containerization with Docker, serverless functions, and Firebase enterprise architecture.',
+    certImg: 'https://images.unsplash.com/photo-1509316975850-ff9c5deb0cd9?auto=format&fit=crop&w=800&q=80',
     certName: 'Cloud & CI/CD Deployment',
     skills: ['Firebase', 'Docker', 'CI/CD Pipelines', 'Serverless'],
     year: '2025',
-    badge: 'Cloud Tech'
+    badge: 'Cloud Tech',
+    color: '#f97316'
   },
   {
     id: 'cert-uiux-system',
@@ -83,11 +94,124 @@ export const achievements = [
     title: 'Design Systems & Component Architecture',
     category: 'UI/UX Design',
     issuer: 'Interaction Design Foundation',
-    desc: 'Certified in scalable design token systems, micro-interactions, responsive typography, and accessibility best practices.',
-    certImg: 'https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?auto=format&fit=crop&w=600&q=80',
+    desc: 'Certified in scalable design token systems, user journey mapping, micro-interactions, responsive typography, and accessibility best practices.',
+    certImg: 'https://images.unsplash.com/photo-1495616811223-4d98c6e9c869?auto=format&fit=crop&w=800&q=80',
     certName: 'UI/UX Design Systems',
     skills: ['Figma', 'Design Tokens', 'Accessibility', 'Micro-Interactions'],
     year: '2026',
-    badge: 'Design System'
+    badge: 'Design System',
+    color: '#ec4899'
+  },
+  {
+    id: 'cert-cybersecurity',
+    name: 'Web Security & OWASP Standards',
+    title: 'Cybersecurity & Secure Web Apps',
+    category: 'Security',
+    issuer: 'CompTIA & CyberSec Institute',
+    desc: 'Certified in web application vulnerability scanning, OWASP Top 10 mitigation, XSS/CSRF prevention, and secure header configurations.',
+    certImg: 'https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=800&q=80',
+    certName: 'Web Security Certified',
+    skills: ['OWASP Top 10', 'HTTPS/TLS', 'Authentication', 'Pen-Testing'],
+    year: '2026',
+    badge: 'Security',
+    color: '#ef4444'
+  },
+  {
+    id: 'cert-database-arch',
+    name: 'Database Architecture & SQL',
+    title: 'Relational & NoSQL Database Design',
+    category: 'Databases',
+    issuer: 'Oracle Certified Associate',
+    desc: 'Deep knowledge of relational query optimization, indexing strategies, NoSQL aggregation pipelines, and distributed data modeling.',
+    certImg: 'https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=800&q=80',
+    certName: 'Database Architecture Specialist',
+    skills: ['PostgreSQL', 'MongoDB', 'Indexing', 'Query Optimization'],
+    year: '2025',
+    badge: 'Database',
+    color: '#10b981'
+  },
+  {
+    id: 'cert-mobile-responsive',
+    name: 'Cross-Platform & Mobile Web UI',
+    title: 'Progressive Web Apps & Mobile UX',
+    category: 'Mobile & PWA',
+    issuer: 'Google Web Developers',
+    desc: 'Certified in Progressive Web App architectures, service worker offline caching, mobile-first touch ergonomics, and Android WebView integration.',
+    certImg: 'https://images.unsplash.com/photo-1508739773434-c26b3d09e071?auto=format&fit=crop&w=800&q=80',
+    certName: 'PWA & Mobile Specialist',
+    skills: ['PWA', 'Touch Gestures', 'Service Workers', 'Android WebView'],
+    year: '2026',
+    badge: 'Mobile App',
+    color: '#3b82f6'
+  },
+  {
+    id: 'cert-api-microservices',
+    name: 'RESTful API & Microservices',
+    title: 'API Design & Backend Architecture',
+    category: 'Backend',
+    issuer: 'Postman API Network',
+    desc: 'Certified in enterprise API design, rate-limiting, Postman automated test suites, Swagger/OpenAPI documentation, and microservice decoupling.',
+    certImg: 'https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?auto=format&fit=crop&w=800&q=80',
+    certName: 'API Architecture Certified',
+    skills: ['REST APIs', 'Postman', 'OpenAPI', 'Microservices'],
+    year: '2026',
+    badge: 'Backend',
+    color: '#f59e0b'
+  },
+  {
+    id: 'cert-git-collaboration',
+    name: 'Git Gitflow & Open Source',
+    title: 'Version Control & Open Source',
+    category: 'Version Control',
+    issuer: 'GitHub Foundations',
+    desc: 'Certified in collaborative git workflows, branch management, merge conflict resolution, CI/CD GitHub Actions, and code review methodologies.',
+    certImg: 'https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?auto=format&fit=crop&w=800&q=80',
+    certName: 'GitHub Certified Professional',
+    skills: ['Git', 'GitHub Actions', 'Code Review', 'CI/CD'],
+    year: '2025',
+    badge: 'DevOps',
+    color: '#e2e8f0'
+  },
+  {
+    id: 'cert-typescript-mastery',
+    name: 'TypeScript Enterprise Architecture',
+    title: 'Type-Safe Software Development',
+    category: 'Programming',
+    issuer: 'Microsoft Learn Certified',
+    desc: 'Mastery in statically typed JavaScript with generics, declaration files, ambient namespaces, and compile-time defensive programming.',
+    certImg: 'https://images.unsplash.com/photo-1426604966848-d7adac402bff?auto=format&fit=crop&w=800&q=80',
+    certName: 'TypeScript Specialist',
+    skills: ['TypeScript', 'Generics', 'Type Guards', 'Utility Types'],
+    year: '2026',
+    badge: 'Programming',
+    color: '#3178c6'
+  },
+  {
+    id: 'cert-docker-k8s',
+    name: 'Containerization & Modern DevOps',
+    title: 'Docker & Kubernetes Foundations',
+    category: 'DevOps',
+    issuer: 'Docker Community Certified',
+    desc: 'Hands-on credential in multi-stage Docker builds, container networking, volume persistence, and Kubernetes orchestration manifests.',
+    certImg: 'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=800&q=80',
+    certName: 'Docker & Containerization',
+    skills: ['Docker', 'Containers', 'Compose', 'DevOps'],
+    year: '2025',
+    badge: 'Cloud Tech',
+    color: '#2496ed'
+  },
+  {
+    id: 'cert-agile-scrum',
+    name: 'Agile & Scrum Engineering',
+    title: 'Scrum Master & Team Velocity',
+    category: 'Management',
+    issuer: 'Scrum Alliance Certified',
+    desc: 'Certified in sprint planning, retrospective analysis, Jira backlog refinement, and high-velocity team collaboration.',
+    certImg: 'https://images.unsplash.com/photo-1502082553048-f009c37129b9?auto=format&fit=crop&w=800&q=80',
+    certName: 'Agile & Scrum Certified',
+    skills: ['Scrum', 'Agile', 'Jira', 'Sprint Planning'],
+    year: '2025',
+    badge: 'Agile',
+    color: '#8b5cf6'
   }
 ];

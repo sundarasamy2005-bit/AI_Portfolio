@@ -1,13 +1,94 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import GlowCard from '../ui/spotlight-card';
 import ContactForm from './ContactForm';
 import SectionTitle from '../common/SectionTitle';
-import { FaEnvelope, FaPhoneAlt, FaMapMarkerAlt, FaGithub, FaLinkedin, FaCode } from 'react-icons/fa';
-import { SiHackerrank, SiLeetcode } from 'react-icons/si';
+import {
+  FaEnvelope,
+  FaPhoneAlt,
+  FaMapMarkerAlt,
+  FaGithub,
+  FaInstagram,
+  FaLinkedin,
+  FaPaperPlane,
+} from 'react-icons/fa';
+import { SiHackerrank } from 'react-icons/si';
 import './Contact.css';
 
+const INNER_CONTACTS = [
+  {
+    id: 'email',
+    label: 'Email',
+    value: 'sundarasamy2005@gmail.com',
+    href: 'mailto:sundarasamy2005@gmail.com',
+    icon: FaEnvelope,
+    accent: 'cyan',
+    angle: 0,
+  },
+  {
+    id: 'contact',
+    label: 'Contact',
+    value: '+91 98765 43210',
+    href: 'tel:+919876543210',
+    icon: FaPhoneAlt,
+    accent: 'blue',
+    angle: 120,
+  },
+  {
+    id: 'location',
+    label: 'Location',
+    value: 'Pollachi, Coimbatore, Tamil Nadu, India',
+    href: 'https://maps.google.com/?q=Pollachi,Coimbatore,Tamil+Nadu,India',
+    external: true,
+    icon: FaMapMarkerAlt,
+    accent: 'purple',
+    angle: 240,
+  },
+];
+
+const OUTER_SOCIALS = [
+  {
+    id: 'github',
+    label: 'GitHub',
+    value: 'github.com/sundarasamy2005-bit',
+    href: 'https://github.com/sundarasamy2005-bit',
+    icon: FaGithub,
+    accent: 'cyan',
+    angle: 0,
+  },
+  {
+    id: 'instagram',
+    label: 'Instagram',
+    value: 'Instagram Profile',
+    href: 'https://instagram.com/yourusername',
+    icon: FaInstagram,
+    accent: 'pink',
+    angle: 90,
+  },
+  {
+    id: 'linkedin',
+    label: 'LinkedIn',
+    value: 'LinkedIn Profile',
+    href: 'https://linkedin.com/in/yourusername',
+    icon: FaLinkedin,
+    accent: 'blue',
+    angle: 180,
+  },
+  {
+    id: 'hackerrank',
+    label: 'HackerRank',
+    value: 'HackerRank Profile',
+    href: 'https://hackerrank.com/yourusername',
+    icon: SiHackerrank,
+    accent: 'emerald',
+    angle: 270,
+  },
+];
+
 const Contact = () => {
+  const [activeItem, setActiveItem] = useState(INNER_CONTACTS[0]);
+  const [pauseInner, setPauseInner] = useState(false);
+  const [pauseOuter, setPauseOuter] = useState(false);
+
   return (
     <section id="contact" aria-labelledby="contact-heading">
       <SectionTitle
@@ -17,7 +98,7 @@ const Contact = () => {
       />
 
       <div className="contact-split-grid">
-        {/* Left Column: Contact Information & Socials */}
+        {/* Left Column: Orbital Contact Hub */}
         <motion.div
           className="contact-info-column"
           initial={{ opacity: 0, x: -30 }}
@@ -32,112 +113,130 @@ const Contact = () => {
             </p>
           </div>
 
-          <div className="contact-cards-stack">
-            {/* Email Card */}
-            <GlowCard glowColor="cyan">
-              <div className="contact-quick-card">
-                <div className="contact-icon-box cyan-box">
-                  <FaEnvelope />
-                </div>
-                <div className="contact-card-text">
-                  <span className="contact-card-label">Email</span>
-                  <a href="mailto:sundarasamy2005@gmail.com" className="contact-card-val">
-                    sundarasamy2005@gmail.com
-                  </a>
-                </div>
+          {/* Dual-Orbit Rotating Contact Hub */}
+          <div className="contact-orbit-wrapper">
+            <div className="contact-orbit-stage" role="region" aria-label="Interactive orbital contact links">
+              {/* Central Hub Circle */}
+              <div className="orbit-center-hub" aria-hidden="true">
+                <span className="orbit-center-pulse" />
+                <FaPaperPlane className="orbit-center-icon" />
               </div>
-            </GlowCard>
 
-            {/* Phone Card */}
-            <GlowCard glowColor="blue">
-              <div className="contact-quick-card">
-                <div className="contact-icon-box blue-box">
-                  <FaPhoneAlt />
-                </div>
-                <div className="contact-card-text">
-                  <span className="contact-card-label">Phone</span>
-                  <a href="tel:+919876543210" className="contact-card-val">
-                    +91 98765 43210
-                  </a>
-                </div>
+              {/* First Round (Inner Orbit — Clockwise): Email, Contact, Location */}
+              <div
+                className={`orbit-ring orbit-ring--inner${pauseInner ? ' is-paused' : ''}`}
+                aria-label="Direct contact channels"
+              >
+                {INNER_CONTACTS.map((item) => {
+                  const Icon = item.icon;
+                  const isSelected = activeItem?.id === item.id;
+                  return (
+                    <div
+                      key={item.id}
+                      className="orbit-arm"
+                      style={{ '--angle': `${item.angle}deg` }}
+                    >
+                      <span className="orbit-spoke" aria-hidden="true" />
+                      <div className="orbit-node-anchor orbit-node-anchor--inner">
+                        <a
+                          href={item.href}
+                          target={item.external ? '_blank' : undefined}
+                          rel={item.external ? 'noreferrer' : undefined}
+                          className={`orbit-node orbit-node--square orbit-accent--${item.accent}${isSelected ? ' is-active' : ''}`}
+                          aria-label={`${item.label}: ${item.value}`}
+                          title={`${item.label}: ${item.value}`}
+                          onMouseEnter={() => {
+                            setPauseInner(true);
+                            setActiveItem(item);
+                          }}
+                          onMouseLeave={() => setPauseInner(false)}
+                          onFocus={() => {
+                            setPauseInner(true);
+                            setActiveItem(item);
+                          }}
+                          onBlur={() => setPauseInner(false)}
+                        >
+                          <Icon />
+                        </a>
+                      </div>
+                    </div>
+                  );
+                })}
               </div>
-            </GlowCard>
 
-            {/* Location Card */}
-            <GlowCard glowColor="purple">
-              <div className="contact-quick-card">
-                <div className="contact-icon-box purple-box">
-                  <FaMapMarkerAlt />
-                </div>
-                <div className="contact-card-text">
-                  <span className="contact-card-label">Location</span>
-                  <span className="contact-card-val">
-                    Pollachi, Coimbatore, Tamil Nadu, India
-                  </span>
-                </div>
+              {/* Second Round (Outer Orbit — Counter-Clockwise): GitHub, Instagram, LinkedIn, HackerRank */}
+              <div
+                className={`orbit-ring orbit-ring--outer${pauseOuter ? ' is-paused' : ''}`}
+                aria-label="Social profiles"
+              >
+                {OUTER_SOCIALS.map((item) => {
+                  const Icon = item.icon;
+                  const isSelected = activeItem?.id === item.id;
+                  return (
+                    <div
+                      key={item.id}
+                      className="orbit-arm"
+                      style={{ '--angle': `${item.angle}deg` }}
+                    >
+                      <div className="orbit-node-anchor orbit-node-anchor--outer">
+                        <a
+                          href={item.href}
+                          target="_blank"
+                          rel="noreferrer"
+                          className={`orbit-node orbit-node--circle orbit-accent--${item.accent}${isSelected ? ' is-active' : ''}`}
+                          aria-label={`${item.label} Profile`}
+                          title={item.label}
+                          onMouseEnter={() => {
+                            setPauseOuter(true);
+                            setActiveItem(item);
+                          }}
+                          onMouseLeave={() => setPauseOuter(false)}
+                          onFocus={() => {
+                            setPauseOuter(true);
+                            setActiveItem(item);
+                          }}
+                          onBlur={() => setPauseOuter(false)}
+                        >
+                          <Icon />
+                        </a>
+                      </div>
+                    </div>
+                  );
+                })}
               </div>
-            </GlowCard>
-          </div>
-
-          {/* Social Profiles Bar */}
-          <div className="contact-socials-wrapper">
-            <span className="socials-label">Connect with me:</span>
-            <div className="contact-social-icons">
-              <a
-                href="https://github.com/sundarasamy2005-bit"
-                target="_blank"
-                rel="noreferrer"
-                className="contact-social-btn"
-                aria-label="GitHub Profile"
-              >
-                <FaGithub />
-              </a>
-              <a
-                href="https://linkedin.com/in/yourusername"
-                target="_blank"
-                rel="noreferrer"
-                className="contact-social-btn"
-                aria-label="LinkedIn Profile"
-              >
-                <FaLinkedin />
-              </a>
-              <a
-                href="mailto:sundarasamy2005@gmail.com"
-                className="contact-social-btn"
-                aria-label="Send Email"
-              >
-                <FaEnvelope />
-              </a>
-              <a
-                href="https://leetcode.com/u/yourusername"
-                target="_blank"
-                rel="noreferrer"
-                className="contact-social-btn"
-                aria-label="LeetCode Profile"
-              >
-                <SiLeetcode />
-              </a>
-              <a
-                href="https://hackerrank.com/yourusername"
-                target="_blank"
-                rel="noreferrer"
-                className="contact-social-btn"
-                aria-label="HackerRank Profile"
-              >
-                <SiHackerrank />
-              </a>
             </div>
+
+            {/* Active Contact Readout Bar */}
+            {activeItem && (
+              <a
+                href={activeItem.href}
+                target={activeItem.external || !activeItem.href.startsWith('mailto:') && !activeItem.href.startsWith('tel:') ? '_blank' : undefined}
+                rel={activeItem.external || !activeItem.href.startsWith('mailto:') && !activeItem.href.startsWith('tel:') ? 'noreferrer' : undefined}
+                className="orbit-readout-card"
+              >
+                <span className={`orbit-readout-badge orbit-accent--${activeItem.accent}`}>
+                  <activeItem.icon />
+                </span>
+                <div className="orbit-readout-text">
+                  <span className="orbit-readout-label">{activeItem.label}</span>
+                  <span className="orbit-readout-val">{activeItem.value}</span>
+                </div>
+              </a>
+            )}
           </div>
         </motion.div>
 
-        {/* Right Column: Contact Form */}
+        {/* Right Column: Contact Form with Liquid Glass Animation */}
         <motion.div
-          className="contact-form-column"
+          className="contact-form-column liquid-glass-card"
           initial={{ opacity: 0, x: 30 }}
           whileInView={{ opacity: 1, x: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
         >
+          <div className="liquid-blob liquid-blob--one" aria-hidden="true" />
+          <div className="liquid-blob liquid-blob--two" aria-hidden="true" />
+          <div className="liquid-sheen" aria-hidden="true" />
           <ContactForm />
         </motion.div>
       </div>

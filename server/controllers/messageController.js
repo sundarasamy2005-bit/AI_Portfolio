@@ -10,7 +10,8 @@ exports.getMessages = async (req, res) => {
 };
 
 exports.createMessage = async (req, res) => {
-  const item = new Message(req.body);
+  const { name, email, subject, message } = req.body;
+  const item = new Message({ name, email, subject: subject || '', message: message || '' });
   try {
     const newItem = await item.save();
     res.status(201).json(newItem);

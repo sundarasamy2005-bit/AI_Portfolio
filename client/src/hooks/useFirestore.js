@@ -1,16 +1,17 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 
 export const useFirestore = (serviceFn, fallbackData = []) => {
   const [data, setData] = useState(fallbackData);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
+  const serviceFnRef = useRef(serviceFn);
 
   useEffect(() => {
     let cancelled = false;
     const fetchData = async () => {
       try {
         setLoading(true);
-        const result = await serviceFn();
+        const result = await serviceFnRef.current();
         if (!cancelled) {
           if (result && (Array.isArray(result) ? result.length > 0 : true)) {
             setData(result);
@@ -29,3 +30,4 @@ export const useFirestore = (serviceFn, fallbackData = []) => {
 
   return { data, loading, error };
 };
+
