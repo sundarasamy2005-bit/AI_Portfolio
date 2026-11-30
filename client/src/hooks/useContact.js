@@ -14,7 +14,8 @@ export const useContact = () => {
 
     const validation = validateContactForm(formData);
     if (!validation.isValid) {
-      setError(validation.error);
+      const firstError = Object.values(validation.errors || {})[0] || 'Please check your input.';
+      setError(firstError);
       setLoading(false);
       return false;
     }

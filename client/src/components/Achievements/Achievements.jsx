@@ -49,7 +49,7 @@ const ShowAllCertificationsBtn = ({
         {/* Live Indicator Pill - Unique Google Drive indicator */}
         <span className="meetpoint-live-indicator">
           <span className="live-indicator-dot" />
-          <span className="live-indicator-text">GOOGLE DRIVE ● 15 VERIFIED</span>
+          <span className="live-indicator-text"></span>
         </span>
 
         {/* Golden Google Drive / Award Icon */}
@@ -252,7 +252,7 @@ const Achievements = () => {
       <div className="achieve-header-container">
         <SectionTitle
           id="achievements-heading"
-          title="Achievements & Certifications"
+          title="ACHIEVEMENTS AND CERTIFICATIONS"
           subtitle="Dynamic interactive showcase with smooth radial orbit and floating grid animations across desktop and Android devices."
         />
 

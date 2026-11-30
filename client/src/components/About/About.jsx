@@ -66,7 +66,7 @@ const About = () => {
     <section id="about" className="about-section" ref={sectionRef}>
       {/* Section Header */}
       <div className={`about-header ${isVisible ? 'about-animate' : ''}`}>
-        <h2 className="section-title">About Me</h2>
+        <h2 className="section-title">ABOUT ME</h2>
       </div>
 
       <div className={`about-container ${isVisible ? 'about-animate' : ''}`}>
@@ -88,7 +88,7 @@ const About = () => {
           {/* Biography */}
           <div className="about-block">
             <h4 className="about-block-heading">
-              <i className="fas fa-book-open"></i> Biography
+              <i className="fas fa-book-open"></i> BIOGRAPHY
             </h4>
             {aboutData.bio.map((para, i) => (
               <p key={i} className="about-text">{para}</p>
@@ -98,14 +98,14 @@ const About = () => {
           {/* Career Objective */}
           <div className="about-block">
             <h4 className="about-block-heading">
-              <i className="fas fa-bullseye"></i> Career Objective
+              <i className="fas fa-bullseye"></i> CAREER OBJECTIVE
             </h4>
             <p className="about-text">{aboutData.careerObjective}</p>
           </div>
 
           {/* Resume Button */}
           <button className="about-resume-btn" onClick={downloadResume} aria-label="Download Resume PDF">
-            <i className="fas fa-file-download"></i> Download Resume
+            <i className="fas fa-file-download"></i> DOWNLOAD RESUME
           </button>
         </div>
       </div>

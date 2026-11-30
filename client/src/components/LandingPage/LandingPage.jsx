@@ -52,7 +52,7 @@ const LandingPage = () => {
         <div className="hawra-brand">
           <span className="hawra-brand-mark">R.S</span>
           <span className="hawra-brand-sep">&bull;</span>
-          <span className="hawra-brand-sub">Portfolio</span>
+          <span className="hawra-brand-sub">PORTFOLIO</span>
         </div>
 
         <button
@@ -124,15 +124,15 @@ const LandingPage = () => {
           </motion.div>
 
           <h1 className="hawra-main-title">
-            Hi, I'm <span className="hawra-highlight-name">Sundarasamy.</span>
+            Hi, I'm <span className="hawra-highlight-name">Sundarasamy.R</span>
           </h1>
 
           <p className="hawra-sub-role">
-            FULL STACK DEVELOPER &bull; MERN &bull; AI ARCHITECTURE
+            FULL STACK DEVELOPER &bull; MERN &bull; AI ARCHITECTURE  &bull;PYTHON DEVELOPER
           </p>
 
           <p className="hawra-description">
-            I craft responsive, full-stack web applications and intelligent AI platforms &mdash;
+            I craft responsive, Full-Stack Web Applications and intelligent AI platforms &mdash;
             engineered for clean architecture, fluid interaction, and unforgettable digital experiences.
           </p>
 
@@ -143,7 +143,7 @@ const LandingPage = () => {
               onClick={openPortfolio}
               aria-label="Open main portfolio page"
             >
-              <span>View Portfolio</span>
+              <span>VIEW PORTFOLIO</span>
               <FaArrowRight className="hawra-btn-icon" aria-hidden="true" />
             </button>
 
@@ -154,7 +154,7 @@ const LandingPage = () => {
               aria-label="Open portfolio contact section"
             >
               <FaEnvelope className="hawra-btn-icon" aria-hidden="true" />
-              <span>Contact Me</span>
+              <span>CONTACT ME</span>
             </button>
           </div>
         </motion.div>

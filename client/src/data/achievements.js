@@ -1,7 +1,7 @@
 // Official Google Drive Folder URL containing all verified certificates & credentials
 // You can replace this link with your exact personal Google Drive folder URL anytime!
 export const CERTIFICATES_GOOGLE_DRIVE_URL =
-  'https://drive.google.com/drive/folders/1w5V6m0Vn0c-sundarasamy-certificates?usp=sharing';
+  'https://drive.google.com/drive/u/1/home';
 
 export const achievements = [
   {

@@ -9,6 +9,9 @@ const messageSchema = new mongoose.Schema({
     type: String,
     required: true,
   },
+  phone: {
+    type: String,
+  },
   subject: {
     type: String,
   },

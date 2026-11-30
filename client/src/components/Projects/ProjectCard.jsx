@@ -145,7 +145,7 @@ const ProjectCard = ({ project, onOpenModal, onOpenAllCollection, index = 0 }) =
                 className="ref1-card-hover-hint"
                 whileHover={{ scale: 1.05 }}
               >
-                <span>Explore Details</span>
+                <span>EXPLORE DETAILS</span>
                 <FaExternalLinkAlt className="hint-icon" />
               </motion.div>
             )}

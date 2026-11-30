@@ -282,44 +282,6 @@
    HORIZONTAL BANNER CARDS LIST (Matching Reference Image 2)
    ============================================ */
 
-/* ============================================
-   CATEGORY FILTER BAR & ANIMATED TECH PILLS
-   ============================================ */
-
-.all-projects-filter-bar {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.75rem;
-  margin-bottom: 2.4rem;
-}
-
-.all-projects-filter-pill {
-  background: rgba(15, 23, 42, 0.72);
-  border: 1px solid rgba(56, 189, 248, 0.24);
-  color: #cbd5e1;
-  padding: 0.55rem 1.25rem;
-  border-radius: 9999px;
-  font-size: 0.85rem;
-  font-weight: 700;
-  cursor: pointer;
-  backdrop-filter: blur(10px);
-  transition: all 0.28s ease;
-}
-
-.all-projects-filter-pill:hover {
-  border-color: rgba(56, 189, 248, 0.65);
-  color: #ffffff;
-  transform: translateY(-2px);
-  box-shadow: 0 0 18px rgba(56, 189, 248, 0.25);
-}
-
-.all-projects-filter-pill.is-active {
-  background: linear-gradient(135deg, rgba(56, 189, 248, 0.28), rgba(37, 99, 235, 0.35));
-  border-color: #38bdf8;
-  color: #ffffff;
-  box-shadow: 0 0 22px rgba(56, 189, 248, 0.45);
-}
-
 .all-projects-horizontal-list {
   display: flex;
   flex-direction: column;

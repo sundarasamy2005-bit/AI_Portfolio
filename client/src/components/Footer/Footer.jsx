@@ -13,9 +13,9 @@ const NAV_LINKS = [
 
 const SOCIAL_LINKS = [
   { label: 'GITHUB', href: 'https://github.com/sundarasamy2005-bit' },
-  { label: 'LINKEDIN', href: 'https://linkedin.com/in/yourusername' },
-  { label: 'INSTAGRAM', href: 'https://instagram.com/yourusername' },
-  { label: 'HACKERRANK', href: 'https://hackerrank.com/yourusername' },
+  { label: 'LINKEDIN', href: 'https://www.linkedin.com/in/sundarasamy-r-8169202a4/' },
+  { label: 'INSTAGRAM', href: 'https://www.instagram.com/x_sundhar_/?hl=en' },
+  { label: 'HACKERRANK', href: 'https://www.hackerrank.com/profile/sundarasamy18' },
 ];
 
 const Footer = () => {
@@ -97,8 +97,8 @@ const Footer = () => {
                   </a>
                 </li>
                 <li>
-                  <a href="tel:+919876543210" className="footer-mono-link">
-                    +91 98765 43210
+                  <a href="tel:+916380754818" className="footer-mono-link">
+                    +91 6380754818
                   </a>
                 </li>
                 <li className="footer-status-item">

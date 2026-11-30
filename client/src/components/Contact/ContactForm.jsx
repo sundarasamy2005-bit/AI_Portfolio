@@ -29,7 +29,7 @@ const ContactForm = () => {
           id="contact-name"
           type="text"
           className="form-input"
-          placeholder="Enter your name"
+          placeholder="Enter your name "
           required
           value={formData.name}
           onChange={(e) => setFormData({ ...formData, name: e.target.value })}
@@ -55,7 +55,7 @@ const ContactForm = () => {
           id="contact-phone"
           type="tel"
           className="form-input"
-          placeholder="+91 98765 43210"
+          placeholder="+91 xxxxxxxxxx"
           value={formData.phone}
           onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
         />

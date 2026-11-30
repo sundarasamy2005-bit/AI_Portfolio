@@ -9,7 +9,7 @@ const Skills = () => {
     <section id="skills" className="folio-skills-section" aria-labelledby="skills-heading">
       <SectionTitle
         id="skills-heading"
-        title="Technical Skills"
+        title="TECHNICAL SKILLS"
       />
 
       <p className="folio-skills-subtitle">

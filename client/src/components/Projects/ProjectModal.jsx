@@ -123,20 +123,22 @@ const ProjectModal = ({ project, onClose }) => {
     year, status = 'Completed',
   } = project;
 
-  const projectTitle = name  || title  || 'Project';
+  const projectTitle = title || name || 'Project';
   const projectImg   = img   || image  ||
     'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=1200&q=80';
-  const projectDesc  = details || description;
+  const projectDesc  = description || (typeof details === 'string' ? details : '');
   const liveUrl      = liveDemo || live;
 
   const projectTechs = technologies.length > 0
     ? technologies
     : (languages ? languages.split(',').map(s => s.trim()) : ['React', 'Node.js']);
 
-  /* Feature highlights — first 3 comma-delimited phrases */
-  const highlights = projectDesc
-    ? projectDesc.split(',').slice(0, 3).map(s => s.trim()).filter(Boolean)
-    : [];
+  /* Feature highlights — use array details directly or fall back to comma-split string */
+  const highlights = Array.isArray(details)
+    ? details.filter(Boolean)
+    : (typeof details === 'string' && details
+        ? details.split(',').slice(0, 3).map(s => s.trim()).filter(Boolean)
+        : (projectDesc ? projectDesc.split(',').slice(0, 3).map(s => s.trim()).filter(Boolean) : []));
 
   /* ── Portal content ── */
   const content = (
@@ -228,7 +230,7 @@ const ProjectModal = ({ project, onClose }) => {
                       className="pm-highlight-item"
                       initial={{ opacity: 0, x: -14 }}
                       animate={{ opacity: 1, x: 0 }}
-                      transition={{ delay: 0.45 + i * 0.1 }}
+                      transition={{ delay: 0.45 + i * 0.08 }}
                     >
                       <span className="pm-highlight-dot" aria-hidden="true" />
                       {h}
@@ -236,36 +238,32 @@ const ProjectModal = ({ project, onClose }) => {
                   ))}
                 </ul>
               )}
+            </div>
 
-              {/* ── Action Buttons ── */}
-              <div className="pm-actions">
-                {liveUrl && liveUrl !== '#' && (
-                  <motion.a
-                    href={liveUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="pm-btn-live"
-                    whileHover={{ scale: 1.05, y: -3 }}
-                    whileTap={{ scale: 0.97 }}
-                  >
-                    <FaExternalLinkAlt className="pm-btn-icon" aria-hidden="true" />
-                    <span>Open Live Demo</span>
-                  </motion.a>
-                )}
-                {github && github !== '#' && (
-                  <motion.a
-                    href={github}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="pm-btn-source"
-                    whileHover={{ scale: 1.05, y: -3 }}
-                    whileTap={{ scale: 0.97 }}
-                  >
-                    <FaCode className="pm-btn-icon" aria-hidden="true" />
-                    <span>View Source</span>
-                  </motion.a>
-                )}
-              </div>
+            {/* ── Pinned Footer Action Buttons (Always Visible) ── */}
+            <div className="pm-actions">
+              <motion.a
+                href={liveUrl && liveUrl !== '#' ? liveUrl : (github && github !== '#' ? github : '#')}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="pm-btn-live"
+                whileHover={{ scale: 1.04, y: -2 }}
+                whileTap={{ scale: 0.97 }}
+              >
+                <FaExternalLinkAlt className="pm-btn-icon" aria-hidden="true" />
+                <span>OPEN LIVE DEMO</span>
+              </motion.a>
+              <motion.a
+                href={github && github !== '#' ? github : 'https://github.com/sundarasamy2005-bit'}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="pm-btn-source"
+                whileHover={{ scale: 1.04, y: -2 }}
+                whileTap={{ scale: 0.97 }}
+              >
+                <FaCode className="pm-btn-icon" aria-hidden="true" />
+                <span>VIEW SOURCE</span>
+              </motion.a>
             </div>
           </motion.div>
         </motion.div>

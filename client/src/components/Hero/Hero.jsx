@@ -117,20 +117,20 @@ const Hero = () => {
             }}
           >
             <h3 className="folio-hero-quote">
-              Great engineering should feel effortless.
+              Great Engineering Should Feel Effortless.
             </h3>
             <p className="folio-hero-desc">
-              I craft responsive, full-stack web applications with MERN Stack, Firebase, Framer Motion, and AI integrations — focused on clean architecture and premium user experiences.
+              I craft responsive, Full-Stack Web Applications with MERN Stack, Firebase, Framer Motion, and AI integrations — focused on clean architecture and premium user experiences.
             </p>
 
             {/* Action Buttons */}
             <div className="folio-hero-actions">
               <button className="folio-btn-cta" onClick={scrollToProjects}>
                 <span className="folio-btn-glow-sweep" aria-hidden="true" />
-                View Projects <FaArrowRight className="folio-btn-icon" />
+                VIEW PROJECTS<FaArrowRight className="folio-btn-icon" />
               </button>
               <button className="folio-btn-ghost" onClick={downloadResume}>
-                <FaFileDownload style={{ marginRight: '6px' }} /> Download Resume
+                <FaFileDownload style={{ marginRight: '6px' }} /> DOWNLOAD RESUME
               </button>
             </div>
 
@@ -139,13 +139,13 @@ const Hero = () => {
               <a href="https://github.com/sundarasamy2005-bit" target="_blank" rel="noreferrer" className="folio-social-link" aria-label="GitHub">
                 <FaGithub />
               </a>
-              <a href="https://linkedin.com" target="_blank" rel="noreferrer" className="folio-social-link" aria-label="LinkedIn">
+              <a href="https://www.linkedin.com/in/sundarasamy-r-8169202a4/" target="_blank" rel="noreferrer" className="folio-social-link" aria-label="LinkedIn">
                 <FaLinkedin />
               </a>
               <a href="mailto:sundarasamy2005@gmail.com" className="folio-social-link" aria-label="Email">
                 <FaEnvelope />
               </a>
-              <a href="https://instagram.com" target="_blank" rel="noreferrer" className="folio-social-link" aria-label="Instagram">
+              <a href="https://www.instagram.com/x_sundhar_/?hl=en" target="_blank" rel="noreferrer" className="folio-social-link" aria-label="Instagram">
                 <FaInstagram />
               </a>
             </div>

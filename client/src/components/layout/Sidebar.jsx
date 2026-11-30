@@ -7,7 +7,7 @@ const Sidebar = ({ isOpen, onClose, activeSection }) => {
   return (
     <div className="fixed inset-0 z-50 bg-slate-900/80 backdrop-blur-md flex flex-col p-6 text-white md:hidden">
       <div className="flex justify-between items-center mb-8">
-        <span className="text-xl font-bold text-sky-400">✨ Portfolio</span>
+        <span className="text-xl font-bold text-sky-400">✨ Portfolio </span>
         <button onClick={onClose} className="text-2xl font-bold">&times;</button>
       </div>
       <nav className="flex flex-col gap-4">

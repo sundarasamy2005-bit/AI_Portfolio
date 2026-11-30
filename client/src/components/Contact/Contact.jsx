@@ -27,8 +27,8 @@ const INNER_CONTACTS = [
   {
     id: 'contact',
     label: 'Contact',
-    value: '+91 98765 43210',
-    href: 'tel:+919876543210',
+    value: '+91 6380754818',
+    href: 'tel:+916380754818',
     icon: FaPhoneAlt,
     accent: 'blue',
     angle: 120,
@@ -36,8 +36,8 @@ const INNER_CONTACTS = [
   {
     id: 'location',
     label: 'Location',
-    value: 'Pollachi, Coimbatore, Tamil Nadu, India',
-    href: 'https://maps.google.com/?q=Pollachi,Coimbatore,Tamil+Nadu,India',
+    value: 'Ganapathipalayam,Anamalai,Pollachi',
+    href: 'https://maps.app.goo.gl/NTixrFHBQ5J9j8bv8?g_st=aw',
     external: true,
     icon: FaMapMarkerAlt,
     accent: 'purple',
@@ -59,7 +59,7 @@ const OUTER_SOCIALS = [
     id: 'instagram',
     label: 'Instagram',
     value: 'Instagram Profile',
-    href: 'https://instagram.com/yourusername',
+    href: 'https://www.instagram.com/x_sundhar_/?hl=en',
     icon: FaInstagram,
     accent: 'pink',
     angle: 90,
@@ -68,7 +68,7 @@ const OUTER_SOCIALS = [
     id: 'linkedin',
     label: 'LinkedIn',
     value: 'LinkedIn Profile',
-    href: 'https://linkedin.com/in/yourusername',
+    href: 'https://www.linkedin.com/in/sundarasamy-r-8169202a4/',
     icon: FaLinkedin,
     accent: 'blue',
     angle: 180,
@@ -77,7 +77,7 @@ const OUTER_SOCIALS = [
     id: 'hackerrank',
     label: 'HackerRank',
     value: 'HackerRank Profile',
-    href: 'https://hackerrank.com/yourusername',
+    href: 'https://www.hackerrank.com/profile/sundarasamy18',
     icon: SiHackerrank,
     accent: 'emerald',
     angle: 270,
@@ -93,7 +93,7 @@ const Contact = () => {
     <section id="contact" aria-labelledby="contact-heading">
       <SectionTitle
         id="contact-heading"
-        title="Get In Touch"
+        title="GET IN TOUCH"
         subtitle="If you have any questions regarding my services, internships, or opportunities, feel free to reach out."
       />
 

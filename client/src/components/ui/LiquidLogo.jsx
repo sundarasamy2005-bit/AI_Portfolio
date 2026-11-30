@@ -43,7 +43,7 @@ const LiquidLogo = ({ onClick, className = '' }) => {
       <span className="liquid-logo-text">
         <span className="liquid-logo-initials">R.S</span>
         <span className="liquid-logo-separator" aria-hidden="true"></span>
-        <span className="liquid-logo-full">Portfolio</span>
+        <span className="liquid-logo-full">PORTFOLIO</span>
       </span>
     </div>
   );

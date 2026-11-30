@@ -35,9 +35,10 @@ const ProjectSlideCard = ({ project, index, isActive, onOpen }) => {
   const rotateX = useTransform(sy, [-0.5, 0.5], ['5deg', '-5deg']);
 
   const isShowAll = !!project.isShowAllCard;
-  const title   = project.name || project.title || 'Project';
+  const title   = project.title || project.name || 'Project';
   const img     = project.img || project.image;
-  const tagline = project.tagline || project.description;
+  const tagline = project.tagline || '';
+  const desc    = project.description || tagline;
   const techs   = project.technologies || [];
   const cat     = project.category || 'Web App';
 
@@ -128,17 +129,23 @@ const ProjectSlideCard = ({ project, index, isActive, onOpen }) => {
 
         {/* ── Right: info ── */}
         <div className="projects-slide-info">
-          <span className={`projects-slide-cat${isShowAll ? ' gold' : ''}`}>
-            <span className={`slide-cat-dot${isShowAll ? ' gold' : ''}`} />
-            {cat.toUpperCase()}
-          </span>
+          <div className="projects-slide-meta-row">
+            <span className={`projects-slide-cat${isShowAll ? ' gold' : ''}`}>
+              <span className={`slide-cat-dot${isShowAll ? ' gold' : ''}`} />
+              {cat.toUpperCase()}
+            </span>
+            {project.year && (
+              <span className="projects-slide-year">{project.year}</span>
+            )}
+          </div>
 
           <h3 className="projects-slide-title">{title}</h3>
+          {tagline && <p className="projects-slide-tagline">{tagline}</p>}
 
-          <p className="projects-slide-desc">{tagline}</p>
+          <p className="projects-slide-desc">{desc}</p>
 
           <div className="projects-slide-tech-row">
-            {techs.slice(0, 4).map((tech, ti) => (
+            {techs.slice(0, 6).map((tech, ti) => (
               <span
                 key={ti}
                 className="shuffle-tech-pill shuffle-tech-pill--animated"
@@ -198,8 +205,8 @@ const Projects = () => {
         category: 'Full Archive',
         description: 'Complete portfolio — full-stack apps, 3D graphics, AI platforms and more.',
         tagline: 'Complete Portfolio Archive',
-        image: '/image/show-all-card-bg.png',
-        img:   '/image/show-all-card-bg.png',
+        image: '/image/all-projects-robot.png',
+        img:   '/image/all-projects-robot.png',
         technologies: ['React', 'Node.js', 'Python', 'Three.js'],
         isShowAllCard: true,
       },
@@ -333,9 +340,9 @@ const Projects = () => {
 
           <header className="projects-scroll-header">
             <div>
-              <span className="projects-scroll-eyebrow">Featured Work</span>
+              <span className="projects-scroll-eyebrow">FEATURED WORK </span>
               <h2 id="projects-heading" className="projects-scroll-title">
-                Featured Projects
+                FEATURED PROJECTS
               </h2>
             </div>
             <div className="projects-scroll-controls">

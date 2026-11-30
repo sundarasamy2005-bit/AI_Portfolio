@@ -118,7 +118,7 @@ const Navbar = () => {
             onClick={() => scrollTo('contact')}
             aria-label="Navigate to contact section"
           >
-            Get in touch <FaArrowRight className="folio-nav-cta-icon" />
+            GET IN TOUCH <FaArrowRight className="folio-nav-cta-icon" />
           </button>
 
           {/* Hamburger (mobile only) */}
@@ -167,7 +167,7 @@ const Navbar = () => {
             onClick={() => handleNavClick('contact')}
             aria-label="Navigate to contact section"
           >
-            Get in touch <FaArrowRight className="folio-nav-cta-icon" />
+            GET IN TOUCH <FaArrowRight className="folio-nav-cta-icon" />
           </button>
         </div>
       </nav>

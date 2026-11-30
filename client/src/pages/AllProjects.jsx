@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useMemo } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
@@ -75,17 +75,6 @@ const THEME_CLASSES = [
 const AllProjects = () => {
   const navigate = useNavigate();
   const [selectedProject, setSelectedProject] = useState(null);
-  const [activeCategory, setActiveCategory] = useState('All');
-
-  const categories = useMemo(() => {
-    const cats = new Set(ALL_PROJECTS_CATALOG.map((p) => p.category).filter(Boolean));
-    return ['All', ...Array.from(cats)];
-  }, []);
-
-  const filteredProjects = useMemo(() => {
-    if (activeCategory === 'All') return ALL_PROJECTS_CATALOG;
-    return ALL_PROJECTS_CATALOG.filter((p) => p.category === activeCategory);
-  }, [activeCategory]);
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -174,22 +163,6 @@ const AllProjects = () => {
           </div>
         </motion.div>
 
-        {/* Category Filter Bar */}
-        <div className="all-projects-filter-bar" role="tablist" aria-label="Filter projects by category">
-          {categories.map((cat) => (
-            <button
-              key={cat}
-              type="button"
-              role="tab"
-              aria-selected={activeCategory === cat}
-              className={`all-projects-filter-pill${activeCategory === cat ? ' is-active' : ''}`}
-              onClick={() => setActiveCategory(cat)}
-            >
-              {cat}
-            </button>
-          ))}
-        </div>
-
         {/* Numbered Projects List */}
         <motion.div
           className="all-projects-horizontal-list"
@@ -198,7 +171,7 @@ const AllProjects = () => {
           animate="visible"
         >
           <AnimatePresence mode="popLayout">
-            {filteredProjects.map((project, index) => {
+            {ALL_PROJECTS_CATALOG.map((project, index) => {
               const numTag = String(index + 1).padStart(2, '0');
               const projectTitle = project.name || project.title;
               const projectImg = project.img || project.image;
@@ -252,35 +225,31 @@ const AllProjects = () => {
                       </div>
                     )}
 
-                    {/* Action Buttons Row (GitHub, Live Link, MORE DETAILS - Reference Image 2) */}
+                    {/* Action Buttons Row (GitHub, Live Link, MORE DETAILS) */}
                     <div className="banner-card-actions-row">
-                      {project.github && project.github !== '#' && (
-                        <a
-                          href={project.github}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="banner-icon-action-btn"
-                          aria-label={`View ${projectTitle} on GitHub`}
-                          title="View Source Code on GitHub"
-                          onClick={(e) => e.stopPropagation()}
-                        >
-                          <FaGithub />
-                        </a>
-                      )}
+                      <a
+                        href={project.github && project.github !== '#' ? project.github : 'https://github.com/sundarasamy2005-bit'}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="banner-icon-action-btn"
+                        aria-label={`View ${projectTitle} on GitHub`}
+                        title="View Source Code on GitHub"
+                        onClick={(e) => e.stopPropagation()}
+                      >
+                        <FaGithub />
+                      </a>
 
-                      {project.liveDemo && project.liveDemo !== '#' && (
-                        <a
-                          href={project.liveDemo}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="banner-icon-action-btn"
-                          aria-label={`Open ${projectTitle} live demo`}
-                          title="Open Live Application"
-                          onClick={(e) => e.stopPropagation()}
-                        >
-                          <FaExternalLinkAlt />
-                        </a>
-                      )}
+                      <a
+                        href={project.liveDemo && project.liveDemo !== '#' ? project.liveDemo : (project.github && project.github !== '#' ? project.github : 'https://github.com/sundarasamy2005-bit')}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="banner-icon-action-btn"
+                        aria-label={`Open ${projectTitle} live demo`}
+                        title="Open Live Demo"
+                        onClick={(e) => e.stopPropagation()}
+                      >
+                        <FaExternalLinkAlt />
+                      </a>
 
                       <button
                         className="banner-more-details-btn"

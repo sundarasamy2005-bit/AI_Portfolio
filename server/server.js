@@ -51,9 +51,17 @@ mongoose.connection.on('connected', () => {
   console.log('Database:', mongoose.connection.name);
 });
 
-// Basic Route
+// Basic Route & Load-Balancer Health Check
 app.get('/', (req, res) => {
   res.send('Portfolio API is running...');
+});
+
+app.get('/api/health', (req, res) => {
+  res.json({
+    status: 'ok',
+    instance: process.env.INSTANCE_ID || 'server-1',
+    uptime: Math.round(process.uptime()),
+  });
 });
 
 // API Routes

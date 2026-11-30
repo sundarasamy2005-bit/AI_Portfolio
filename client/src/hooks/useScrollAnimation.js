@@ -2,33 +2,25 @@ import { useEffect, useRef } from 'react';
 
 /**
  * High-Fidelity Scroll-driven frame animation for the website background.
- * Cycles through 168 frames in /image/ folder based on scroll position.
- * Features:
- * - Asynchronous image pre-decoding (GPU-ready bitmap cache)
- * - High-DPI / Retina native resolution scaling
- * - Dynamic scroll-based lighting control (Full vibrant lighting in Home/Hero,
- *   smoothly reduced lighting/ambient dimming across subsequent sections)
- * - Bicubic high-quality image smoothing
- * - Silky smooth 60fps linear interpolation (Lerp)
+ * Cycles through 121 frames (ezgif-frame-000.jpg .. ezgif-frame-120.jpg) in /image/.
  */
-const TOTAL_FRAMES = 168;
+const TOTAL_FRAMES = 121;
 const FRAME_PATH = '/image/ezgif-frame-';
+const BATCH_SIZE = 41;
 
-const BATCH_SIZE = 56;
-
-const preloadFrameBatch = (start, end, frames) => {
-  for (let i = start; i <= end && i <= TOTAL_FRAMES; i++) {
+const preloadFrameBatch = (startIdx, endIdx, frames) => {
+  for (let i = startIdx; i <= endIdx && i < TOTAL_FRAMES; i++) {
+    if (frames[i]) continue;
     const img = new Image();
+    img.decoding = 'async';
     img.src = `${FRAME_PATH}${String(i).padStart(3, '0')}.jpg`;
     if ('decode' in img) img.decode().catch(() => {});
-    frames[i - 1] = img;
+    frames[i] = img;
   }
 };
 
-const isMobile = () => window.innerWidth < 768;
 const prefersReducedMotion = () =>
   window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
 
 const useScrollAnimation = (canvasRef) => {
   const framesRef = useRef([]);
@@ -44,63 +36,39 @@ const useScrollAnimation = (canvasRef) => {
 
     const ctx = canvas.getContext('2d', {
       alpha: false,
-      desynchronized: true
+      desynchronized: true,
     });
-
-    if (isMobile() || prefersReducedMotion()) {
-      // Static background — skip frame preloading
-      isRunningRef.current = false;
-      return;
-    }
+    if (!ctx) return;
 
     const frames = new Array(TOTAL_FRAMES).fill(null);
     framesRef.current = frames;
 
-    // Load first batch immediately
-    preloadFrameBatch(1, BATCH_SIZE, frames);
-
-    // Load subsequent batches lazily
-    const loadBatch2 = () => preloadFrameBatch(BATCH_SIZE + 1, BATCH_SIZE * 2, frames);
-    const loadBatch3 = () => preloadFrameBatch(BATCH_SIZE * 2 + 1, TOTAL_FRAMES, frames);
-
-    if ('requestIdleCallback' in window) {
-      requestIdleCallback(() => { loadBatch2(); requestIdleCallback(loadBatch3); });
-    } else {
-      setTimeout(loadBatch2, 1000);
-      setTimeout(loadBatch3, 2500);
-    }
-
-    const resizeCanvas = () => {
-      // Scale canvas buffer to physical device pixels for ultra-sharp rendering
-      const dpr = Math.min(window.devicePixelRatio || 1, 2.5);
-      canvas.width = Math.round(window.innerWidth * dpr);
-      canvas.height = Math.round(window.innerHeight * dpr);
-
-      // Ensure canvas CSS dimensions fill viewport
-      canvas.style.width = `${window.innerWidth}px`;
-      canvas.style.height = `${window.innerHeight}px`;
-
-      drawFrame(Math.round(currentFrameRef.current), currentDimRef.current);
-    };
+    // Load first batch immediately (000..040)
+    preloadFrameBatch(0, BATCH_SIZE - 1, frames);
 
     const drawFrame = (frameIndex, dimAmount) => {
       const idx = Math.max(0, Math.min(frameIndex, TOTAL_FRAMES - 1));
-      const img = framesRef.current[idx];
-      if (!img || !img.complete) return;
+      let img = framesRef.current[idx];
+      if (!img || !img.complete || img.naturalWidth === 0) {
+        for (let offset = 1; offset < TOTAL_FRAMES; offset++) {
+          const prev = framesRef.current[idx - offset];
+          if (prev && prev.complete && prev.naturalWidth > 0) { img = prev; break; }
+          const next = framesRef.current[idx + offset];
+          if (next && next.complete && next.naturalWidth > 0) { img = next; break; }
+        }
+        if (!img || !img.complete || img.naturalWidth === 0) return;
+      }
 
-      const dpr = Math.min(window.devicePixelRatio || 1, 2.5);
+      const dpr = Math.min(window.devicePixelRatio || 1, 3);
       const w = canvas.width / dpr;
       const h = canvas.height / dpr;
 
-      // Enable high-quality bicubic image smoothing
       ctx.imageSmoothingEnabled = true;
       ctx.imageSmoothingQuality = 'high';
 
-      // Save transform matrix & scale for High-DPI
       ctx.save();
       ctx.scale(dpr, dpr);
 
-      // Cover-fit math (background-size: cover)
       const imgRatio = img.width / img.height;
       const canvasRatio = w / h;
 
@@ -117,19 +85,48 @@ const useScrollAnimation = (canvasRef) => {
         offsetY = 0;
       }
 
-      // Draw primary image frame
       ctx.drawImage(img, offsetX, offsetY, drawW, drawH);
 
-      // Smoothly reduce light effects when leaving Home section into subsequent sections
       if (dimAmount > 0.005) {
-        ctx.fillStyle = `rgba(3, 5, 12, ${Math.min(dimAmount, 0.65).toFixed(3)})`;
+        ctx.fillStyle = `rgba(3, 5, 12, ${Math.min(dimAmount, 0.45).toFixed(3)})`;
         ctx.fillRect(0, 0, w, h);
       }
 
       ctx.restore();
     };
 
-    // Animation Loop with smooth Lerp interpolation for frame & lighting
+    const resizeCanvas = () => {
+      const dpr = Math.min(window.devicePixelRatio || 1, 3);
+      canvas.width = Math.round(window.innerWidth * dpr);
+      canvas.height = Math.round(window.innerHeight * dpr);
+      canvas.style.width = `${window.innerWidth}px`;
+      canvas.style.height = `${window.innerHeight}px`;
+      drawFrame(Math.round(currentFrameRef.current), currentDimRef.current);
+    };
+
+    // Initial render as soon as frame 000 loads
+    resizeCanvas();
+    if (framesRef.current[0]) {
+      framesRef.current[0].addEventListener('load', resizeCanvas, { once: true });
+      if (framesRef.current[0].complete) resizeCanvas();
+    }
+
+    if (prefersReducedMotion()) {
+      window.addEventListener('resize', resizeCanvas);
+      return () => window.removeEventListener('resize', resizeCanvas);
+    }
+
+    // Load remaining batches lazily (041..120)
+    const loadBatch2 = () => preloadFrameBatch(BATCH_SIZE, BATCH_SIZE * 2 - 1, frames);
+    const loadBatch3 = () => preloadFrameBatch(BATCH_SIZE * 2, TOTAL_FRAMES - 1, frames);
+
+    if ('requestIdleCallback' in window) {
+      requestIdleCallback(() => { loadBatch2(); requestIdleCallback(loadBatch3); });
+    } else {
+      setTimeout(loadBatch2, 600);
+      setTimeout(loadBatch3, 1500);
+    }
+
     const renderLoop = () => {
       const frameDiff = targetFrameRef.current - currentFrameRef.current;
       const dimDiff = targetDimRef.current - currentDimRef.current;
@@ -140,19 +137,12 @@ const useScrollAnimation = (canvasRef) => {
       if (needsFrameUpdate || needsDimUpdate) {
         currentFrameRef.current += frameDiff * 0.18;
         currentDimRef.current += dimDiff * 0.12;
-
-        drawFrame(
-          Math.round(currentFrameRef.current),
-          currentDimRef.current
-        );
+        drawFrame(Math.round(currentFrameRef.current), currentDimRef.current);
         requestAnimationFrame(renderLoop);
       } else {
         currentFrameRef.current = targetFrameRef.current;
         currentDimRef.current = targetDimRef.current;
-        drawFrame(
-          Math.round(currentFrameRef.current),
-          currentDimRef.current
-        );
+        drawFrame(Math.round(currentFrameRef.current), currentDimRef.current);
         isRunningRef.current = false;
       }
     };
@@ -165,18 +155,14 @@ const useScrollAnimation = (canvasRef) => {
       );
       const scrollFraction = Math.min(Math.max(scrollTop / maxScroll, 0), 1);
 
-      // Target frame calculated from scroll progress
       targetFrameRef.current = scrollFraction * (TOTAL_FRAMES - 1);
 
-      // Dynamic Light Reduction:
-      // Home/Hero (0px - 150px): Full bright lighting (targetDim = 0)
-      // Next sections (> 150px): Smoothly transitions to reduced lighting (targetDim = 0.58)
       const heroThreshold = window.innerHeight * 0.6;
       if (scrollTop <= 100) {
         targetDimRef.current = 0;
       } else {
         const progressPastHero = Math.min((scrollTop - 100) / heroThreshold, 1);
-        targetDimRef.current = progressPastHero * 0.58;
+        targetDimRef.current = progressPastHero * 0.32;
       }
 
       if (!isRunningRef.current) {
@@ -184,12 +170,6 @@ const useScrollAnimation = (canvasRef) => {
         requestAnimationFrame(renderLoop);
       }
     };
-
-    // Initial render when first frame is loaded
-    if (framesRef.current[0]) {
-      framesRef.current[0].onload = () => resizeCanvas();
-      if (framesRef.current[0].complete) resizeCanvas();
-    }
 
     window.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('resize', resizeCanvas);

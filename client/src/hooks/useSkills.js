@@ -9,21 +9,8 @@ export const ORDERED_SKILL_CATEGORIES = [
     skills: [
       { name: 'HTML5', icon: 'html5', level: 95, color: '#E34F26' },
       { name: 'CSS3', icon: 'css3', level: 90, color: '#1572B6' },
-      { name: 'JavaScript', icon: 'javascript', level: 85, color: '#F7DF1E' },
-      { name: 'Bootstrap', icon: 'bootstrap', level: 80, color: '#7952B3' },
-      { name: 'React', icon: 'react', level: 75, color: '#61DAFB' },
-      { name: 'Tailwind CSS', icon: 'tailwind', level: 75, color: '#06B6D4' }
-    ]
-  },
-  {
-    id: 'ui-ux-tools',
-    title: 'UI/UX & Tools',
-    iconKey: 'design',
-    skills: [
-      { name: 'Figma', icon: 'figma', level: 85, color: '#F24E1E' },
-      { name: 'Git & GitHub', icon: 'git', level: 80, color: '#F05032' },
-      { name: 'VS Code', icon: 'vscode', level: 90, color: '#007ACC' },
-      { name: 'Postman', icon: 'postman', level: 75, color: '#FF6C37' }
+      { name: 'JavaScript', icon: 'javascript', level: 88, color: '#F7DF1E' },
+      { name: 'React', icon: 'react', level: 85, color: '#61DAFB' }
     ]
   },
   {
@@ -31,20 +18,23 @@ export const ORDERED_SKILL_CATEGORIES = [
     title: 'Backend & Database',
     iconKey: 'backend',
     skills: [
-      { name: 'Node.js', icon: 'nodejs', level: 75, color: '#339933' },
-      { name: 'Express.js', icon: 'express', level: 70, color: '#38BDF8' },
-      { name: 'MongoDB', icon: 'mongodb', level: 70, color: '#47A248' },
-      { name: 'Firebase', icon: 'firebase', level: 75, color: '#FFCA28' }
+      { name: 'Node.js', icon: 'nodejs', level: 82, color: '#339933' },
+      { name: 'Express.js', icon: 'expressjs', level: 80, color: '#38BDF8' },
+      { name: 'Python', icon: 'python', level: 82, color: '#3776AB' },
+      { name: 'MongoDB', icon: 'mongodb', level: 80, color: '#47A248' },
+      { name: 'Firebase', icon: 'firebase', level: 78, color: '#FFCA28' }
     ]
   },
   {
-    id: 'programming',
-    title: 'Programming Languages',
-    iconKey: 'terminal',
+    id: 'tools-devops',
+    title: 'Tools & DevOps',
+    iconKey: 'design',
     skills: [
-      { name: 'Python', icon: 'python', level: 80, color: '#3776AB' },
-      { name: 'Java', icon: 'java', level: 75, color: '#5382A1' },
-      { name: 'C++', icon: 'cplusplus', level: 70, color: '#00599C' }
+      { name: 'Git', icon: 'git', level: 85, color: '#F05032' },
+      { name: 'GitHub', icon: 'github', level: 85, color: '#c9d1d9' },
+      { name: 'Figma', icon: 'figma', level: 85, color: '#F24E1E' },
+      { name: 'VS Code', icon: 'vscode', level: 92, color: '#007ACC' },
+      { name: 'Docker', icon: 'docker', level: 75, color: '#2496ED' }
     ]
   }
 ];

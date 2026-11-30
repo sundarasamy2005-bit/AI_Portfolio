@@ -1,12 +1,10 @@
 import React, { useRef, useEffect, useState, useMemo } from 'react';
 import {
   FaHtml5, FaCss3Alt, FaReact, FaNodeJs, FaPython,
-  FaJava, FaGitAlt, FaGithub, FaFigma, FaBootstrap, FaCode
+  FaGitAlt, FaGithub, FaFigma, FaDocker, FaCode
 } from 'react-icons/fa';
 import {
-  SiJavascript, SiExpress, SiMongodb, SiFirebase,
-  SiTailwindcss, SiPostman, SiCplusplus,
-  SiNextdotjs, SiTypescript
+  SiJavascript, SiExpress, SiMongodb, SiFirebase
 } from 'react-icons/si';
 import { VscCode } from 'react-icons/vsc';
 import './SkillOrbitCarousel.css';
@@ -18,50 +16,38 @@ const resolveIcon = (name = '') => {
     html5: <FaHtml5 />, html: <FaHtml5 />,
     css3: <FaCss3Alt />, css: <FaCss3Alt />,
     javascript: <SiJavascript />, js: <SiJavascript />,
-    typescript: <SiTypescript />, ts: <SiTypescript />,
     react: <FaReact />, reactjs: <FaReact />,
-    nextjs: <SiNextdotjs />, next: <SiNextdotjs />,
-    tailwind: <SiTailwindcss />, tailwindcss: <SiTailwindcss />,
-    bootstrap: <FaBootstrap />,
     nodejs: <FaNodeJs />, node: <FaNodeJs />,
-    express: <SiExpress />,
+    expressjs: <SiExpress />, express: <SiExpress />,
     python: <FaPython />,
-    java: <FaJava />,
-    cplusplus: <SiCplusplus />, cpp: <SiCplusplus />,
     mongodb: <SiMongodb />, mongo: <SiMongodb />,
     firebase: <SiFirebase />,
     git: <FaGitAlt />,
     github: <FaGithub />,
     figma: <FaFigma />,
-    postman: <SiPostman />,
     vscode: <VscCode />, vs: <VscCode />,
+    docker: <FaDocker />,
   };
   return m[k] || <FaCode />;
 };
 
-/* ─── Skill data ───────────────────────────────────────── */
+/* ─── Skill data (Exact 14 Skills) ─────────────────────── */
 // eslint-disable-next-line react/only-export-components
 export const ALL_ORBIT_SKILLS = [
   { name: 'HTML5',      icon: 'html5',      color: '#E34F26' },
   { name: 'CSS3',       icon: 'css3',       color: '#1572B6' },
   { name: 'JavaScript', icon: 'javascript', color: '#F7DF1E' },
   { name: 'React',      icon: 'react',      color: '#61DAFB' },
-  { name: 'Tailwind',   icon: 'tailwind',   color: '#06B6D4' },
-  { name: 'Bootstrap',  icon: 'bootstrap',  color: '#7952B3' },
-  { name: 'TypeScript', icon: 'typescript', color: '#3178C6' },
   { name: 'Node.js',    icon: 'nodejs',     color: '#339933' },
-  { name: 'Express',    icon: 'express',    color: '#38BDF8' },
+  { name: 'Express.js', icon: 'expressjs',  color: '#38BDF8' },
+  { name: 'Python',     icon: 'python',     color: '#3776AB' },
   { name: 'MongoDB',    icon: 'mongodb',    color: '#47A248' },
   { name: 'Firebase',   icon: 'firebase',   color: '#FFCA28' },
-  { name: 'Python',     icon: 'python',     color: '#3776AB' },
-  { name: 'Java',       icon: 'java',       color: '#5382A1' },
-  { name: 'C++',        icon: 'cplusplus',  color: '#00599C' },
   { name: 'Git',        icon: 'git',        color: '#F05032' },
   { name: 'GitHub',     icon: 'github',     color: '#c9d1d9' },
   { name: 'Figma',      icon: 'figma',      color: '#F24E1E' },
   { name: 'VS Code',    icon: 'vscode',     color: '#007ACC' },
-  { name: 'Postman',    icon: 'postman',    color: '#FF6C37' },
-  { name: 'Next.js',    icon: 'nextjs',     color: '#c9d1d9' },
+  { name: 'Docker',     icon: 'docker',     color: '#2496ED' },
 ];
 
 /* ─── Main Component ───────────────────────────────────── */
