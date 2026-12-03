@@ -2,7 +2,7 @@
 export const aboutData = {
   name: "R. Sundarasamy",
   title: "Full Stack Developer | AI Enthusiast",
-  profileImage: "/image/ezgif-frame-001.jpg",
+  profileImage: "/image/about-profile.jpg",
   resumePath: "/resume.pdf",
 
   bio: [
@@ -16,9 +16,9 @@ export const aboutData = {
 
 
   stats: [
-    { label: "Projects", value: 5, suffix: "+" },
-    { label: "Skills", value: 17, suffix: "+" },
-    { label: "Certificates", value: 15, suffix: "+" },
-    { label: "Internships", value: 2, suffix: "+" }
+    { label: "Projects", value: 7, suffix: "+" },
+    { label: "Skills", value: 14, suffix: "+" },
+    { label: "Certificates", value: 10, suffix: "+" },
+    { label: "Internships", value: 3, suffix: "+" }
   ]
 };
