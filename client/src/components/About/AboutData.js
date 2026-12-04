@@ -2,7 +2,7 @@
 export const aboutData = {
   name: "R. Sundarasamy",
   title: "Full Stack Developer | AI Enthusiast",
-  profileImage: "/image/about-profile.jpg",
+  profileImage: "/image/about-profile.jpeg",
   resumePath: "/resume.pdf",
 
   bio: [

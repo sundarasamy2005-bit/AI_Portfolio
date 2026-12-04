@@ -25,8 +25,9 @@ export const useContact = () => {
       setStatus('Message sent successfully!');
       setLoading(false);
       return true;
-    } catch {
-      setError('Failed to send message. Please try again.');
+    } catch (err) {
+      const serverMsg = err?.response?.data?.message;
+      setError(serverMsg || 'Failed to send message. Please try again.');
       setLoading(false);
       return false;
     }
