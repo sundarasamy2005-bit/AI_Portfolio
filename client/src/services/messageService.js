@@ -5,6 +5,7 @@ export const createMessage = async (data) => {
   const response = await api.post('/messages', {
     name: data.name,
     email: data.email,
+    phone: data.phone || '',
     subject: data.subject || '',
     message: data.message || '',
   });

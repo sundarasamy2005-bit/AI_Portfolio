@@ -18,12 +18,22 @@ const contactLimiter = rateLimit({
 });
 
 const app = express();
+app.set('trust proxy', 1);
+
+const allowedOrigins = process.env.CLIENT_URLS
+  ? process.env.CLIENT_URLS.split(',').map((s) => s.trim().replace(/\/+$/, ''))
+  : ['http://localhost:5173', 'http://localhost:3000'];
 
 // Middleware
 app.use(cors({
-  origin: process.env.CLIENT_URLS
-    ? process.env.CLIENT_URLS.split(',').map((s) => s.trim().replace(/\/+$/, ''))
-    : ['http://localhost:5173', 'http://localhost:3000'],
+  origin: (origin, callback) => {
+    if (!origin) return callback(null, true);
+    const clean = origin.replace(/\/+$/, '');
+    if (allowedOrigins.includes(clean) || /^https:\/\/[a-z0-9-]+\.onrender\.com$/i.test(clean)) {
+      return callback(null, true);
+    }
+    return callback(new Error('Not allowed by CORS'));
+  },
   credentials: true
 }));
 app.use(express.json());

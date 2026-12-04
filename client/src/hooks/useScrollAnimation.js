@@ -14,7 +14,7 @@ const preloadFrameBatch = (startIdx, endIdx, frames) => {
     const img = new Image();
     img.decoding = 'async';
     img.src = `${FRAME_PATH}${String(i).padStart(3, '0')}.jpg`;
-    if ('decode' in img) img.decode().catch(() => {});
+    if ('decode' in img) img.decode().catch(() => { });
     frames[i] = img;
   }
 };

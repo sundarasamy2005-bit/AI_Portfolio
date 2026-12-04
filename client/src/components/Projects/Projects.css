@@ -1230,8 +1230,15 @@
 }
 
 @keyframes bp-laser-sweep {
-  0%   { top: 14%; opacity: 0.95; }
-  100% { top: 88%; opacity: 0; }
+  0% {
+    top: 14%;
+    opacity: 0.95;
+  }
+
+  100% {
+    top: 88%;
+    opacity: 0;
+  }
 }
 
 /* Flying Multiplayer Cursors */
@@ -1287,35 +1294,98 @@
 }
 
 @keyframes bp-fly-1 {
-  0%   { transform: translate(0, 0); opacity: 0.85; }
-  35%  { transform: translate(160px, 70px); opacity: 1; }
-  70%  { transform: translate(90px, 210px); opacity: 0.75; }
-  100% { transform: translate(260px, 120px); opacity: 0.9; }
+  0% {
+    transform: translate(0, 0);
+    opacity: 0.85;
+  }
+
+  35% {
+    transform: translate(160px, 70px);
+    opacity: 1;
+  }
+
+  70% {
+    transform: translate(90px, 210px);
+    opacity: 0.75;
+  }
+
+  100% {
+    transform: translate(260px, 120px);
+    opacity: 0.9;
+  }
 }
 
 @keyframes bp-fly-2 {
-  0%   { transform: translate(0, 0); opacity: 0.85; }
-  40%  { transform: translate(-180px, -90px); opacity: 1; }
-  75%  { transform: translate(-80px, -190px); opacity: 0.7; }
-  100% { transform: translate(-240px, -40px); opacity: 0.9; }
+  0% {
+    transform: translate(0, 0);
+    opacity: 0.85;
+  }
+
+  40% {
+    transform: translate(-180px, -90px);
+    opacity: 1;
+  }
+
+  75% {
+    transform: translate(-80px, -190px);
+    opacity: 0.7;
+  }
+
+  100% {
+    transform: translate(-240px, -40px);
+    opacity: 0.9;
+  }
 }
 
 @keyframes bp-fly-3 {
-  0%   { transform: translate(0, 0); opacity: 0.8; }
-  50%  { transform: translate(-210px, 110px); opacity: 1; }
-  100% { transform: translate(-120px, 230px); opacity: 0.75; }
+  0% {
+    transform: translate(0, 0);
+    opacity: 0.8;
+  }
+
+  50% {
+    transform: translate(-210px, 110px);
+    opacity: 1;
+  }
+
+  100% {
+    transform: translate(-120px, 230px);
+    opacity: 0.75;
+  }
 }
 
 @keyframes bp-fly-4 {
-  0%   { transform: translate(0, 0); opacity: 0.8; }
-  50%  { transform: translate(190px, -130px); opacity: 1; }
-  100% { transform: translate(310px, -60px); opacity: 0.85; }
+  0% {
+    transform: translate(0, 0);
+    opacity: 0.8;
+  }
+
+  50% {
+    transform: translate(190px, -130px);
+    opacity: 1;
+  }
+
+  100% {
+    transform: translate(310px, -60px);
+    opacity: 0.85;
+  }
 }
 
 @keyframes bp-fly-5 {
-  0%   { transform: translate(0, 0); opacity: 0.75; }
-  50%  { transform: translate(-140px, -110px); opacity: 0.95; }
-  100% { transform: translate(140px, 90px); opacity: 0.8; }
+  0% {
+    transform: translate(0, 0);
+    opacity: 0.75;
+  }
+
+  50% {
+    transform: translate(-140px, -110px);
+    opacity: 0.95;
+  }
+
+  100% {
+    transform: translate(140px, 90px);
+    opacity: 0.8;
+  }
 }
 
 /* Figma Selection Frame on Active Project Card */
@@ -1334,8 +1404,15 @@
 }
 
 @keyframes bp-frame-lock {
-  0%   { opacity: 0; transform: scale(1.03); }
-  100% { opacity: 1; transform: scale(1); }
+  0% {
+    opacity: 0;
+    transform: scale(1.03);
+  }
+
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
 }
 
 .bp-frame-tag {
@@ -1371,10 +1448,25 @@
   box-shadow: 0 0 8px rgba(251, 191, 36, 0.7);
 }
 
-.bp-handle--tl { top: 8px; left: 8px; }
-.bp-handle--tr { top: 8px; right: 8px; }
-.bp-handle--bl { bottom: 8px; left: 8px; }
-.bp-handle--br { bottom: 8px; right: 8px; }
+.bp-handle--tl {
+  top: 8px;
+  left: 8px;
+}
+
+.bp-handle--tr {
+  top: 8px;
+  right: 8px;
+}
+
+.bp-handle--bl {
+  bottom: 8px;
+  left: 8px;
+}
+
+.bp-handle--br {
+  bottom: 8px;
+  right: 8px;
+}
 
 /* ── Responsive ── */
 @media (max-width: 900px) {
