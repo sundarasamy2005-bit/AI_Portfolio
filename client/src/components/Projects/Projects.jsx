@@ -202,12 +202,9 @@ const Projects = () => {
       {
         id: 'show-all-collection',
         name: 'Explore All Projects',
-        category: 'Full Archive',
-        description: 'Complete portfolio — full-stack apps, 3D graphics, AI platforms and more.',
-        tagline: 'Complete Portfolio Archive',
+        category: 'Full Archive', 
         image: '/image/all-projects-robot.png',
         img:   '/image/all-projects-robot.png',
-        technologies: ['React', 'Node.js', 'Python', 'Three.js'],
         isShowAllCard: true,
       },
     ];

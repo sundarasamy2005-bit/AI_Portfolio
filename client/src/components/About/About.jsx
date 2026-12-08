@@ -58,7 +58,7 @@ const About = () => {
   const downloadResume = () => {
     const link = document.createElement('a');
     link.href = aboutData.resumePath;
-    link.download = 'R_Sundarasamy_Resume.pdf';
+    link.download = '/resume.pdf';
     link.click();
   };
 
