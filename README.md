@@ -6,12 +6,7 @@ A modern, interactive full-stack portfolio built with **React 19**, **Vite**, **
 
 ## Screenshots
 
-### 1. Standalone Landing Page (`/`)
-Warm studio spotlight, 3D mouse-tracked portrait cutout, and direct routing into the portfolio or contact section.
-
-![Landing Page](docs/screenshots/landing-page.png)
-
-### 2. Portfolio Main Page (`/portfolio`)
+### 1. Portfolio Main Page (`/portfolio`)
 Scroll-driven 121-frame portrait background (`ezgif-frame-000`–`120`), 3D mouse-tilt Hero, and `#01`–`#04` engineering pillars.
 
 ![Portfolio Main Page](docs/screenshots/main-portfolio.png)
