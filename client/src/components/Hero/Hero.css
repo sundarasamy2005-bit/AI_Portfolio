@@ -409,57 +409,74 @@
 
 @media (max-width: 768px) {
   .folio-hero-section {
-    padding: 4.8rem 5% 1rem;
+    padding: calc(4.3rem + env(safe-area-inset-top)) 4.5% calc(0.85rem + env(safe-area-inset-bottom));
     height: 100dvh;
     min-height: 100dvh;
     max-height: 100dvh;
   }
 
+  .folio-hero-section::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      to bottom,
+      rgba(5, 7, 14, 0.42) 0%,
+      rgba(5, 7, 14, 0.62) 55%,
+      rgba(5, 7, 14, 0.88) 100%
+    );
+    z-index: 1;
+    pointer-events: none;
+  }
+
   .folio-hero-wrapper {
-    gap: 0.5rem;
+    gap: 0.45rem;
+    overflow: hidden;
   }
 
   .folio-hero-top {
     flex-direction: column;
     align-items: flex-start;
     justify-content: space-evenly;
-    gap: 0.6rem;
+    gap: 0.55rem;
   }
 
   .folio-hero-left,
   .folio-hero-right {
+    width: 100%;
     max-width: 100%;
     flex: none;
+    gap: 0.35rem;
   }
 
   .folio-hero-subtag {
-    font-size: 0.85rem;
+    font-size: 0.76rem;
   }
 
   .folio-hero-title {
-    font-size: clamp(1.85rem, 6.8vw, 2.45rem);
-    line-height: 1.05;
-    margin: 0.1rem 0;
+    font-size: clamp(1.65rem, 6.4vw, 2.25rem);
+    line-height: 1.04;
+    margin: 0.05rem 0;
   }
 
   .folio-hero-pills {
-    gap: 0.4rem;
-    margin-top: 0.2rem;
+    gap: 0.35rem;
+    margin-top: 0.1rem;
   }
 
   .folio-badge {
-    font-size: 0.68rem;
-    padding: 0.22rem 0.65rem;
+    font-size: 0.66rem;
+    padding: 0.2rem 0.6rem;
   }
 
   .folio-hero-quote {
-    font-size: 1.05rem;
-    line-height: 1.25;
+    font-size: 0.98rem;
+    line-height: 1.22;
   }
 
   .folio-hero-desc {
-    font-size: 0.8rem;
-    line-height: 1.4;
+    font-size: 0.76rem;
+    line-height: 1.38;
     display: -webkit-box;
     -webkit-line-clamp: 2;
     line-clamp: 2;
@@ -468,46 +485,50 @@
   }
 
   .folio-hero-actions {
-    gap: 0.6rem;
+    gap: 0.5rem;
     width: 100%;
+    margin-top: 0.1rem;
   }
 
   .folio-btn-cta,
   .folio-btn-ghost {
-    padding: 0.52rem 1rem;
-    font-size: 0.8rem;
+    padding: 0.48rem 0.95rem;
+    font-size: 0.76rem;
   }
 
   .folio-hero-socials {
-    gap: 0.55rem;
+    gap: 0.5rem;
   }
 
   .folio-social-link {
     width: 30px;
     height: 30px;
-    font-size: 0.82rem;
+    font-size: 0.8rem;
   }
 
   .folio-hero-bottom {
-    padding-top: 0.6rem;
-    padding-bottom: 0.2rem;
+    padding-top: 0.5rem;
+    padding-bottom: 0.1rem;
   }
 
   .folio-features-grid {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 0.4rem 0.8rem;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.45rem;
+    width: 100%;
   }
 
   .folio-feature-item {
+    min-width: 0;
+    padding: 0.48rem 0.62rem;
     gap: 0.1rem;
   }
 
   .folio-feature-num {
-    font-size: 0.76rem;
+    font-size: 0.7rem;
   }
 
   .folio-feature-title {
-    font-size: 0.82rem;
+    font-size: 0.74rem;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;

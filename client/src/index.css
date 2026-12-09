@@ -10,11 +10,22 @@
   -webkit-tap-highlight-color: transparent;
 }
 
+html {
+  overflow-x: clip;
+  width: 100%;
+  max-width: 100%;
+  overscroll-behavior-x: none;
+  touch-action: pan-y;
+}
+
 body {
   font-family: var(--font-body);
   background: var(--bg-primary);
   color: var(--text-primary);
+  width: 100%;
+  max-width: 100%;
   overflow-x: clip;
+  overscroll-behavior-x: none;
   transition: background 0.3s, color 0.3s;
 }
 
@@ -22,6 +33,8 @@ body {
   position: relative;
   min-height: 100vh;
   width: 100%;
+  max-width: 100%;
+  overflow-x: clip;
   isolation: isolate;
 }
 
@@ -130,11 +143,11 @@ section {
 /* ---- Back to Top ---- */
 .back-to-top {
   position: fixed;
-  bottom: 2rem;
-  right: 2rem;
+  bottom: calc(1.5rem + env(safe-area-inset-bottom));
+  right: 1.5rem;
   background: var(--primary);
-  width: 48px;
-  height: 48px;
+  width: 46px;
+  height: 46px;
   border-radius: 50%;
   display: flex;
   align-items: center;
@@ -146,6 +159,25 @@ section {
   color: #fff;
   font-size: 1.1rem;
   border: none;
+}
+
+@media (max-width: 768px) {
+  section {
+    padding: 3.75rem 4.5%;
+  }
+  .back-to-top {
+    width: 40px;
+    height: 40px;
+    bottom: calc(1rem + env(safe-area-inset-bottom));
+    right: 1rem;
+    font-size: 1rem;
+  }
+}
+
+@media (min-width: 1600px) {
+  section {
+    max-width: 1480px;
+  }
 }
 
 .back-to-top:hover {

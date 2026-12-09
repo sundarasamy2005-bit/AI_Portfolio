@@ -7,11 +7,15 @@
   -webkit-tap-highlight-color: transparent;
 }
 
+html,
 body {
   font-family: var(--font-body);
   background: var(--bg-primary);
   color: var(--text-primary);
+  width: 100%;
+  max-width: 100%;
   overflow-x: clip;
+  overscroll-behavior-x: none;
   transition: background 0.3s ease, color 0.3s ease;
 }
 

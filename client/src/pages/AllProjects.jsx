@@ -92,7 +92,7 @@ const AllProjects = () => {
         <header className="all-projects-header">
           <motion.button
             className="all-projects-back-btn"
-            onClick={() => navigate('/portfolio')}
+            onClick={() => navigate('/')}
             aria-label="Back to home portfolio"
             whileHover={{ x: -4, scale: 1.02 }}
             whileTap={{ scale: 0.98 }}

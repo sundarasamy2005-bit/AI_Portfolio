@@ -57,6 +57,13 @@ const SkillOrbitCarousel = () => {
   const pausedRef = useRef(false);
   const [angle, setAngle]             = useState(0);
   const [active, setActive]           = useState(ALL_ORBIT_SKILLS[2]); // start on React
+  const [vpWidth, setVpWidth]         = useState(() => (typeof window !== 'undefined' ? window.innerWidth : 1200));
+
+  useEffect(() => {
+    const onResize = () => setVpWidth(window.innerWidth);
+    window.addEventListener('resize', onResize, { passive: true });
+    return () => window.removeEventListener('resize', onResize);
+  }, []);
 
   /* Auto-rotate animation loop */
   useEffect(() => {
@@ -72,11 +79,11 @@ const SkillOrbitCarousel = () => {
     return () => cancelAnimationFrame(rafRef.current);
   }, []);
 
-  /* Compute 3D ellipse positions each frame */
+  /* Compute 3D ellipse positions each frame — responsive for Android, iPhone, Tablet, Laptop & PC */
   const cards = useMemo(() => {
     const total = ALL_ORBIT_SKILLS.length;
-    const RX = 330; // horizontal radius
-    const RY = 95;  // vertical radius — creates depth illusion
+    const RX = vpWidth <= 480 ? 128 : vpWidth <= 768 ? 205 : vpWidth <= 1024 ? 265 : 330;
+    const RY = vpWidth <= 480 ? 60  : vpWidth <= 768 ? 78  : vpWidth <= 1024 ? 86  : 95;
     return ALL_ORBIT_SKILLS.map((skill, i) => {
       const theta  = ((i / total) * 360 + angle) % 360;
       const rad    = (theta * Math.PI) / 180;
@@ -89,7 +96,7 @@ const SkillOrbitCarousel = () => {
       const tiltDeg = -theta * 0.18;                       // subtle card tilt along orbit
       return { skill, x, y, z, scale, opacity, tiltDeg };
     });
-  }, [angle]);
+  }, [angle, vpWidth]);
 
   /* Paint back-to-front */
   const sorted = useMemo(() => [...cards].sort((a, b) => a.z - b.z), [cards]);

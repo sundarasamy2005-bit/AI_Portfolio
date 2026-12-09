@@ -79,14 +79,14 @@ const ProjectSlideCard = ({ project, index, isActive, onOpen }) => {
           transformStyle: 'preserve-3d',
         }}
         animate={{
-          scale: isActive ? 1 : 0.91,
-          opacity: isActive ? 1 : 0.42,
+          scale: isActive ? 1 : 0.94,
+          opacity: isActive ? 1 : 0.52,
         }}
-        transition={{ type: 'spring', stiffness: 220, damping: 26 }}
+        transition={{ duration: 0.68, ease: [0.16, 1, 0.3, 1] }}
         onMouseMove={handleMouseMove}
         onMouseEnter={() => setHovered(true)}
         onMouseLeave={handleMouseLeave}
-        whileHover={{ scale: isActive ? 1.015 : 0.94 }}
+        whileHover={{ scale: isActive ? 1.012 : 0.95 }}
       >
         {/* Figma-style Blueprint Selection Frame & Corner Handles */}
         {isActive && (
@@ -241,20 +241,20 @@ const Projects = () => {
         e.preventDefault();
         if (wheelLockRef.current) return;
         wheelLockRef.current = true;
-        if (Math.abs(rect.top) > 6) {
+        if (Math.abs(rect.top) > 18) {
           el.scrollIntoView({ behavior: 'smooth', block: 'start' });
         }
         setActiveCard(cur + 1);
-        setTimeout(() => { wheelLockRef.current = false; }, 520);
+        setTimeout(() => { wheelLockRef.current = false; }, 640);
       } else if (delta < 0 && cur > 0) {
         e.preventDefault();
         if (wheelLockRef.current) return;
         wheelLockRef.current = true;
-        if (Math.abs(rect.top) > 6) {
+        if (Math.abs(rect.top) > 18) {
           el.scrollIntoView({ behavior: 'smooth', block: 'start' });
         }
         setActiveCard(cur - 1);
-        setTimeout(() => { wheelLockRef.current = false; }, 520);
+        setTimeout(() => { wheelLockRef.current = false; }, 640);
       }
     };
 
@@ -372,9 +372,9 @@ const Projects = () => {
           <div className="projects-track-vp">
             <motion.div
               className="projects-h-track"
-              style={{ width: `${total * 100}vw` }}
-              animate={{ x: `-${activeCard * 100}vw` }}
-              transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+              style={{ width: `${total * 100}%` }}
+              animate={{ x: `-${(activeCard * 100) / total}%` }}
+              transition={{ duration: 0.78, ease: [0.16, 1, 0.3, 1] }}
             >
               {displayProjects.map((project, i) => (
                 <ProjectSlideCard
