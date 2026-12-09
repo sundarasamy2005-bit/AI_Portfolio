@@ -11,7 +11,7 @@ Scroll-driven 121-frame portrait background (`ezgif-frame-000`–`120`), 3D mous
 
 ![Portfolio Main Page](docs/screenshots/main-portfolio.png)
 
-### 3. Featured Projects Showcase
+### 2. Featured Projects Showcase
 Wheel-snapped right-to-left card transitions, Figma-style blueprint cursors & selection frames, glowing card numbers, and a scrollable project detail modal.
 
 ![Featured Projects Showcase](docs/screenshots/projects-showcase.png)
